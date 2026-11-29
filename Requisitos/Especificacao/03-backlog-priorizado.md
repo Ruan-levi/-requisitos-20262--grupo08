@@ -58,11 +58,20 @@ O **MVP** deve permitir que o usuário **encontre, leia e confira orientações 
 
 | Issue | Entregável P2 | Status documental |
 |---|---|---|
-| #20 | [SRS formal IEEE 830 v2](06-SRS-IEEE830-P2.md) | Preparada para validação/merge |
-| #21 | [UML revisada e matriz](07-matriz-consistencia-P2.md) | Preparada para validação/merge |
-| #22 | [Wireframes e galeria](../../prototipo/wireframes/README.md) | Preparados para validação/merge |
-| #23 | [Pacote P2 e Actions](../../GestaoConfiguracao/06-plano-entrega-P2.md) | Verificação de deploy/milestone |
+| #20 | [SRS formal IEEE 830 v2](06-SRS-IEEE830-P2.md) | Concluída; PR #24 incorporado e CI registrada |
+| #21 | [UML revisada e matriz](07-matriz-consistencia-P2.md) | Concluída; PR #24 incorporado |
+| #22 | [Wireframes e galeria](../../prototipo/wireframes/README.md) | Concluída; 25 telas preservadas e galeria publicada |
+| #23 | [Pacote P2 e Actions](../../GestaoConfiguracao/06-plano-entrega-P2.md) | Concluída no GitHub; envio AVA permanece sem evidência |
 
 A M2 é uma milestone diferente da M1. Os RF09–RF12 e RF14 continuam **especificados e prototipados visualmente**, não desenvolvidos com autenticação persistente. As issues #13, #14 e #16 registram evidências de testes humanos ainda pendentes.
 
 **Atualização após publicação da P2:** a milestone **M2 (número 2)** foi [criada e vinculada pelo GitHub Actions](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/45829236580); artefatos versionados [via PR #24](https://github.com/Ruan-levi/-requisitos-20262--grupo08/pull/24) e [23 testes aprovados](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/45829161072).
+
+
+## 6.6 Sprint 3 / Milestone M3 — consolidação e Pitch Final (29/11/2026)
+
+A evolução M3 mantém todos os entregáveis da M1/M2 versionados. [Milestone M3](https://github.com/Ruan-levi/-requisitos-20262--grupo08/milestone/3) reúne [#33 — PDF do pitch](https://github.com/Ruan-levi/-requisitos-20262--grupo08/issues/33), [#34 — demonstração](https://github.com/Ruan-levi/-requisitos-20262--grupo08/issues/34), [#35 — qualidade/entrega](https://github.com/Ruan-levi/-requisitos-20262--grupo08/issues/35) e [#36 — cadastro demonstrativo](https://github.com/Ruan-levi/-requisitos-20262--grupo08/issues/36).
+
+**Funcionalidades de cadastro e login nesta sprint:** o protótipo oferece modo local de demonstração para aluno, docente e solicitante de gestor; reconhecimento automático no login; favoritos e checklist por conta; formulário editorial ilustrativo para gestores de demonstração. O cliente Nhost Auth/Hasura permanece separado, requer serviço remoto para validação real de RF09–RF12/RF14 e RNF de segurança. Sem alegação de conclusão de infraestrutura institucional.
+
+**Nota de rastreabilidade:** foram consolidados aqui os estados das issues #20–#23 para eliminar a descrição desatualizada “preparada para merge”. Os commits e registros originais de M1/M2 não foram reescritos.
