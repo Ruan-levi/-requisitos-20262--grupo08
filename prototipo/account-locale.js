@@ -107,6 +107,25 @@ entries.push(
  ["Nenhum conteúdo foi publicado ainda.","No content has been published yet.","Aún no se ha publicado contenido."]
 );
 
+// Textos adicionais do fluxo de contas demonstrativas da Sprint M3.
+entries.push(
+ ["Modo de demonstração local ativo.","Local demonstration mode is active.","Modo de demostración local activo."],
+ ["Você pode criar uma conta de aluno, docente ou gestor e entrar com ela. O perfil é reconhecido automaticamente no login. Os dados ficam somente neste navegador, não em um banco remoto.","Create a student, faculty, or manager demo account and sign in. Your role is detected automatically. Data is stored only in this browser, not a remote database.","Cree una cuenta de demostración de alumno, docente o gestor e inicie sesión. El perfil se detecta automáticamente. Los datos se guardan solo en este navegador, no en una base remota."],
+ ["Não use e-mail ou senha pessoais.","Do not use your personal email address or password.","No utilice su correo o contraseña personales."],
+ ["Este modo não concede acesso institucional. Para contas reais e controle de permissões é necessário configurar o Nhost.","This mode does not grant institutional access. Real accounts and permissions require configuring Nhost.","Este modo no concede acceso institucional. Las cuentas reales y los permisos requieren configurar Nhost."],
+ ["Entre com seu e-mail e sua senha. Seu perfil será identificado pela conta criada, sem precisar escolhê-lo novamente.","Sign in using your email and password. Your role will be detected automatically from your account.","Ingrese su correo y contraseña. El perfil se reconocerá automáticamente según su cuenta."],
+ ["Escolha seu perfil de aluno, docente ou gestor. No modo local, o acesso do gestor é uma simulação; no Nhost real, exige aprovação.","Choose a student, faculty, or manager profile. Local manager access is simulated; real Nhost access requires approval.","Elija un perfil de alumno, docente o gestor. El acceso local del gestor es simulado; el acceso real en Nhost requiere aprobación."],
+ ["Uma conta de gestor pode experimentar a interface editorial no modo de demonstração, mas isso não representa autorização institucional. Em um sistema real, apenas o backend pode conceder permissões administrativas.","A manager demo account can try the editorial interface, but this does not grant institutional access. Real administrative permissions must be assigned on the server.","Una cuenta demo de gestor puede probar la interfaz editorial, pero no concede acceso institucional. Solo el servidor puede asignar permisos administrativos reales."],
+ ["Na demonstração, seu progresso fica neste navegador. Com um backend configurado, poderá ficar associado à sua conta.","In the demo, progress remains in this browser. With a configured backend, it can be linked to your account.","En la demostración, el progreso queda en este navegador. Con un backend configurado, puede asociarse a su cuenta."],
+ ["Conteúdos e orientações","Content and guidance","Contenidos y orientaciones"],
+ ["No modo local, as publicações são somente uma simulação salva neste navegador; não aparecem para outros visitantes e não são informações oficiais. Com Nhost, somente gestores autorizados no servidor podem publicar.","In local mode, announcements are simulated and saved only in this browser; they are not official or visible to other visitors. With Nhost, only server-authorized managers can publish.","En modo local, las publicaciones son simuladas y se guardan solo en este navegador; no son oficiales ni visibles para otros visitantes. Con Nhost, solo gestores autorizados en el servidor pueden publicar."],
+ ["A conta de gestor terá um painel ilustrativo salvo somente neste navegador; não concede autorização institucional.","The manager account has an illustrative panel saved only in this browser; it does not grant institutional access.","La cuenta de gestor tendrá un panel ilustrativo guardado solo en este navegador; no concede acceso institucional."],
+ ["Gestor demonstrativo (sem autorização real)","Demo manager (no real authorization)","Gestor demostrativo (sin autorización real)"],
+ ["GESTÃO DEMONSTRATIVA · SOMENTE NO NAVEGADOR","DEMO MANAGEMENT · BROWSER ONLY","GESTIÓN DEMOSTRATIVA · SOLO EN EL NAVEGADOR"],
+ ["Conta demonstrativa criada. Seus dados existem apenas neste navegador; não use senha pessoal.","Demo account created. Data remains only in this browser; do not use a personal password.","Cuenta demo creada. Los datos quedan solo en este navegador; no use su contraseña personal."],
+ ["Comunicado demonstrativo salvo somente neste navegador. Não foi publicado pela DRI.","Demo announcement saved only in this browser. It was not published by the DRI.","Comunicado demo guardado solo en este navegador. No fue publicado por la DRI."]
+);
+
 const maps={en:new Map(entries.map(row=>[row[0],row[1]])),es:new Map(entries.map(row=>[row[0],row[2]]))};
 const originalTexts=new WeakMap();
 const originalPlaceholders=new WeakMap();
