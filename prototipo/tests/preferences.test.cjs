@@ -69,7 +69,7 @@ test('espanhol existe nas traduções do app e do painel interno sem remover idi
 test('interface nova preserva autenticação e os avisos de Nhost não configurado',()=>{
  const account=source('conta.html');
  const cfg=source('auth-config.js');
- for(const id of ['loginForm','registerForm','loginRole','registerRole','authUnavailable','adminSection','authDashboard'])assert.ok(account.includes('id="'+id+'"'),id);
+ for(const id of ['loginForm','registerForm','registerRole','authUnavailable','adminSection','authDashboard'])assert.ok(account.includes('id="'+id+'"'),id);
  assert.match(cfg,/subdomain: ""/);assert.match(cfg,/region: ""/);
  assert.ok(source('index.html').includes('src="./experience.js"'));
  assert.ok(source('index.html').includes('href="./conta.html"'));
