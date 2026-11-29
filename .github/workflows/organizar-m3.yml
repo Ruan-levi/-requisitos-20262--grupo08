@@ -1,0 +1,30 @@
+name: Organizar Milestone M3 (Pitch Final)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/organizar-m3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Criar M3 e vincular questões do pitch
+        shell: bash
+        run: |
+          set -euo pipefail
+          title="M3 — Pitch Final e Validação (Sprint 3)"
+          milestone="$(gh api "repos/$REPO/milestones?state=all&per_page=100" --jq '.[] | select(.title=="M3 — Pitch Final e Validação (Sprint 3)") | .number' | head -n 1)"
+          if [[ -z "$milestone" ]]; then
+            milestone="$(gh api -X POST "repos/$REPO/milestones" -f title="$title" -f description="Sprint 3: 24 a 30/11/2026. Pitch final em 01/12/2026: problema, público, solução, funcionalidades, demonstração, benefícios e evolução das issues." -f due_on="2026-12-01T02:59:59Z" --jq .number)"
+          fi
+          for issue in 33 34 35; do
+            gh api -X PATCH "repos/$REPO/issues/$issue" -F milestone="$milestone" >/dev/null
+          done
+          echo "Milestone M3 #$milestone vinculada a #33 #34 #35" >> "$GITHUB_STEP_SUMMARY"
