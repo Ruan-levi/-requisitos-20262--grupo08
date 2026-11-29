@@ -74,7 +74,7 @@ O GitHub pode ser atualizado por esta integração, mas **a conta Nhost não est
 3. Antes de configurar o navegador, aplicar `nhost/migrations/0001_portal_identity.sql`, rastrear as cinco tabelas e conferir as permissões Hasura YAML. **Não colar admin-secret ou URL PostgreSQL com senha em arquivos públicos, issues ou mensagens.**
 4. Em Auth, manter cadastro público com role Hasura `user`, não `admin`; confirmar email. Um pedido `requested_role=administrador` é autodeclarado, não concede `portal_admin_grants`.
 5. Inserir no `prototipo/auth-config.js` apenas `subdomain`/`region`. **Somente depois** dessas validações a interface deixa a simulação local e usa Nhost Auth/Hasura reais.
-6. Registrar testes end-to-end com duas contas fictícias, verificando favoritos e checklist isolados; verificar que aluno/docente/solicitante de gestor não podem editar comunicados, e que uma concessão manual no banco habilita o editor. O logout deve invalidar token de atualização. Não encerrar [issue #15](../issues/15) sem evidências.
+6. Registrar testes end-to-end com duas contas fictícias, verificando favoritos e checklist isolados; verificar que aluno/docente/solicitante de gestor não podem editar comunicados, e que uma concessão manual no banco habilita o editor. O logout deve invalidar token de atualização. Não encerrar [issue #15](https://github.com/Ruan-levi/-requisitos-20262--grupo08/issues/15) sem evidências.
 
 ### O que está aplicado e o que ainda não está
 
