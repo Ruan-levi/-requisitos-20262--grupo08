@@ -25,14 +25,15 @@
 2. **Público e objetivos (1:05–1:55):** estudantes, docentes e internacionais; DRI como fonte oficial, nunca substituída.
 3. **Solução e diferencial (1:55–2:55):** informação dentro do portal, depois saída contextual aos sites oficiais.
 4. **Funcionalidades (2:55–3:50):** programas, destinos, documentos, jornada, tradução e tema.
-5. **Demonstração ao vivo (3:50–6:20):** catálogo → Espanha → Salamanca → roteiro; dupla titulação → documentação → jornada.
+5. **Demonstração ao vivo (3:50–6:20):** catálogo → Espanha → Salamanca → roteiro; dupla titulação → documentação → jornada. Se houver tempo, criar conta fictícia e mostrar perfil detectado automaticamente; conta real Nhost não configurada.
 6. **Evolução por sprint + GitHub (6:20–7:55):** M1 (visão/elicitação/RF-RNF/UML), M2 (SRS formal/matriz/wireframes/protótipo/CI), M3 (refinamento, auditoria, pitch). Abrir issues e milestones, reconhecer pendências reais.
 7. **Impactos e limites / encerramento (7:55–9:00):** clareza e autonomia; não há inscrições, vagas em tempo real, homologação ou autenticação Nhost remota.
 
 ## Evidências e status sem exageros
 
 - **Implementado / demonstrável:** aplicação estática, SPA, conteúdo interno, filtros, destinos, roteiros, checklists informativos, preferências locais.
-- **Preparado, mas não conectado:** cliente de autenticação Nhost/GraphQL, migrações PostgreSQL/Hasura e formulários de cadastro.
+- **Demonstração M3:** cadastro aluno/docente/gestor ilustrativo, login automático por perfil, favoritos e checklist locais, painéis pessoais, simulação editorial do gestor (somente navegador). Não há autorização, conta ou publicação real no Nhost.
+- **Preparado, mas não conectado:** cliente Nhost/GraphQL e migrações PostgreSQL/Hasura, sem serviço remoto configurado.
 - **Sem evidência suficiente:** entrevista real (#3), submissão AVA (#10), validação visual cross-browser (#13/#16), conferência integral de links (#14), GitHub Project (#17).
 - **Controles de qualidade:** testes de código em `prototipo/tests`, GitHub Actions; execução atual deve ser conferida antes da banca.
 - **Atenção às sprints:** criação tardia de artefatos complementares deve ser apresentada como refinamento posterior, nunca retroativamente.
@@ -42,7 +43,8 @@
 
 - [x] Material do pitch estruturado segundo todos os seis itens do enunciado.
 - [x] Issues #33, #34 e #35 criadas para organizar a preparação M3.
-- [ ] Conferir o workflow de criação/associação da milestone M3 no GitHub Actions.
+- [x] Milestone M3 (#3) criada e issues #33–#35 vinculadas (verificação por issue #33); issue #36 acrescentada para a melhoria de login.
+- [ ] Conferir o resultado da CI e da publicação após a melhoria de login.
 - [ ] Testar rotas do protótipo publicadas em navegador desktop e celular.
 - [ ] Ensaiar por 8 a 10 minutos, distribuindo falas entre os três integrantes.
 - [ ] Entregar PDF no AVA e registrar evidência do envio.
