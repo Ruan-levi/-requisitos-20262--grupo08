@@ -103,9 +103,9 @@
     identity=account;
     visible($("authGuest"),false);visible($("authDashboard"),true);
     $("accountGreeting").textContent=ui("Olá,")+" "+account.name+"!";
-    $("accountDetails").textContent=ui("Perfil:")+" "+roleText(account.role)+(account.isAdmin?" · "+ui("Gestor autorizado"):account.isDemoManager?" · Gestor demonstrativo (sem autorização real)":"");
+    $("accountDetails").textContent=ui("Perfil:")+" "+roleText(account.role)+(account.isAdmin?" · "+ui("Gestor autorizado"):account.isDemoManager?" · "+ui("Gestor demonstrativo (sem autorização real)"):"");
     const canEdit=!!(account.isAdmin||account.isDemoManager);
-    $("adminModeLabel").textContent=account.isDemoManager?"GESTÃO DEMONSTRATIVA · SOMENTE NO NAVEGADOR":"GESTÃO AUTORIZADA";
+    $("adminModeLabel").textContent=ui(account.isDemoManager?"GESTÃO DEMONSTRATIVA · SOMENTE NO NAVEGADOR":"GESTÃO AUTORIZADA");
     visible($("teacherSection"),account.role==="docente");
     visible($("adminPending"),account.requestedRole==="administrador"&&!account.isAdmin&&!account.isDemoManager);
     visible($("adminSection"),canEdit);
@@ -186,7 +186,7 @@
     $("registerRole").dispatchEvent(new Event('change'));
     if(identity){
       $("accountGreeting").textContent=ui("Olá,")+" "+identity.name+"!";
-      $("accountDetails").textContent=ui("Perfil:")+" "+roleText(identity.role)+(identity.isAdmin?" · "+ui("Gestor autorizado"):identity.isDemoManager?" · Gestor demonstrativo (sem autorização real)":"");
+      $("accountDetails").textContent=ui("Perfil:")+" "+roleText(identity.role)+(identity.isAdmin?" · "+ui("Gestor autorizado"):identity.isDemoManager?" · "+ui("Gestor demonstrativo (sem autorização real)"):"");
       renderFavorites();
       if(identity.isAdmin||identity.isDemoManager)renderEditorialList(editorialCache);
     }
