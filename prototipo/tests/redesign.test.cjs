@@ -51,5 +51,7 @@ test('novos menus possuem traduções PT-BR e inglês', () => {
 test('README oferece link real do Figma sem fingir backend', () => {
   const readme=fs.readFileSync(path.join(base, '../README.md'),'utf8');
   assert.match(readme,/https:\/\/www\.figma\.com\/design\/wINNQ9DbvhYKjjxyRV2lYc/);
-  assert.match(readme,/não introduzem backend|não possui login|não possui login, API ou banco|não possui login, API/i);
+  assert.match(readme,/sem backend remoto configurado|sem conexão real/i);
+  assert.match(readme,/contas demonstrativas locais/i);
+  assert.match(readme,/sem permissão institucional/i);
 });
