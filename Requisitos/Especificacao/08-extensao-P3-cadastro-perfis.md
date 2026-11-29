@@ -30,7 +30,7 @@
 | Caso | Atores | Pré-condição | Fluxo principal | Exceção / garantia |
 |---|---|---|---|---|
 | **UC10 — Cadastrar conta** | Aluno, docente, solicitante de gestor | Nhost configurado e cadastro habilitado | Selecionar perfil, nome, email e senha → enviar ao Nhost → confirmar e-mail conforme configuração | Solicitação de gestor **não** recebe papel privilegiado |
-| **UC11 — Entrar e sair** | Aluno, docente, gestor autorizado | Conta cadastrada | Selecionar área → autenticar no Nhost → consultar perfil no Hasura → exibir área → sair | Se perfil escolhido não coincide com autorização real, não abre área |
+| **UC11 — Entrar e sair** | Aluno, docente, gestor autorizado | Conta cadastrada | Informar e-mail/senha → autenticar no Nhost → consultar perfil no Hasura → exibir a área correspondente → sair | A aplicação não pede seleção redundante de perfil no login; permissões são determinadas no servidor |
 | **UC12 — Salvar universidades** | Aluno, docente | Sessão válida | Selecionar destino → salvar → visualizar lista → remover | Hasura limita registros ao usuário autenticado |
 | **UC13 — Manter checklist pessoal** | Aluno, docente | Sessão válida | Marcar etapa → enviar mutação → atualizar estado | Falha restaura marcação anterior; não divulga dados a terceiros |
 | **UC14 — Solicitar gestor** | Usuário no cadastro | Nhost configurado | Selecionar administrador → registrar solicitação no campo metadata → responsável analisa no backend | Autorizar requer concessão explícita por canal privilegiado |
@@ -60,3 +60,12 @@
 **Importante:** componentes entregues são código aplicável, mas **o serviço de autenticação e banco PostgreSQL remoto ainda depende de projeto Nhost autenticado**. Cadastro e login reais não funcionam enquanto o `auth-config.js` estiver vazio; a interface mostra essa condição explicitamente.
 
 Esta extensão não altera os casos UC01–UC09 ou o escopo histórico da P1/P2.
+
+
+## 5. Atualização de demonstração M3 — 29/11/2026
+
+Para demonstrar UC10–UC16 **sem alegar autenticação real**, foi acrescentado o módulo `prototipo/demo-auth.js`. Quando `auth-config.js` contém subdomínio/região Nhost válidos, a UI mantém o cliente remoto e as permissões Hasura; caso contrário, habilita **modo acadêmico local**, com cadastro em um único navegador, login por e-mail/senha e identificação automática de aluno/docente/solicitante de gestor. A senha não fica em claro: seu derivado PBKDF2 com sal é salvo localmente, mas isso **não transforma o navegador em servidor seguro**. Não usar e-mail/senha reais.
+
+Favoritos, checklist e comunicados demonstrativos ficam no armazenamento local, isolados por conta. O solicitante de gestor pode experimentar a interface editorial **apenas como simulação**, sem `isAdmin`, sem concessão na tabela `portal_admin_grants`, sem acesso a documentos administrativos e sem publicação oficial/remota. A ativação de Nhost e testes reais continuam pendentes; nenhum RF de segurança/autorização do produto real é considerado concluído por este modo.
+
+Os artefatos P1 e P2 permanecem como histórico; esta atualização registra o comportamento efetivo da M3.
