@@ -12,6 +12,7 @@
 <script src="./account-locale.js" defer></script>
 <script src="./auth-config.js" defer></script>
 <script src="./auth-client.js" defer></script>
+<script src="./demo-auth.js" defer></script>
 <script src="./auth-ui.js" defer></script>
     <script src="./media-fallback.js" defer></script>
 </head>
@@ -24,21 +25,20 @@
 </div></header>
 <main id="authMain" class="container">
 <section class="welcome institutional-welcome"><div class="institutional-welcome__content"><span class="eyebrow">ACESSO PESSOAL · PROTÓTIPO ACADÊMICO</span><h1>Seu próximo passo, do seu jeito.</h1><p>Uma área de preparação para alunos, docentes e gestores. Organize universidades de interesse, consulte documentos e acompanhe suas próximas etapas.</p><a href="./#/painel">Continuar explorando sem login →</a></div><div class="institutional-welcome__photo"><img src="https://unifor.br/documents/20143/703914/alunos-campus-banner-desktop-foto-ares-soares.jpg/94be9ce8-ac7a-9e71-ef7e-8bda5fd6361b?t=1755791605275" alt="Imagem ilustrativa de atividades acadêmicas na Universidade de Fortaleza" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Vida acadêmica na Unifor</span></div></section>
-<div id="authUnavailable" class="notification warning" hidden role="status"><strong>Integração Nhost pendente.</strong> As telas estão prontas, mas o projeto de autenticação e o banco precisam ser criados e conectados para aceitar cadastros reais. Nenhuma senha é armazenada neste site.</div>
+<div id="authUnavailable" class="notification warning" hidden role="status"><strong>Modo de demonstração local ativo.</strong> Você pode criar uma conta de aluno, docente ou gestor e entrar com ela. O perfil é reconhecido automaticamente no login. Os dados ficam somente neste navegador, não em um banco remoto. <strong>Não use e-mail ou senha pessoais.</strong> Este modo não concede acesso institucional. Para contas reais e controle de permissões é necessário configurar o Nhost.</div>
 <div id="authStatus" class="notification" role="status" aria-live="polite" hidden></div>
 <section id="authGuest" class="auth-layout" aria-label="Acesso de usuários">
 <div class="panel">
 <div class="tabs" role="tablist" aria-label="Entrar ou criar conta"><button type="button" class="selected" data-tab="login" role="tab" aria-selected="true" aria-controls="loginPanel">Entrar</button><button type="button" data-tab="register" role="tab" aria-selected="false" aria-controls="registerPanel">Criar conta</button></div>
 <div id="loginPanel" role="tabpanel">
-<h2>Boas-vindas de volta</h2><p>Escolha sua área de acesso e use seu e-mail e sua senha.</p>
+<h2>Boas-vindas de volta</h2><p>Entre com seu e-mail e sua senha. Seu perfil será identificado pela conta criada, sem precisar escolhê-lo novamente.</p>
 <form id="loginForm">
-<label for="loginRole">Entrar como</label><select id="loginRole" name="role"><option value="aluno">Aluno</option><option value="docente">Professor / docente</option><option value="administrador">Administrador / gestor</option></select>
 <label for="loginEmail">E-mail</label><input type="email" id="loginEmail" autocomplete="username" maxlength="254" required placeholder="voce@exemplo.com">
 <label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
 <button type="submit" class="primary" data-auth-action>Entrar na minha conta</button>
 </form></div>
 <div id="registerPanel" role="tabpanel" hidden>
-<h2>Crie sua conta</h2><p>Escolha seu perfil. O cadastro administrativo é uma solicitação e exige aprovação.</p>
+<h2>Crie sua conta</h2><p>Escolha seu perfil de aluno, docente ou gestor. No modo local, o acesso do gestor é uma simulação; no Nhost real, exige aprovação.</p>
 <form id="registerForm">
 <label for="registerRole">Tipo de cadastro</label><select id="registerRole" name="role"><option value="aluno">Aluno</option><option value="docente">Professor / docente</option><option value="administrador">Administrador / gestor (solicitar acesso)</option></select>
 <p id="roleHelp" class="role-help">Para estudantes: salve destinos e organize sua preparação.</p>
@@ -54,7 +54,7 @@
 <article><span>🎓</span><div><h3>Aluno</h3><p>Consulte programas, salve universidades e organize seu checklist de preparação.</p></div></article>
 <article><span>👩‍🏫</span><div><h3>Docente</h3><p>Acesse orientações de mobilidade acadêmica e mantenha seus interesses organizados.</p></div></article>
 <article><span>🛡️</span><div><h3>Administrador</h3><p>Gerencie conteúdos apenas após aprovação formal do acesso pelo responsável do projeto.</p></div></article>
-<p class="fine">Por segurança, escolher “administrador” não concede permissões de gestor. Todo acesso administrativo depende de autorização no banco de dados.</p>
+<p class="fine">Uma conta de gestor pode experimentar a interface editorial no modo de demonstração, mas isso não representa autorização institucional. Em um sistema real, apenas o backend pode conceder permissões administrativas.</p>
 </aside></section>
 <section id="authDashboard" hidden class="dash">
 <div class="dash-header"><div><span class="eyebrow">SUA ÁREA</span><h2 id="accountGreeting">Olá!</h2><p id="accountDetails"></p></div><button type="button" id="logoutButton" class="secondary">Sair da conta</button></div>
@@ -77,7 +77,7 @@
 <option value="concordia">Concordia University — Canadá</option>
 <option value="appstate">Appalachian State University — Estados Unidos</option></select>
 <button id="addFavorite" type="button" class="secondary">Salvar universidade</button><ul id="favoritesList" class="favorite-list"></ul></section>
-<section class="panel"><h3>Meu checklist</h3><p>O progresso é salvo na sua conta, se o backend estiver configurado.</p>
+<section class="panel"><h3>Meu checklist</h3><p>Na demonstração, seu progresso fica neste navegador. Com um backend configurado, poderá ficar associado à sua conta.</p>
 <div id="checklist">
 <label><input type="checkbox" data-check="programa"> Definir a modalidade</label>
 <label><input type="checkbox" data-check="edital"> Consultar o edital vigente</label>
@@ -88,7 +88,7 @@
 </div><a href="./#/documentos">Consultar documentação →</a></section></div>
 <section id="teacherSection" class="role-section" hidden><h3>Espaço do docente</h3><p>Consulte os programas de mobilidade docente, pesquisa internacional e cooperação acadêmica.</p><a href="./#/docentes">Abrir orientações para docentes →</a></section>
 <section id="adminPending" class="notification warning" hidden><strong>Acesso de gestor em análise.</strong> Seu pedido foi registrado no cadastro; um administrador autorizado precisa conceder acesso no banco. Enquanto isso, você pode utilizar a área comum.</section>
-<section id="adminSection" class="panel role-section" hidden><span class="eyebrow">GESTÃO AUTORIZADA</span><h3>Publicar orientação institucional</h3><p>Apenas usuários explicitamente autorizados no banco podem enviar registros editoriais. Estes conteúdos são um módulo complementar e não alteram as páginas fixas existentes.</p>
+<section id="adminSection" class="panel role-section" hidden><span class="eyebrow" id="adminModeLabel">GESTÃO AUTORIZADA</span><h3>Conteúdos e orientações</h3><p>No modo local, as publicações são somente uma simulação salva neste navegador; não aparecem para outros visitantes e não são informações oficiais. Com Nhost, somente gestores autorizados no servidor podem publicar.</p>
 <form id="editorialForm">
 <label for="editorialTitle">Título</label><input id="editorialTitle" minlength="5" maxlength="160" required>
 <label for="editorialBody">Texto</label><textarea id="editorialBody" required minlength="12" rows="5"></textarea>
