@@ -1,9 +1,9 @@
-/* Interface de contas do Portal de Internacionalização.
-   Usar apenas com um projeto Nhost próprio; sem simular autenticação offline. */
+/* Contas e perfis: Nhost quando configurado; modo acadêmico local quando não houver backend. */
 (function(){
   "use strict";
   const $=id=>document.getElementById(id);
-  const client=window.PortalNhost.createClient(window.PORTAL_NHOST_CONFIG||{});
+  const realClient=window.PortalNhost.createClient(window.PORTAL_NHOST_CONFIG||{});
+  const client=realClient.configured?realClient:window.PortalDemoAuth.createClient();
   let identity=null;
   let favoriteIds=new Set();
   let editorialCache=[];
@@ -38,7 +38,7 @@
   $("registerRole").addEventListener("change",event=>{
     const role=event.target.value;
     $("roleHelp").textContent=ui(role==="administrador"?
-      "O cadastro solicita acesso de gestor. Somente uma autorização no banco habilitará as funções administrativas.":
+      (client.demo?"A conta de gestor terá um painel ilustrativo salvo somente neste navegador; não concede autorização institucional.":"O cadastro solicita acesso de gestor. Somente uma autorização no banco habilitará as funções administrativas."):
       role==="docente"?"Área acadêmica para docentes, pesquisa e interesses pessoais. O perfil é autodeclarado.":"Área do estudante, com favoritos e checklist sincronizados.");
   });
   function renderFavorites(){
@@ -103,12 +103,14 @@
     identity=account;
     visible($("authGuest"),false);visible($("authDashboard"),true);
     $("accountGreeting").textContent=ui("Olá,")+" "+account.name+"!";
-    $("accountDetails").textContent=ui("Perfil:")+" "+roleText(account.role)+(account.isAdmin?" · "+ui("Gestor autorizado"):"");
+    $("accountDetails").textContent=ui("Perfil:")+" "+roleText(account.role)+(account.isAdmin?" · "+ui("Gestor autorizado"):account.isDemoManager?" · Gestor demonstrativo (sem autorização real)":"");
+    const canEdit=!!(account.isAdmin||account.isDemoManager);
+    $("adminModeLabel").textContent=account.isDemoManager?"GESTÃO DEMONSTRATIVA · SOMENTE NO NAVEGADOR":"GESTÃO AUTORIZADA";
     visible($("teacherSection"),account.role==="docente");
-    visible($("adminPending"),account.requestedRole==="administrador"&&!account.isAdmin);
-    visible($("adminSection"),account.isAdmin);
+    visible($("adminPending"),account.requestedRole==="administrador"&&!account.isAdmin&&!account.isDemoManager);
+    visible($("adminSection"),canEdit);
     try{
-      await Promise.all([refreshFavorites(),refreshProgress(),...(account.isAdmin?[refreshEditorial()]:[])]);
+      await Promise.all([refreshFavorites(),refreshProgress(),...(canEdit?[refreshEditorial()]:[])]);
     }catch(e){message("Sua conta foi autenticada, mas há dados indisponíveis: "+e.message,true);}
   }
   $("loginForm").addEventListener("submit",async event=>{
@@ -116,13 +118,6 @@
     busy(form,true);message("");
     try{
       const account=await client.login({email:$("loginEmail").value,password:$("loginPassword").value});
-      const requested=$("loginRole").value;
-      const allowed=requested==="administrador"?account.isAdmin:requested===account.role;
-      if(!allowed){
-        await client.logout();throw new Error(requested==="administrador"?
-          "Esta conta ainda não recebeu autorização de gestor. Entre com seu perfil comum.":
-          "O perfil escolhido não corresponde à sua conta. Selecione a opção correta.");
-      }
       $("loginPassword").value="";
       await showIdentity(account);message("Autenticação concluída.");
     }catch(e){message(e.message,true);}
@@ -139,8 +134,10 @@
       });
       form.reset();
       $("registerPassword").value="";$("registerConfirm").value="";
-      if(client.session?.accessToken){await showIdentity(await client.loadIdentity());}
-      message(result.needsVerification?
+      if(client.session){await showIdentity(await client.loadIdentity());}
+      message(client.demo?
+        "Conta demonstrativa criada. Seus dados existem apenas neste navegador; não use senha pessoal.":
+        result.needsVerification?
         "Cadastro solicitado. Verifique seu e-mail e confirme a conta antes de entrar. A aprovação de gestor é separada.":
         "Cadastro registrado. O acesso de gestor, caso solicitado, depende de aprovação no banco.");
     }catch(e){message(e.message,true);}
@@ -167,23 +164,21 @@
     finally{input.disabled=false;}
   });
   $("editorialForm").addEventListener("submit",async event=>{
-    event.preventDefault();if(!identity?.isAdmin){message("Acesso administrativo não autorizado.",true);return;}
+    event.preventDefault();if(!identity?.isAdmin&&!identity?.isDemoManager){message("Acesso administrativo não autorizado.",true);return;}
     const form=event.currentTarget;busy(form,true);
     try{
       await client.createEditorial({
         title:$("editorialTitle").value,body:$("editorialBody").value,
         sourceUrl:$("editorialSource").value,status:$("editorialStatus").value
       });
-      form.reset();await refreshEditorial();message("Conteúdo registrado no banco. Publicações só são visíveis quando aprovadas.");
+      form.reset();await refreshEditorial();message(client.demo?
+        "Comunicado demonstrativo salvo somente neste navegador. Não foi publicado pela DRI.":
+        "Conteúdo registrado no banco. Publicações só são visíveis quando aprovadas.");
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}
   });
   async function start(){
-    if(!client.configured){
-      visible($("authUnavailable"),true);
-      document.querySelectorAll("#authGuest input,#authGuest select,#authGuest button[data-auth-action]").forEach(el=>el.disabled=true);
-      return;
-    }
+    if(client.demo)visible($("authUnavailable"),true);
     try{const current=await client.restore();if(current)await showIdentity(current);}
     catch(e){message("Não foi possível restaurar a sessão: "+e.message,true);}
   }
@@ -191,9 +186,9 @@
     $("registerRole").dispatchEvent(new Event('change'));
     if(identity){
       $("accountGreeting").textContent=ui("Olá,")+" "+identity.name+"!";
-      $("accountDetails").textContent=ui("Perfil:")+" "+roleText(identity.role)+(identity.isAdmin?" · "+ui("Gestor autorizado"):"");
+      $("accountDetails").textContent=ui("Perfil:")+" "+roleText(identity.role)+(identity.isAdmin?" · "+ui("Gestor autorizado"):identity.isDemoManager?" · Gestor demonstrativo (sem autorização real)":"");
       renderFavorites();
-      if(identity.isAdmin)renderEditorialList(editorialCache);
+      if(identity.isAdmin||identity.isDemoManager)renderEditorialList(editorialCache);
     }
     if(lastMessage && !$("authStatus").hidden)$("authStatus").textContent=ui(lastMessage);
   });
