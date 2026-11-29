@@ -30,7 +30,7 @@ Protótipo acadêmico de um portal inspirado no atendimento da **Diretoria de Re
 | Públicos | Orientações específicas para alunos, docentes e internacionais | [Painel](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/painel) |
 | Atendimento | Contatos e links institucionais para confirmar informações | [Contatos](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/contatos) |
 
-**Contas:** existe interface de cadastro e login com perfis de aluno, docente e solicitação de administrador. O sistema **não possui login funcional conectado a um banco Nhost remoto** nesta versão; o cadastro real permanece indisponível até a configuração segura do backend. Escolher “gestor” não concede privilégios administrativos.
+**Contas:** em [conta.html](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html), alunos, docentes e gestores podem criar **contas demonstrativas locais**, entrar com e-mail/senha e ter o perfil identificado automaticamente; favoritos e checklists ficam salvos **somente no navegador atual**. O gestor pode experimentar um painel editorial **simulado**, sem permissão institucional ou publicação remota. A integração Nhost Auth/Hasura continua pronta, porém **sem backend remoto configurado**; não use senhas pessoais/reais nem confunda a demonstração com autenticação real.
 
 ## 🎤 Pitch — como demonstrar
 
@@ -65,7 +65,7 @@ Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfigur
 
 ## Desenvolvimento
 
-**Stack atual:** HTML5, CSS3 e JavaScript; hospedagem estática no GitHub Pages. O projeto contém cliente Nhost Auth/GraphQL e scripts PostgreSQL/Hasura para implantação futura, ainda sem conexão real.
+**Stack atual:** HTML5, CSS3 e JavaScript; hospedagem estática no GitHub Pages; modo demonstrativo de contas com Web Crypto PBKDF2 e armazenamento local isolado por perfil. O projeto preserva cliente Nhost Auth/GraphQL e scripts PostgreSQL/Hasura para implantação futura, ainda sem conexão real.
 
 Rodar os testes a partir da raiz do repositório:
 
