@@ -60,6 +60,7 @@ Os artefatos históricos da P1 e P2 foram preservados porque comprovam as decis�
 | Protótipo e testes | [Documentação técnica](prototipo/README.md) |
 | Configuração futura do Nhost | [Instruções de implantação](GestaoConfiguracao/11-implantacao-autenticacao-nhost.md) |
 | Registro e auditorias anteriores | [Gestão de configuração](GestaoConfiguracao/README.md) |
+| Pitch Final M3 e auditoria P1/P2 | [Roteiro, checklist e evidências M3](GestaoConfiguracao/13-pitch-final-M3.md) |
 
 Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfiguracao/` para rastreabilidade, sem necessidade de criar um relatório para cada pequena alteração de interface.
 
@@ -75,6 +76,7 @@ node --test prototipo/tests/*.test.cjs
 
 - [GitHub Actions — CI e publicação](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions)
 - [Issues e pendências](https://github.com/Ruan-levi/-requisitos-20262--grupo08/issues)
+- [Milestones M1, M2 e M3](https://github.com/Ruan-levi/-requisitos-20262--grupo08/milestones)
 - [Referência de marca — Unifor](https://unifor.br/central-de-marca)
 - [DRI — Unifor (fonte institucional)](https://unifor.br/dri/inicial)
 
