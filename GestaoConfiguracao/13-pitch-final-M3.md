@@ -48,3 +48,38 @@
 - [ ] Testar rotas do protótipo publicadas em navegador desktop e celular.
 - [ ] Ensaiar por 8 a 10 minutos, distribuindo falas entre os três integrantes.
 - [ ] Entregar PDF no AVA e registrar evidência do envio.
+
+## Auditoria consolidada P1–P2–M3 (29/11/2026)
+
+**Verificação:** leitura de visão, stakeholders, elicitação, RF/RNF, regras, backlog, SRS IEEE 830, matriz de consistência, diagramas, HTML/JS do protótipo, testes e issues. Esta auditoria é documental e automatizada; não substitui entrevistas, homologação DRI nem teste de usuários em navegadores diferentes.
+
+| Entrega | Evidência disponível | Limitações que permanecem |
+|---|---|---|
+| P1/M1 — visão e stakeholders | `Requisitos/Elicitacao/01-documento-de-visao.md`, `02-stakeholders.md` | Necessidades são hipóteses acadêmicas ainda não validadas empiricamente |
+| P1/M1 — entrevistas | Roteiros e achados documentais em `03-roteiros-e-resultados.md`; entrevista de persona **simulada** em `04-persona-e-entrevista-simulada.md` | **#3 aberta:** faltam entrevistas reais e revisão por evidências; não inventar participantes |
+| P1/M1 — requisitos, regras, backlog | RF/RNF, RN, US01–US12 e prioridades MoSCoW em `Requisitos/Especificacao` | Regras de gestão/editoria são propositivas, não aprovadas pela DRI |
+| P1/M1 — UML | `diagrams/01-casos-de-uso`, `02-componentes` e `03-implantacao`, arquivos PlantUML + SVG | Alguns componentes da versão conceitual não estão implantados; consultar correção P2 |
+| P2/M2 — SRS IEEE 830 | `06-SRS-IEEE830-P2.md` com RF01–RF14, RNF01–RNF09 e UC01–UC09 | Deve-se distinguir requisito especificado de software implementado |
+| P2/M2 — consistência | `07-matriz-consistencia-P2.md` relaciona RF, UC, regras, UML, wireframes e telas; UML revisada em `*-P2` | Cobertura de tela parcial para alguns RF; governança depende de backend |
+| P2/M2 — prototipação | 25 wireframes SVG e galeria; protótipo HTML/CSS/JS em GitHub Pages | Revisão visual cross-browser, acessibilidade e links externos em #13/#14/#16 |
+| M3 — login demonstrativo | `prototipo/demo-auth.js` e `auth-ui.js`; usuário aluno/docente/gestor ilustrativo, favoritos, checklist e login que identifica perfil | Não é Nhost remoto, servidor nem autorização real; não usar dados pessoais; #36 continua aberta para teste visual |
+| M3 — pitch | Roteiro de 9 minutos, PDF/PPTX preparados no chat, issues #33–#36 e Milestone M3 (#3) | PDF do chat precisa ser enviado no AVA; não há comprovação de ensaio, entrega ou publicação PDF dentro do GitHub |
+
+### Rastreabilidade a apresentar em sala
+
+- **Necessidade documental AD01 (localizar orientações)** → RF02 → UC02 → casos de uso e busca/filtros → catálogo navegável.
+- **Necessidade documental AD02 (entender procedimentos)** → RF04–RF05 → UC de consulta → programas, documentos, Salamanca e links contextuais.
+- **Necessidade documental AD03 (governança)** → RF09–RF14 → UC editoriais → wireframes de login/gestão e demonstração M3; **autorização no servidor ainda não implementada**.
+- **Público original:** estudantes, docentes, estudantes internacionais, visitantes e responsáveis institucionais, com acesso público livre.
+
+### Verificação do GitHub
+
+- Professor `marcelobezerra-dotcom`: permissão **write** confirmada por consulta ao GitHub em 29/11/2026. Manter evidência da permissão e do convite.
+- M1 e M2 preservadas; M3 criada (número 3), e issues #33–#36 são acompanhadas sem fechar tarefas que exigem evidência externa.
+- [CI aprovada](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46280917345) e [publicação Pages concluída](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46280917371) para revisão de 29/11, incluindo 76 testes de projeto.
+- **Nomenclatura:** o repositório atual possui hífen inicial (`-requisitos-20262--grupo08`), diferente do formato nominal solicitado (`requisitos-20262--grupoX`). Renomear pode afetar o link do Pages e entregas já compartilhadas; não executar sem atualizar links e testar redirecionamentos.
+- **AVA:** ainda não existe prova de submissão de P1/P2/M3, operação feita fora deste repositório.
+
+### Segurança do modo de demonstração
+
+O módulo local utiliza PBKDF2 com sal para evitar armazenar senhas legíveis, mas **não garante segurança de autenticação em ambiente público**. Dados são editáveis por quem controla o navegador, podem ser apagados ao limpar o armazenamento e não sincronizam entre dispositivos. A área editorial de gestor é ilustrativa; nenhuma configuração do Nhost ou concessão de acesso institucional é criada no modo local.
