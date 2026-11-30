@@ -40,3 +40,22 @@ test("interface em modo local mantém o login aberto e identifica perfil pela co
   assert.match(ui,/realClient\.configured\?realClient:window\.PortalDemoAuth\.createClient/);
   assert.doesNotMatch(ui,/input\.disabled=true;\s*return;/);
 });
+
+
+test("links da conta apontam ao index.html, nao ao fragmento da pagina de cadastro",()=>{
+  const fs=require("node:fs"),path=require("node:path"),base=path.resolve(__dirname,"..");
+  const account=fs.readFileSync(path.join(base,"conta.html"),"utf8");
+  const announcements=fs.readFileSync(path.join(base,"publicacoes.html"),"utf8");
+  const ui=fs.readFileSync(path.join(base,"auth-ui.js"),"utf8");
+  for(const [name,html] of [["conta",account],["publicacoes",announcements]]){
+    assert.doesNotMatch(html,/href="\.\/#\//,name+": links nao devem permanecer no documento secundario");
+    assert.match(html,/href="\.\/index\.html#\/painel"/);
+  }
+  assert.match(ui,/a\.href="\.\/index\.html#\/destinos\/"/);
+});
+test("gestor demonstrativo identificado sem rotulo inicial de aluno",()=>{
+  const fs=require("node:fs"),path=require("node:path"),base=path.resolve(__dirname,"..");
+  const ui=fs.readFileSync(path.join(base,"auth-ui.js"),"utf8");
+  assert.match(ui,/account\.isDemoManager\?ui\("Gestor demonstrativo \(sem autorização real\)"\):roleText\(account\.role\)/);
+  assert.match(ui,/identity\.isDemoManager\?ui\("Gestor demonstrativo \(sem autorização real\)"\):roleText\(identity\.role\)/);
+});
