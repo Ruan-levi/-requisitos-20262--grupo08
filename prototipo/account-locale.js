@@ -96,7 +96,7 @@ entries.push(
  ["Enviar à revisão","Send for review","Enviar a revisión"],
  ["Publicar","Publish","Publicar"],
  ["Situação editorial atualizada.","Editorial status updated.","Estado editorial actualizado."],
- ["Área do estudante, com favoritos e checklist sincronizados.","Student space with saved universities and a synchronized checklist.","Espacio del estudiante con universidades favoritas y lista sincronizada."],
+ ["Área do estudante, com favoritos e checklist salvos na sua conta.","Student space with favorites and checklist saved to your account.","Espacio del estudiante con favoritos y lista de preparación guardados en su cuenta."],
  ["Área acadêmica para docentes, pesquisa e interesses pessoais. O perfil é autodeclarado.","Faculty space for academic mobility and research. The role is self-declared.","Espacio académico para docentes, movilidad e investigación. El perfil es autodeclarado."],
  ["O cadastro solicita acesso de gestor. Somente uma autorização no banco habilitará as funções administrativas.","Manager registration is a request. Only backend approval enables administrative tools.","El registro de gestor es una solicitud. Solo la autorización en la base de datos permite administrar."],
  ["Os comunicados aguardam a configuração do banco Nhost do projeto. As demais páginas públicas continuam acessíveis.","Announcements are waiting for the Nhost database to be configured. Public pages remain available.","Los comunicados esperan la configuración de Nhost. Las páginas públicas siguen disponibles."],
