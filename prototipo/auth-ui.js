@@ -39,7 +39,7 @@
     const role=event.target.value;
     $("roleHelp").textContent=ui(role==="administrador"?
       (client.demo?"A conta de gestor terá um painel ilustrativo salvo somente neste navegador; não concede autorização institucional.":"O cadastro solicita acesso de gestor. Somente uma autorização no banco habilitará as funções administrativas."):
-      role==="docente"?"Área acadêmica para docentes, pesquisa e interesses pessoais. O perfil é autodeclarado.":"Área do estudante, com favoritos e checklist sincronizados.");
+      role==="docente"?"Área acadêmica para docentes, pesquisa e interesses pessoais. O perfil é autodeclarado.":"Área do estudante, com favoritos e checklist salvos na sua conta.");
   });
   function renderFavorites(){
     const ul=$("favoritesList");ul.replaceChildren();
@@ -51,7 +51,7 @@
     for(const id of [...favoriteIds].sort()){
       const li=document.createElement("li");
       const a=document.createElement("a");
-      a.href="./#/destinos/"+encodeURIComponent(id);
+      a.href="./index.html#/destinos/"+encodeURIComponent(id);
       a.textContent=[...selects.options].find(option=>option.value===id)?.textContent||labels.get(id)||id;
       const remove=document.createElement("button");
       remove.type="button";remove.textContent=ui("Remover");
@@ -103,7 +103,7 @@
     identity=account;
     visible($("authGuest"),false);visible($("authDashboard"),true);
     $("accountGreeting").textContent=ui("Olá,")+" "+account.name+"!";
-    $("accountDetails").textContent=ui("Perfil:")+" "+roleText(account.role)+(account.isAdmin?" · "+ui("Gestor autorizado"):account.isDemoManager?" · "+ui("Gestor demonstrativo (sem autorização real)"):"");
+    $("accountDetails").textContent=ui("Perfil:")+" "+(account.isAdmin?ui("Gestor autorizado"):account.isDemoManager?ui("Gestor demonstrativo (sem autorização real)"):roleText(account.role));
     const canEdit=!!(account.isAdmin||account.isDemoManager);
     $("adminModeLabel").textContent=ui(account.isDemoManager?"GESTÃO DEMONSTRATIVA · SOMENTE NO NAVEGADOR":"GESTÃO AUTORIZADA");
     visible($("teacherSection"),account.role==="docente");
@@ -186,7 +186,7 @@
     $("registerRole").dispatchEvent(new Event('change'));
     if(identity){
       $("accountGreeting").textContent=ui("Olá,")+" "+identity.name+"!";
-      $("accountDetails").textContent=ui("Perfil:")+" "+roleText(identity.role)+(identity.isAdmin?" · "+ui("Gestor autorizado"):identity.isDemoManager?" · "+ui("Gestor demonstrativo (sem autorização real)"):"");
+      $("accountDetails").textContent=ui("Perfil:")+" "+(identity.isAdmin?ui("Gestor autorizado"):identity.isDemoManager?ui("Gestor demonstrativo (sem autorização real)"):roleText(identity.role));
       renderFavorites();
       if(identity.isAdmin||identity.isDemoManager)renderEditorialList(editorialCache);
     }
