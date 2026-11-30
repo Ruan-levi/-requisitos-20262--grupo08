@@ -8,6 +8,9 @@ Inspirada nas recomendações de gestão de configuração do [LAPIS](https://gi
 |---|---|---|
 | `docs` | Documentar requisitos e levantamento | `docs(M1): esclarecer RF03 e critério de aceite` |
 | `fix` | Corrigir links, rastreabilidade ou UML | `fix(uml): revisar ator de consulta` |
+| `feat` | Evoluir protótipo ou implementar fluxo de demonstração | `feat(M3): cadastrar contas demonstrativas` |
+| `test` | Acrescentar testes e cobertura de validação | `test(M3): validar perfil e cadastro` |
+| `style` | Melhorar identidade visual | `style(M3): padronizar interface` |
 | `refactor` | Reorganizar documentos sem alterar a proposta | `refactor(repo): adotar estrutura LAPIS` |
 | `chore` | Organização do fluxo de trabalho | `chore(M1): revisar issues` |
 
@@ -23,7 +26,10 @@ Inspirada nas recomendações de gestão de configuração do [LAPIS](https://gi
 ## Baselines e próximas entregas
 
 - **M1:** documentação inicial de visão, elicitação, especificação e UML.
-- **Futuras versões:** aprofundamento de SRS, fluxos de casos de uso e possível prototipação, sujeitos aos enunciados.
+- **M2:** SRS IEEE 830, consistência UML e wireframes/protótipo navegável.
+- **M3:** aprimoramento do protótipo, demonstração local de cadastro e pitch de 8–10 minutos.
+- **Histórico real:** as revisões complementares ocorreram após o início do projeto; os commits originais preservam suas datas e não devem ser retrodatados.
+- **Futuras evoluções:** Nhost remoto e validações de usuários, explicitamente pendentes.
 - Criar uma **tag de baseline somente após revisão e aprovação**; este documento **não declara tags já criadas**.
 - Não inventar atas, entrevistas, homologações, commits de outros membros ou aceites institucionais.
 
