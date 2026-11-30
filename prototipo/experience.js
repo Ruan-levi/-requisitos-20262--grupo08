@@ -22,7 +22,7 @@
     docsads: 'https://unifor.br/documents/d/nei/analise-e-desenvolvimento-de-sistemas-2025',
     docseng: 'https://unifor.br/documents/d/nei/engenharia-da-computacao-2025',
     docsenf: 'https://unifor.br/documents/d/nei/enfermagem-2025',
-    docsdireito: 'https://unifor.br/documents/d/guest/universidades-conveniadas-direito-2025',
+    docsdireito: 'https://unifor.br/documents/d/nei/direito-2025-2',
     docspos: 'https://unifor.br/documents/d/nei/universidades-conveniadas-pos-graduacao-2024-2'
   };
   const i18n = {
