@@ -42,9 +42,9 @@
 ## Checklist do grupo
 
 - [x] Material do pitch estruturado segundo todos os seis itens do enunciado.
-- [x] Issues #33, #34 e #35 criadas para organizar a preparação M3.
+- [x] Issues #33–#36 organizadas: #33 (slides) e #36 (cadastro demonstrativo) concluídas; #34 (apresentação) e #35 (entrega) aguardam evidências externas.
 - [x] Milestone M3 (#3) criada e issues #33–#35 vinculadas (verificação por issue #33); issue #36 acrescentada para a melhoria de login.
-- [ ] Conferir o resultado da CI e da publicação após a melhoria de login.
+- [x] CI e publicação do protótipo aprovadas: [CI](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46320204993) e [GitHub Pages](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46320204966).
 - [ ] Testar rotas do protótipo publicadas em navegador desktop e celular.
 - [ ] Ensaiar por 8 a 10 minutos, distribuindo falas entre os três integrantes.
 - [ ] Entregar PDF no AVA e registrar evidência do envio.
@@ -83,3 +83,12 @@
 ### Segurança do modo de demonstração
 
 O módulo local utiliza PBKDF2 com sal para evitar armazenar senhas legíveis, mas **não garante segurança de autenticação em ambiente público**. Dados são editáveis por quem controla o navegador, podem ser apagados ao limpar o armazenamento e não sincronizam entre dispositivos. A área editorial de gestor é ilustrativa; nenhuma configuração do Nhost ou concessão de acesso institucional é criada no modo local.
+
+## Conferência para a avaliação GitHub — 30/11/2026
+
+- **Professor:** permissão `write` para `marcelobezerra-dotcom` confirmada pela API do GitHub em 30/11/2026. A imagem de convite pendente da P1 é histórica; ver [registro atualizado](../evidencias/registro-convite-professor.md).
+- **Entregáveis versionados:** visão/stakeholders/roteiro/RF-RNF/regras/backlog da P1, SRS IEEE 830 e matriz da P2, UML PlantUML e SVG, 25 wireframes, protótipo navegável, roteiro de pitch M3.
+- **Ponto de atenção:** a versão **PDF final dos slides**, preparada fora do repositório, **ainda não está versionada no GitHub**. Para cumprir a versão PDF da disciplina, enviar o arquivo `Pitch_Internacionaliza_Grupo08_M3_Design_Profissional.pdf` pela opção **Add file → Upload files** em uma pasta `Apresentacao/`, registrar commit `docs(M3): versionar PDF do pitch final` e conferir a visualização. Não há comprovante de envio no AVA.
+- **Nome do repositório:** `-requisitos-20262--grupo08` diverge do padrão `requisitos-20262--grupo08` por um hífen inicial extra. Uma renomeação exige atualização de links e conferência de GitHub Pages; não foi realizada automaticamente para preservar a apresentação em 01/12.
+- **GitHub Projects/Kanban:** ainda não comprovado; issue #17 permanece aberta. As milestones e issues, por outro lado, estão versionadas/registradas no próprio GitHub.
+- **Organização das issues:** histórias previstas na [lista do LAPIS](https://github.com/marcelobezerra-dotcom/Lapis-unifor) estão contempladas por assuntos, mas foram agrupadas em issues mais abrangentes. Não foram criadas duplicatas artificiais.
