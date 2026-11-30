@@ -1,0 +1,28 @@
+name: "QA | Links institucionais"
+on:
+  push:
+    branches: [main]
+    paths:
+      - "prototipo/**"
+      - ".github/workflows/qa-links.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  urls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Conferir links com HEAD HTTP, distinguindo restricoes de acesso
+        run: node prototipo/e2e/check-links.cjs
+      - name: Registrar tabela de URLs conferidas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-links-institucionais
+          path: qa-links-report.json
+          if-no-files-found: ignore
