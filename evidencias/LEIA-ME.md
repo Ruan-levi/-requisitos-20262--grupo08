@@ -1,5 +1,7 @@
 # Evidências de entrega — Grupo 08
 
+> **Atualização em 30/11/2026:** o professor `marcelobezerra-dotcom` possui acesso **`write`** confirmado por consulta direta às permissões do GitHub. A imagem histórica abaixo mostra um convite que ainda estava pendente na data da captura; **não representa mais o estado atual da permissão**.
+
 Este diretório guarda a comprovação exigida para a **Atividade P1 — Requisitos e Modelagem de Sistemas, UNIFOR (2026.2)**.
 
 ## 1. Convite ao professor — evidência visual já incorporada
@@ -12,11 +14,11 @@ A equipe forneceu uma captura da página de colaboradores do repositório. **A i
 
 - O usuário `marcelobezerra-dotcom` consta na lista de **convites enviados**.
 - O status mostrado é **Pending Invite** (aguardando aceitação).
-- **Não comprova aceite nem acesso efetivamente concedido ao repositório.**
+- **A captura sozinha** não comprova aceite; **o acesso atual foi confirmado separadamente em 30/11/2026** (permissão `write`).
 
 [**Abrir o registro e visualizar o print**](registro-convite-professor.md)
 
-> **Atenção à regra geral da disciplina:** o professor deve ter **acesso garantido**, e a falta de acesso pode resultar em **desconto de até 50% da nota**. Recomenda-se acompanhar o aceite e guardar outra captura do estado **colaborador aceito**, caso apareça.
+> **Atenção à regra geral da disciplina:** o professor deve ter **acesso garantido**, e a falta de acesso pode resultar em **desconto de até 50% da nota**. A permissão foi confirmada pelo GitHub. Para comprovação visual no AVA, é recomendável guardar uma captura atualizada da lista de colaboradores.
 
 ### Caso o professor exija o PNG como arquivo separado
 
@@ -36,6 +38,6 @@ A pasta de documentos contém [análise documental e roteiros](../Requisitos/Eli
 
 ## 3. Entrega no AVA
 
-O enunciado da P1 exige **link do repositório** e **print ou confirmação do convite ao professor**. O registro visual está acessível pelo link acima, mas a equipe ainda deve conferir a aceitação do convite e submeter a atividade no AVA, dentro do prazo aplicável.
+O enunciado da P1 exige **link do repositório** e **print ou confirmação do convite ao professor**. O registro visual está acessível pelo link acima, e a permissão atual do professor está confirmada. A equipe ainda deve **submeter a atividade no AVA e registrar o comprovante**, dentro do prazo aplicável.
 
 **Sem afirmação de submissão:** não há comprovação nesta pasta de que a atividade já tenha sido enviada no AVA.
