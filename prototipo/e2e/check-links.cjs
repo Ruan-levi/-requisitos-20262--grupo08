@@ -10,7 +10,9 @@ for(const f of files){
     let url;try{url=new URL(raw)}catch{continue}
     if(!/^https?:$/.test(url.protocol))continue;
     if(!/\.(edu|br|es|pt|de|ca|nl|mx|ar|org|com|gov)(\/|$)/i.test(url.hostname+url.pathname))continue;
-    if(url.hostname==="www.w3.org"||url.hostname==="schema.org")continue;
+    if(url.hostname==="www.w3.org"||url.hostname==="schema.org"||url.pathname==="/..." )continue;
+    // URLs de Figma podem retornar 404 a clientes HTTP sem sessão, mesmo quando o arquivo é acessível no navegador.
+    if(/(^|\\.)figma\\.com$/.test(url.hostname))continue;
     if(!urls.has(url.href))urls.set(url.href,new Set());
     urls.get(url.href).add(f);
   }
