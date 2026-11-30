@@ -64,6 +64,18 @@ Os artefatos históricos da P1 e P2 foram preservados porque comprovam as decis�
 
 Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfiguracao/` para rastreabilidade, sem necessidade de criar um relatório para cada pequena alteração de interface.
 
+## Entregas da disciplina — P1, P2 e M3
+
+| Sprint | Evidência principal | Acompanhamento |
+|---|---|---|
+| **M1 / P1 — Elicitação e UML inicial** | [Visão, stakeholders, roteiros e achados](Requisitos/Elicitacao/README.md) · [RF/RNF, regras e backlog](Requisitos/Especificacao/README.md) · [UML](diagrams/README.md) | [Milestone M1](https://github.com/Ruan-levi/-requisitos-20262--grupo08/milestone/1); entrevista real e comprovante AVA ainda pendentes |
+| **M2 / P2 — SRS e protótipo** | [SRS IEEE 830](Requisitos/Especificacao/06-SRS-IEEE830-P2.md) · [consistência](Requisitos/Especificacao/07-matriz-consistencia-P2.md) · [25 wireframes](prototipo/wireframes/README.md) · [aplicação](prototipo/README.md) | [Milestone M2](https://github.com/Ruan-levi/-requisitos-20262--grupo08/milestone/2); QA manual/links/Project pendentes |
+| **M3 — Pitch final** | [Roteiro de 9 minutos, conteúdo e auditoria](GestaoConfiguracao/13-pitch-final-M3.md) · [protótipo navegável](https://ruan-levi.github.io/-requisitos-20262--grupo08/) | [Milestone M3](https://github.com/Ruan-levi/-requisitos-20262--grupo08/milestone/3); material de slides concluído, apresentação e comprovante AVA pendentes |
+
+**Acesso exigido:** o colaborador `marcelobezerra-dotcom` possui permissão **`write` confirmada em 30/11/2026**; [registro de evidências e captura histórica](evidencias/registro-convite-professor.md). A captura antiga mostrava um convite pendente naquela data, e não o estado atual.
+
+**Conferência antes do AVA:** o **PDF final dos slides** já foi gerado para a equipe, mas **ainda não aparece versionado nesta pasta do GitHub**. É necessário enviá-lo via **Add file → Upload files** (sugestão: `Apresentacao/Pitch_Internacionaliza_Grupo08_M3_Design_Profissional.pdf`). Não há comprovação de envio das atividades no AVA. O nome atual do repositório tem um hífen inicial extra em relação ao padrão pedido; uma renomeação exige revisar os links do GitHub Pages e dos slides.
+
 ## Desenvolvimento
 
 **Stack atual:** HTML5, CSS3 e JavaScript; hospedagem estática no GitHub Pages; modo demonstrativo de contas com Web Crypto PBKDF2 e armazenamento local isolado por perfil. O projeto preserva cliente Nhost Auth/GraphQL e scripts PostgreSQL/Hasura para implantação futura, ainda sem conexão real.
