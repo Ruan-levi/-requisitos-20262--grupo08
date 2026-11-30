@@ -1,0 +1,39 @@
+name: "QA | Navegador real (Chromium)"
+on:
+  push:
+    branches: [main]
+    paths:
+      - "prototipo/**"
+      - ".github/workflows/qa-navegador.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar motor Chromium e Playwright
+        run: |
+          npm install --no-save --no-audit playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Subir protótipo estático
+        run: |
+          python3 -m http.server 8765 --directory prototipo > /tmp/portal-qa.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8765/conta.html >/dev/null && break
+            sleep 1
+          done
+      - name: Executar fluxos reais no navegador
+        run: node prototipo/e2e/browser-qa.cjs
+      - name: Anexar evidências (desktop, mobile e gestor)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-qa-chromium
+          path: qa-*.png
+          if-no-files-found: ignore
