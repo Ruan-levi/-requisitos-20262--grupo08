@@ -38,3 +38,9 @@ O workflow [Organizar M2](../.github/workflows/organizar-m2.yml) cria a mileston
 ## Próxima etapa — autenticação e Nhost
 
 [Guia de integração e segurança do Nhost](11-implantacao-autenticacao-nhost.md). A implantação real exige criar um projeto dedicado e aplicar SQL e permissões Hasura; o projeto antigo e os backups permanecem preservados.
+
+## Entrega M3 / Sprint 3
+
+[Pitch final e roteiro de 9 minutos](13-pitch-final-M3.md) · [Milestone M3](https://github.com/Ruan-levi/-requisitos-20262--grupo08/milestone/3) · [Protótipo público](https://ruan-levi.github.io/-requisitos-20262--grupo08/).
+
+**30/11/2026:** slides e roteiro preparados; falta versionar o PDF no GitHub e comprovar o envio pelo AVA. A issue de preparação do pitch (#33) foi fechada, mas apresentação em sala (#34) e entrega final (#35) não foram confundidas com trabalhos já realizados. A permissão do professor foi confirmada diretamente como `write`.
