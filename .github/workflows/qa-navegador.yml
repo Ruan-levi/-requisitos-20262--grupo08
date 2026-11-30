@@ -11,19 +11,19 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Instalar motor Chromium e Playwright
-        run: |
-          npm install --no-save --no-audit playwright@1.56.1
-          npx playwright install --with-deps chromium
+      - name: Instalar Playwright e servidor local
+        run: npm install --no-save --no-audit playwright@1.56.1 http-server@14.1.1
       - name: Subir protótipo estático
         run: |
-          python3 -m http.server 8765 --directory prototipo > /tmp/portal-qa.log 2>&1 &
+          npx http-server prototipo -p 8765 -a 127.0.0.1 -c-1 > /tmp/portal-qa.log 2>&1 &
           for i in $(seq 1 20); do
             curl -fsS http://127.0.0.1:8765/conta.html >/dev/null && break
             sleep 1
