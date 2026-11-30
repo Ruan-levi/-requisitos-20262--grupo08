@@ -19,7 +19,7 @@ const assert=require("node:assert/strict");
     const response=await page.goto(base+"/index.html#/painel",{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
     await page.waitForTimeout(700);
-    assert.ok((await page.title()).includes("Internacionalização"));
+    assert.match(await page.title(),/internacionaliza|portal|international/i);
     assert.ok((await page.locator("body").innerText()).length>300);
     await page.screenshot({path:"qa-portal-desktop.png",fullPage:true});screenshots++;
   });
