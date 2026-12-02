@@ -35,9 +35,11 @@ O workflow [Organizar M2](../.github/workflows/organizar-m2.yml) cria a mileston
 
 [Revisão de navegação, processos, documentação, dupla titulação, links e riscos de demonstração](09-auditoria-transversal-pitch-2026.md). O documento inclui um roteiro de pitch de 5–7 minutos e uma matriz das funcionalidades demonstráveis.
 
-## Próxima etapa — autenticação e Nhost
+## Funcionamento demonstrativo após feedback (02/12/2026)
 
-[Guia de integração e segurança do Nhost](11-implantacao-autenticacao-nhost.md). A implantação real exige criar um projeto dedicado e aplicar SQL e permissões Hasura; o projeto antigo e os backups permanecem preservados.
+A implementação atual é **somente estática no GitHub Pages**, com formulário de login fictício, perfis de aluno/docente/gestor e a aba Comunicação integrada ao portal. Não há servidor de autenticação, banco remoto ou atendimento institucional.
+
+[Extensão dos requisitos UC10–UC21](../Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md) · [Matriz atual de rastreabilidade](../Requisitos/Especificacao/09-matriz-rastreabilidade-prototipo-atual.md) · [Casos de uso demonstrativos em SVG](../diagrams/04-casos-de-uso-demonstracao.svg).
 
 ## Entrega M3 / Sprint 3
 
