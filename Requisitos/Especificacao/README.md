@@ -21,4 +21,8 @@ O documento [SRS 0.1](04-SRS-preliminar.md) permanece no histórico da M1. A nov
 
 ## P3 — Ampliação de cadastro e perfis
 
-[Extensão dos requisitos e casos UC10–UC16](08-extensao-P3-cadastro-perfis.md): cadastro de aluno, docente e pedido de gestor, login, favoritos, checklist e gestão editorial. O arquivo é aditivo à SRS da P2 e distingue implementação cliente de backend ainda não provisionado.
+[Extensão de requisitos UC10–UC21](08-extensao-P3-cadastro-perfis.md): demonstração com formulário de login, aluno/docente/gestor, mensagens dirigidas, respostas, candidatura e gestão de comunicados **somente no navegador**.
+
+[Matriz RF15-D–RF25-D × UC × tela × testes](09-matriz-rastreabilidade-prototipo-atual.md): rastreabilidade entre especificação e funções verificadas na versão atual. [Novo diagrama de casos de uso demonstrados](../../diagrams/04-casos-de-uso-demonstracao.svg).
+
+As entregas P1/P2 são registros acadêmicos da proposta inicial; a extensão posterior registra o que o protótipo realmente simula.
