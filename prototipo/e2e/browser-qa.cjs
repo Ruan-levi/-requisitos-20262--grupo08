@@ -37,7 +37,12 @@ const assert=require("node:assert/strict");
   });
   async function portalLogin(role){
     await page.goto(base+"/index.html#inicio",{waitUntil:"domcontentloaded"});
-    await page.locator('.header-actions [data-portal-account]').click();
+    const desktopLogin=page.locator('.header-actions [data-portal-account]');
+    if(await desktopLogin.isVisible())await desktopLogin.click();
+    else{
+      await page.locator("#menuButton").click();
+      await page.locator(".site-header .main-nav.is-open .mobile-account-link").click();
+    }
     await page.waitForURL(url=>url.pathname.endsWith("/conta.html"));
     await page.locator('[data-demo-fill="'+role+'"]').click();
     const email=role+"@demo.com";
