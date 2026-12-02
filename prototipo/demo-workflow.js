@@ -26,7 +26,13 @@
           subject:"Aproveitamento de disciplinas",recipientRole:"gestor",status:"aberto",createdAt:"2026-11-28T09:00:00.000Z",
           updatedAt:"2026-11-28T09:00:00.000Z",messages:[
             {senderId:"demo-aluno",senderName:"Marina Almeida",senderRole:"aluno",text:"Como posso organizar uma consulta sobre equivalência de disciplinas?",at:"2026-11-28T09:00:00.000Z"}
-          ]}
+          ]},
+        {id:"DUV-1003",authorId:"demo-aluno-lucas",authorName:"Lucas Monteiro",
+          category:"academico",recipientRole:"docente",subject:"Orientação para equivalência de disciplinas",
+          status:"aberto",createdAt:"2026-11-29T08:00:00.000Z",updatedAt:"2026-11-29T08:00:00.000Z",
+          messages:[{senderId:"demo-aluno-lucas",senderName:"Lucas Monteiro",senderRole:"aluno",
+            text:"Professor, como comparar disciplinas estrangeiras com as matérias do meu curso?",
+            at:"2026-11-29T08:00:00.000Z"}]}
       ],
       applications:[
         {id:"CAN-2001",authorId:"demo-aluno",authorName:"Marina Almeida",program:"Intercâmbio acadêmico",
