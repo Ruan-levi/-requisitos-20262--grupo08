@@ -60,7 +60,7 @@ A presença de uma universidade numa lista institucional **não garante vagas ou
 
 ### 4. Evoluções futuras não implementadas
 
-**Login editorial (10) → edição (11) → permissões (12); sinalização (13).** Essas quatro telas permanecem **apenas planejadas** na SRS. A aplicação pública não possui cadastro, autenticação, área privada ou banco de dados integrado. A branch de preparação Nhost não alterou a aplicação.
+**Login editorial (10) → edição (11) → permissões (12); sinalização (13).** Essas quatro telas permanecem **apenas planejadas** na SRS. **Nota de versão:** esta galeria retrata a etapa P2. A versão atual já demonstra cadastro fictício, login local e a aba Comunicação com perfis distintos, mas não dispõe de banco de dados institucional. Consulte a [extensão de requisitos pós-feedback](../../Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md).
 
 ## Relação com a entrega P2
 
