@@ -254,6 +254,18 @@ const assert=require("node:assert/strict");
     const width=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:window.innerWidth}));
     assert.ok(width.page<=width.viewport+4,"A aba Comunicação não deve causar rolagem horizontal: "+JSON.stringify(width));
   });
+  await scenario("painel gestor em tela de celular",async()=>{
+    await page.goto(base+"/index.html#inicio",{waitUntil:"domcontentloaded"});
+    await page.locator('[data-portal-logout]').click();
+    await portalLogin("gestor");
+    await page.goto(base+"/index.html#/administracao",{waitUntil:"domcontentloaded"});
+    await page.locator("#agreementEditorForm").waitFor({state:"visible",timeout:10000});
+    const box=await page.locator("#portalAdmin").boundingBox();
+    assert.ok(box&&box.width>280,"Painel administrativo precisa ser renderizado no celular");
+    const viewport=await page.evaluate(()=>({page:document.documentElement.scrollWidth,screen:window.innerWidth}));
+    assert.ok(viewport.page<=viewport.screen+4,"Administração não pode causar rolagem horizontal: "+JSON.stringify(viewport));
+    await page.screenshot({path:"qa-administracao-mobile.png",fullPage:true});screenshots++;
+  });
   await scenario("sem chamadas remotas de autenticação ou mensagens",async()=>{
     assert.deepEqual(unexpectedRemoteApiCalls,[]);
   });
