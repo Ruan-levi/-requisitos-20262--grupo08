@@ -72,8 +72,10 @@ function createClient(options={}){
   }
   function listAll(original){
     const s=state();
-    return original.map(d=>({...d,demoStatus:s.hidden.includes(d.id)?"oculto":s.edits[d.id]?"editado":"original"}))
-      .concat(s.custom.map(x=>({...asDestination(x),demoStatus:"adicionado"})));
+    return original.map(d=>({
+      ...(s.edits[d.id]?asDestination(s.edits[d.id],d):d),
+      demoStatus:s.hidden.includes(d.id)?"oculto":s.edits[d.id]?"editado":"original"
+    })).concat(s.custom.map(x=>({...asDestination(x),demoStatus:"adicionado"})));
   }
   function savedFields(data){
     return {...data,stepsText:data.stepsText||(
