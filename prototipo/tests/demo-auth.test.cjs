@@ -40,9 +40,9 @@ test("interface em modo local mantém o login aberto e identifica perfil pela co
   assert.match(ui,/const client=window\.PortalDemoAuth\.createClient\(\)/);
   assert.doesNotMatch(html,/src="\.\/auth-client\.js"/);
   assert.doesNotMatch(html,/src="\.\/auth-config\.js"/);
-  assert.match(html,/data-demo-role="aluno"/);
-  assert.match(html,/data-demo-role="docente"/);
-  assert.match(html,/data-demo-role="gestor"/);
+  assert.match(html,/data-demo-fill="aluno"/);
+  assert.match(html,/data-demo-fill="docente"/);
+  assert.match(html,/data-demo-fill="gestor"/);
   assert.doesNotMatch(ui,/input\.disabled=true;\s*return;/);
 });
 
@@ -92,5 +92,5 @@ test("portal conserva area publica e disponibiliza Comunicacao somente com login
  assert.match(index,/src="\.\/portal-communication\.js"/);
  assert.match(router,/case 'comunicacao'/);
  assert.match(authUI,/window\.location\.assign\("\.\/index\.html#inicio"\)/);
- assert.doesNotMatch(authUI,/data-demo-role/);
+ assert.doesNotMatch(authUI,/data-demo-fill/);
 });
