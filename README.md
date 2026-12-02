@@ -11,7 +11,7 @@ Protótipo acadêmico de um portal inspirado no atendimento da **Diretoria de Re
 | 🌐 **Aplicação navegável** | **[Abrir o internacionaliza.](https://ruan-levi.github.io/-requisitos-20262--grupo08/)** |
 | 🎨 **Figma** | **[Visualizar as telas do projeto](https://www.figma.com/design/wINNQ9DbvhYKjjxyRV2lYc)** |
 | 🧩 **Wireframes** | [Galeria com 25 telas](https://ruan-levi.github.io/-requisitos-20262--grupo08/wireframes/) |
-| 🔐 **Contas e perfis** | [Aluno, docente e solicitação de gestor](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html) |
+| 🔐 **Contas e perfis** | [Acessar perfis aluno, docente e gestor sem senha](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html) |
 | 📚 **Requisitos e casos de uso** | [Documentação acadêmica](Requisitos/README.md) |
 
 **Experiência:** modo claro/escuro, português (PT), inglês (EN) e espanhol (ES) para a interface. As preferências são salvas apenas no navegador. Páginas e documentos institucionais extensos podem permanecer no idioma em que foram publicados.
@@ -30,7 +30,9 @@ Protótipo acadêmico de um portal inspirado no atendimento da **Diretoria de Re
 | Públicos | Orientações específicas para alunos, docentes e internacionais | [Painel](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/painel) |
 | Atendimento | Contatos e links institucionais para confirmar informações | [Contatos](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/contatos) |
 
-**Contas:** em [conta.html](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html), alunos, docentes e gestores podem criar **contas demonstrativas locais**, entrar com e-mail/senha e ter o perfil identificado automaticamente; favoritos e checklists ficam salvos **somente no navegador atual**. O gestor pode experimentar um painel editorial **simulado**, sem permissão institucional ou publicação remota. A integração Nhost Auth/Hasura continua pronta, porém **sem backend remoto configurado**; não use senhas pessoais/reais nem confunda a demonstração com autenticação real.
+**Contas e atendimento simulados:** na [área de perfis](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html), é possível **entrar diretamente como aluno, docente ou gestor, sem senha e sem cadastro**, usando identidades predefinidas. O aluno envia dúvidas e manifestações de interesse de candidatura; o docente orienta e registra pareceres; o gestor responde, muda estados e publica comunicados ilustrativos. Tudo é armazenado **somente neste navegador**, sem comunicação real, servidor ou Nhost. A demonstração não substitui editais, inscrição ou atendimento oficial. Use somente dados fictícios.
+
+**Como testar:** selecione Aluno → envie uma dúvida → selecione Docente → responda → volte ao Aluno para visualizar a resposta. No mesmo painel, é possível simular candidatura, parecer docente e alteração de situação pelo Gestor. [Detalhes da demonstração e limitações](prototipo/README.md).
 
 ## 🎤 Pitch — como demonstrar
 
@@ -78,7 +80,7 @@ Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfigur
 
 ## Desenvolvimento
 
-**Stack atual:** HTML5, CSS3 e JavaScript; hospedagem estática no GitHub Pages; modo demonstrativo de contas com Web Crypto PBKDF2 e armazenamento local isolado por perfil. O projeto preserva cliente Nhost Auth/GraphQL e scripts PostgreSQL/Hasura para implantação futura, ainda sem conexão real.
+**Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; perfis fictícios pré-configurados, conversas, candidaturas e histórico de acompanhamento em armazenamento local. O cliente antigo Nhost Auth/GraphQL e o modelo PostgreSQL/Hasura foram preservados exclusivamente como **material histórico, desconectado das páginas atuais**.
 
 Rodar os testes a partir da raiz do repositório:
 
@@ -94,6 +96,6 @@ node --test prototipo/tests/*.test.cjs
 
 ## Limitações
 
-O protótipo não realiza inscrições, avaliações de elegibilidade ou confirmação automática de bolsas, vagas e convênios. Checklists informativos não representam envio de documentos pessoais. A autenticação precisa de Nhost remoto configurado, migrações verificadas e testes reais antes de receber contas. A homologação pela Unifor e a submissão ao AVA não devem ser presumidas.
+O protótipo não realiza inscrições, avaliações de elegibilidade ou confirmação automática de bolsas, vagas e convênios. Checklists informativos não representam envio de documentos pessoais. Os acessos demonstrativos não constituem autenticação segura nem trocam dados entre computadores; qualquer implantação real exigiria backend e verificação de privacidade e permissões. A homologação pela Unifor e a submissão ao AVA não devem ser presumidas.
 
 **Grupo 08:** Ruan Levi Ferreira Macedo · Lorhan Dejan Ferreira Macedo · Hiago Queiroz Barreto.
