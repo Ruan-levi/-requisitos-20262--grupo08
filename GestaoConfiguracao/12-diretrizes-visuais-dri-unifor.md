@@ -1,7 +1,7 @@
 # Redesign visual — referência de identidade DRI / Unifor
 
 **Portal de Internacionalização · Grupo 08 · 27/11/2026**  
-**Tipo de entrega:** melhoria exclusivamente de apresentação e usabilidade. Os módulos de cadastro, aluno, docente, gestor, Nhost, catálogo de universidades, jornada e documentação permanecem com o mesmo comportamento.
+**Tipo de entrega:** melhoria exclusivamente de apresentação e usabilidade. Os módulos de cadastro, aluno, docente, gestor, catálogo de universidades, jornada e documentação eram tratados sem mudança funcional nesta etapa histórica.
 
 ## 1. Referências institucionais
 
@@ -29,14 +29,14 @@ Usou-se tipografia de sistema em ambiente web para não distribuir arquivos de f
 2. **Página inicial:** hero azul institucional com fotografia da vida universitária e crédito, barra de pesquisa destacada, cartões mais legíveis, transições moderadas e fundo mais claro.
 3. **Conteúdos internos:** painel e menu lateral com áreas de orientação mais claras, critérios de seleção contrastantes, formulários com foco visível, filtros e alertas com hierarquia consistente.
 4. **Contas e perfis:** mesma identidade para login, cadastro, espaço de aluno, espaço docente e área de gestor; sem alteração em papel, status, credenciais, autenticação ou permissões.
-5. **Comunicados:** consistência visual, sem alterar publicações nem consulta ao GraphQL.
+5. **Comunicados:** consistência visual, sem alterar publicações nem a camada de dados da demonstração.
 6. **Responsividade e acessibilidade:** layouts adaptativos, links mais perceptíveis, foco visível e respeito a preferência por movimentos reduzidos.
 
 ## 4. Itens preservados
 
 - 16 instituições de referência em 11 países; etapas e links externos da Salamanca.
 - Requisitos, casos de uso, wireframes e documentação acadêmica.
-- Sistema de cadastro/login previamente adicionado, incluindo aviso de **Nhost remoto ainda não configurado**.
+- Sistema de cadastro/login previamente adicionado, com formulário local de conta fictícia, sem autenticação institucional.
 - Todas as APIs, regras de autorização e migrações existentes.
 - Backups históricos do Projeto 01 e versão anterior da atualização visual.
 
