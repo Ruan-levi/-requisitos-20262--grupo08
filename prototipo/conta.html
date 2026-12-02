@@ -12,8 +12,6 @@
 <script src="./portal-settings.js" defer></script>
 <script src="./account-locale.js" defer></script>
 <script src="./demo-auth.js" defer></script>
-<script src="./demo-workflow.js" defer></script>
-<script src="./demo-workflow-ui.js" defer></script>
 <script src="./auth-ui.js" defer></script>
     <script src="./media-fallback.js" defer></script>
 </head>
@@ -26,24 +24,23 @@
 </div></header>
 <main id="authMain" class="container">
 <section class="welcome institutional-welcome"><div class="institutional-welcome__content"><span class="eyebrow">ACESSO PESSOAL · PROTÓTIPO ACADÊMICO</span><h1>Seu próximo passo, do seu jeito.</h1><p>Uma área de preparação para alunos, docentes e gestores. Organize universidades de interesse, consulte documentos e acompanhe suas próximas etapas.</p><a href="./index.html#/painel">Continuar explorando sem login →</a></div><div class="institutional-welcome__photo"><img src="https://unifor.br/documents/20143/703914/alunos-campus-banner-desktop-foto-ares-soares.jpg/94be9ce8-ac7a-9e71-ef7e-8bda5fd6361b?t=1755791605275" alt="Imagem ilustrativa de atividades acadêmicas na Universidade de Fortaleza" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Vida acadêmica na Unifor</span></div></section>
-<div id="authUnavailable" class="notification warning" role="status"><strong>Demonstração acadêmica — sem banco de dados ou autenticação real.</strong> Escolha um dos três perfis abaixo. Dúvidas, candidaturas e respostas são fictícias e são compartilhadas somente entre perfis <strong>neste navegador</strong>. Não utilize dados pessoais: nenhuma mensagem será enviada à DRI ou à Unifor.</div>
+<div id="authUnavailable" class="notification warning" role="status"><strong>Acesso demonstrativo — sem Nhost.</strong> Use os e-mails e senhas fictícios apresentados abaixo para testar o login de aluno, docente ou gestor. Depois de entrar, você retornará ao portal principal e verá a aba <strong>Comunicação</strong>. As mensagens ficam apenas neste navegador; não use dados pessoais.</div>
 <div id="authStatus" class="notification" role="status" aria-live="polite" hidden></div>
 <section id="authGuest" class="auth-layout" aria-label="Acesso de usuários">
 <div class="panel">
 <section class="demo-access" aria-labelledby="demoAccessTitle">
-<span class="eyebrow">ACESSO IMEDIATO · PERFIS PRÉ-CONFIGURADOS</span>
-<h2 id="demoAccessTitle">Explore o sistema como cada usuário</h2>
-<p>Sem cadastro, sem senha e sem Nhost. Troque de perfil para acompanhar o mesmo atendimento.</p>
+<span class="eyebrow">CREDENCIAIS FICTÍCIAS · PROTÓTIPO ACADÊMICO</span>
+<h2 id="demoAccessTitle">Entrar no portal com um perfil</h2>
+<p>Você pode digitar o e-mail e a senha ou preencher um exemplo abaixo. Clique em <strong>Entrar na minha conta</strong> para simular o login e voltar à página inicial.</p>
 <div class="demo-role-list">
-<button type="button" class="demo-role-card" data-demo-role="aluno"><span aria-hidden="true">🎓</span><strong>Entrar como aluno</strong><small>Enviar dúvidas, acompanhar candidatura, salvar favoritos</small></button>
-<button type="button" class="demo-role-card" data-demo-role="docente"><span aria-hidden="true">📚</span><strong>Entrar como docente</strong><small>Responder questões acadêmicas e registrar parecer</small></button>
-<button type="button" class="demo-role-card" data-demo-role="gestor"><span aria-hidden="true">🛡️</span><strong>Entrar como gestor</strong><small>Gerenciar atendimentos, candidaturas e conteúdos</small></button>
+<article class="demo-role-card"><span aria-hidden="true">🎓</span><strong>Aluno</strong><small>E-mail: <code>aluno@demo.com</code></small><small>Senha: <code>Aluno@12345</code></small><button type="button" class="secondary" data-demo-fill="aluno">Preencher login de aluno</button></article>
+<article class="demo-role-card"><span aria-hidden="true">📚</span><strong>Docente</strong><small>E-mail: <code>docente@demo.com</code></small><small>Senha: <code>Docente@12345</code></small><button type="button" class="secondary" data-demo-fill="docente">Preencher login de docente</button></article>
+<article class="demo-role-card"><span aria-hidden="true">🛡️</span><strong>Gestor</strong><small>E-mail: <code>gestor@demo.com</code></small><small>Senha: <code>Gestor@12345</code></small><button type="button" class="secondary" data-demo-fill="gestor">Preencher login de gestor</button></article>
 </div>
 </section>
-<details class="demo-optional"><summary>Opcional: criar uma conta fictícia com senha ou acessar uma conta local anterior</summary>
 <div class="tabs" role="tablist" aria-label="Entrar ou criar conta"><button type="button" class="selected" data-tab="login" role="tab" aria-selected="true" aria-controls="loginPanel">Entrar</button><button type="button" data-tab="register" role="tab" aria-selected="false" aria-controls="registerPanel">Criar conta</button></div>
 <div id="loginPanel" role="tabpanel">
-<h2>Boas-vindas de volta</h2><p>Use apenas contas fictícias criadas anteriormente neste mesmo navegador. Para apresentar, prefira os três perfis predefinidos acima.</p>
+<h2>Boas-vindas de volta</h2><p>Entre com o e-mail e a senha da conta fictícia que deseja demonstrar. O perfil será reconhecido automaticamente.</p>
 <form id="loginForm">
 <label for="loginEmail">E-mail</label><input type="email" id="loginEmail" autocomplete="username" maxlength="254" required placeholder="voce@exemplo.com">
 <label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
@@ -60,7 +57,7 @@
 <label for="registerConfirm">Confirme a senha</label><input type="password" id="registerConfirm" name="confirm" autocomplete="new-password" minlength="10" maxlength="50" required>
 <button type="submit" class="primary" data-auth-action>Criar conta fictícia local</button>
 </form></div>
-</div></details>
+</div>
 <aside class="info-panel">
 <span class="eyebrow">COMO FUNCIONAM OS PERFIS?</span><h2>Três caminhos, um mesmo portal.</h2>
 <article><span>🎓</span><div><h3>Aluno</h3><p>Consulte destinos e documentos, salve favoritos, envie dúvidas e acompanhe interesse de candidatura.</p></div></article>
@@ -70,7 +67,7 @@
 </aside></section>
 <section id="authDashboard" hidden class="dash">
 <div class="dash-header"><div><span class="eyebrow">SUA ÁREA</span><h2 id="accountGreeting">Olá!</h2><p id="accountDetails"></p></div><button type="button" id="logoutButton" class="secondary">Sair da conta</button></div>
-<div class="demo-switcher"><strong>Trocar perfil na demonstração:</strong> <button type="button" class="secondary" data-demo-role="aluno">🎓 Aluno</button> <button type="button" class="secondary" data-demo-role="docente">📚 Docente</button> <button type="button" class="secondary" data-demo-role="gestor">🛡️ Gestor</button></div>
+<div class="demo-account-portal-link"><a href="./index.html#/comunicacao" class="secondary">Abrir a aba Comunicação no portal →</a><p>Para trocar de perfil, use <strong>Sair da conta</strong> e faça login com outro e-mail fictício.</p></div>
 <div id="personalTools" class="dash-grid">
 <section class="panel"><h3>Universidades favoritas</h3><p>Salve instituições de referência para pesquisar depois. Não há inscrição automática.</p><label for="favoriteDestination">Escolha uma instituição</label><select id="favoriteDestination">
 <option value="salamanca">Universidad de Salamanca — Espanha</option>
@@ -109,42 +106,6 @@
 <label for="editorialStatus">Status</label><select id="editorialStatus"><option value="rascunho">Rascunho</option><option value="revisao">Em revisão</option><option value="publicado">Publicado</option></select>
 <button class="primary" type="submit">Salvar conteúdo</button>
 </form><div id="editorialList"></div></section>
-<div id="workflowStatus" class="notification" role="status" aria-live="polite" hidden></div>
-<section id="studentWorkspace" class="workflow-workspace" hidden aria-labelledby="studentTitle">
- <header class="workflow-heading"><span class="eyebrow">PORTAL DO ALUNO</span><h3 id="studentTitle">Dúvidas, candidatura e acompanhamento</h3><p>Troque para o docente ou gestor para demonstrar como a equipe responde e atualiza as solicitações. Não há envio real.</p></header>
- <div class="workflow-grid">
-  <section class="panel"><h4>Enviar uma dúvida à equipe (simulação)</h4>
-   <form id="studentQuestionForm">
-    <label for="questionCategory">Tipo de dúvida</label><select id="questionCategory" required><option value="documentacao">Documentação</option><option value="academico">Questões acadêmicas</option><option value="edital">Editais e prazos</option><option value="outros">Outro assunto</option></select>
-    <label for="questionSubject">Assunto</label><input id="questionSubject" minlength="5" maxlength="100" required placeholder="Ex.: equivalência de disciplinas">
-    <label for="questionBody">Mensagem</label><textarea id="questionBody" minlength="10" maxlength="1500" required rows="3" placeholder="Descreva sua dúvida fictícia..."></textarea>
-    <button type="submit" class="primary">Enviar dúvida demonstrativa</button>
-   </form>
-  </section>
-  <section class="panel"><h4>Manifestar interesse de candidatura</h4>
-   <p>Etapa de pré-candidatura ilustrativa: não registra candidatura oficial nem envia documentos.</p>
-   <form id="studentApplicationForm">
-    <label for="applicationProgram">Modalidade</label><select id="applicationProgram"><option>Intercâmbio acadêmico</option><option>Dupla titulação</option><option>Free Mover</option></select>
-    <label for="applicationDestination">Universidade de interesse</label><select id="applicationDestination"><option>Universidad de Salamanca</option><option>Universidade do Porto</option><option>Universidade do Minho</option><option>Deggendorf Institute of Technology</option><option>Outra instituição</option></select>
-    <label for="applicationMotivation">Objetivo acadêmico (fictício)</label><textarea id="applicationMotivation" minlength="10" maxlength="1000" required rows="3" placeholder="Explique o interesse acadêmico..."></textarea>
-    <button type="submit" class="primary">Registrar interesse (simulação)</button>
-   </form>
-  </section>
- </div>
- <section class="panel"><h4>Minhas conversas e respostas</h4><div id="studentTickets"></div></section>
- <section class="panel"><h4>Acompanhamento das minhas candidaturas</h4><div id="studentApplications"></div></section>
-</section>
-<section id="facultyWorkspace" class="workflow-workspace" hidden aria-labelledby="facultyTitle">
- <header class="workflow-heading"><span class="eyebrow">PORTAL DO DOCENTE</span><h3 id="facultyTitle">Orientação e parecer acadêmico</h3><p>Responda assuntos acadêmicos/documentais e registre pareceres orientativos. Não é validação institucional.</p></header>
- <section class="panel"><h4>Atendimentos acadêmicos e documentais</h4><div id="facultyTickets"></div></section>
- <section class="panel"><h4>Candidaturas para parecer orientativo</h4><div id="facultyApplications"></div></section>
-</section>
-<section id="managerWorkspace" class="workflow-workspace" hidden aria-labelledby="managerTitle">
- <header class="workflow-heading"><span class="eyebrow">PORTAL DO GESTOR</span><h3 id="managerTitle">Painel de gestão simulado</h3><p>Visualize todas as solicitações, responda e altere estados de acompanhamento. Não há aprovação real de vagas, nem comunicação externa.</p></header>
- <section class="panel"><h4>Central de atendimento — todas as dúvidas</h4><div id="managerTickets"></div></section>
- <section class="panel"><h4>Triagem de interesses de candidatura</h4><div id="managerApplications"></div></section>
-</section>
-<div class="demo-footer-actions"><button id="resetWorkflow" type="button" class="secondary">Restaurar exemplos fictícios de dúvidas e candidaturas</button><p>Este protótipo guarda as alterações somente no armazenamento local deste navegador. Trocar de dispositivo não sincroniza mensagens.</p></div>
 </section>
 </main><footer><div class="container">Protótipo acadêmico não oficial · Grupo 08 · <a href="https://unifor.br/dri/contatos" target="_blank" rel="noopener noreferrer">Contatos oficiais DRI</a> · <a href="https://unifor.br/central-de-marca" target="_blank" rel="noopener noreferrer">Identidade visual Unifor</a> · <a href="./index.html#/painel">Voltar ao portal</a></div></footer>
 </body></html>
