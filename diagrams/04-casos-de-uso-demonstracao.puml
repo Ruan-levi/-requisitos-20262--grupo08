@@ -44,6 +44,13 @@ parecer acadêmico" as UC20
   usecase "UC21 · Atualizar status
 e acompanhar" as UC21
  }
+ package "Gestão e planejamento por perfil" {
+  usecase "UC22 · Planejar etapas\ne prazos individuais" as UC22
+  usecase "UC23 · Triar atendimentos\ndocentes" as UC23
+  usecase "UC24 · Criar, editar e\nexcluir convênios fictícios" as UC24
+  usecase "UC25 · Ocultar, restaurar e\npreservar catálogo-base" as UC25
+  usecase "UC26 · Editar e excluir\ncomunicados fictícios" as UC26
+ }
  package "Conteúdo demonstrativo" {
   usecase "UC16 · Consultar
 orientações docentes" as UC16
@@ -73,6 +80,11 @@ DO --> UC20
 GE --> UC18 : recebe Gestor
 GE --> UC21 : altera status
 GE --> UC15
+AL --> UC22
+DO --> UC23
+GE --> UC24
+GE --> UC25
+GE --> UC26
 note bottom of UC18
   A mensagem é direcionada pelo aluno.
   Docente e gestor recebem somente
