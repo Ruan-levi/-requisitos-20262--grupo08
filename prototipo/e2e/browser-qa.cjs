@@ -151,6 +151,18 @@ const assert=require("node:assert/strict");
     assert.ok((await page.locator("body").innerText()).length>200);
     await page.goto(base+"/index.html#/comunicacao",{waitUntil:"domcontentloaded"});
     await page.locator("#portalCommunication h2").first().waitFor({state:"visible",timeout:10000});
+    const sidenav=await page.locator(".xp-sidenav").boundingBox();
+    const heading=await page.locator(".pc-heading").boundingBox();
+    assert.ok(sidenav&&heading,"Navegação e título precisam existir");
+    assert.ok(sidenav.y+sidenav.height<=heading.y+3,
+      "A navegação horizontal não pode sobrepor o título da Comunicação");
+    const alertStyle=await page.locator(".pc-heading .pc-alert").evaluate(node=>({
+      bg:getComputedStyle(node).backgroundColor,color:getComputedStyle(node).color
+    }));
+    if((await page.locator("html").getAttribute("data-theme"))==="dark"){
+      assert.equal(alertStyle.bg,"rgb(38, 52, 84)","O aviso precisa ter fundo escuro no tema escuro");
+      assert.equal(alertStyle.color,"rgb(255, 228, 181)","Texto do aviso deve ter contraste legível");
+    }
     await page.screenshot({path:"qa-comunicacao-mobile.png",fullPage:true});screenshots++;
     const width=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:window.innerWidth}));
     assert.ok(width.page<=width.viewport+4,"A aba Comunicação não deve causar rolagem horizontal: "+JSON.stringify(width));
