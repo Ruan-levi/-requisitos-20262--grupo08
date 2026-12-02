@@ -73,6 +73,7 @@ svg .chip{fill:#EAF2FE;stroke:#BFD1F0;stroke-width:1.8}
 <rect x="374" y="651" width="989" height="62" rx="12" fill="#FFF7E9" stroke="#ECDAB5"/>
 <text x="390" y="675" font-size="15" font-weight="700">REGRA DE ENCAMINHAMENTO</text>
 <text x="390" y="697" class="label">Mensagem destinada ao docente não aparece no gestor; mensagem ao gestor não aparece no docente.</text>
-<text x="60" y="785" font-size="15" font-weight="700">Limitação: dados e credenciais de demonstração no navegador, sem integração com a universidade.</text>
-<text x="60" y="812" font-size="13" fill="#526A92">Fonte acadêmica: Grupo 08 · Casos UC10–UC21; SRS P2 preservada como baseline de requisitos.</text>
+<text x="60" y="770" font-size="15" font-weight="700">UC22 Aluno: planejamento e prazos · UC23 Docente: triagem de dúvidas · UC24 Gestor: criar, editar e excluir referências</text>
+<text x="60" y="795" font-size="14" fill="#526A92">UC25 Gestor: ocultar/restaurar catálogo · UC26 Gestor: editar e excluir comunicados fictícios</text>
+<text x="60" y="825" font-size="13" fill="#526A92">Dados somente neste navegador, sem integração institucional · Grupo 08 · UC10–UC26 · SRS P2 preservada.</text>
 </svg>
