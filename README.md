@@ -88,6 +88,8 @@ Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfigur
 
 **Rastreabilidade da versão apresentada:** [extensão de requisitos UC10–UC21](Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md) · [matriz RF × UC × tela × testes](Requisitos/Especificacao/09-matriz-rastreabilidade-prototipo-atual.md) · [novo UML dos perfis](diagrams/04-casos-de-uso-demonstracao.svg). Os artefatos P1/P2 continuam preservados como baselines acadêmicos.
 
+**Administração demonstrativa:** ao entrar como gestor (`gestor@demo.com`), a aba [Administração](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/administracao) permite **cadastrar, editar, ocultar e restaurar universidades/convênios fictícios**, com reflexos no catálogo local de destinos e universidades. A área **Minha conta** permite criar, editar e excluir comunicados simulados. O aluno tem planejamento individual com tarefas e prazos; o docente acompanha e organiza os atendimentos recebidos. **Programas, documentação, passos e referências originais do código permanecem preservados**. Veja [papéis e casos UC22–UC26](Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md).
+
 **Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; login de demonstração por e-mail e senha fictícios, aba Comunicação integrada ao portal e conversas/candidaturas no armazenamento local. Não há banco remoto, provedor de autenticação ou API: toda a demonstração é feita em arquivos estáticos.
 
 Rodar os testes a partir da raiz do repositório:
