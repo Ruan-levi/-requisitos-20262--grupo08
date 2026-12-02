@@ -1,4 +1,4 @@
-/* Contas e perfis estritamente demonstrativos, sem integração de rede ou Nhost. */
+/* Cadastro e login fictícios apenas neste navegador; sem autenticação institucional. */
 (function(){
   "use strict";
   const $=id=>document.getElementById(id);
