@@ -38,6 +38,8 @@ jobs:
           node --check prototipo/media-fallback.js
           node --check prototipo/auth-client.js
           node --check prototipo/demo-auth.js
+          node --check prototipo/demo-workflow.js
+          node --check prototipo/demo-workflow-ui.js
           node --check prototipo/auth-ui.js
           node --check prototipo/auth-config.js
           node --check prototipo/publicacoes.js
@@ -50,5 +52,5 @@ jobs:
         run: |
           echo '### Qualidade do protótipo' >> "$GITHUB_STEP_SUMMARY"
           echo '- JavaScript: sintaxe aprovada' >> "$GITHUB_STEP_SUMMARY"
-          echo '- Catálogo, navegação e referências: testes automatizados aprovados' >> "$GITHUB_STEP_SUMMARY"
+          echo '- Catálogo, perfis fictícios e fluxo de dúvidas/candidaturas: testes automatizados aprovados' >> "$GITHUB_STEP_SUMMARY"
           echo '- Teste de navegador e acessibilidade: ainda requer validação manual' >> "$GITHUB_STEP_SUMMARY"
