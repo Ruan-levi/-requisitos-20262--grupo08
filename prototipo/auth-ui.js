@@ -130,7 +130,7 @@
     visible($("teacherSection"),account.role==="docente");
     visible($("adminPending"),account.requestedRole==="administrador"&&!account.isAdmin&&!account.isDemoManager);
     visible($("adminSection"),canEdit);
-    visible($("personalTools"),!account.isDemoManager);
+    visible($("personalTools"),account.role==="aluno"&&!account.isDemoManager);
     try{
       await Promise.all([refreshFavorites(),refreshProgress(),...(canEdit?[refreshEditorial()]:[])]);
     }catch(e){message("Sua conta foi autenticada, mas há dados indisponíveis: "+e.message,true);}
