@@ -1,9 +1,8 @@
-/* Contas e perfis: Nhost quando configurado; modo acadêmico local quando não houver backend. */
+/* Contas e perfis estritamente demonstrativos, sem integração de rede ou Nhost. */
 (function(){
   "use strict";
   const $=id=>document.getElementById(id);
-  const realClient=window.PortalNhost.createClient(window.PORTAL_NHOST_CONFIG||{});
-  const client=realClient.configured?realClient:window.PortalDemoAuth.createClient();
+  const client=window.PortalDemoAuth.createClient();
   let identity=null;
   let favoriteIds=new Set();
   let editorialCache=[];
@@ -38,7 +37,7 @@
   $("registerRole").addEventListener("change",event=>{
     const role=event.target.value;
     $("roleHelp").textContent=ui(role==="administrador"?
-      (client.demo?"A conta de gestor terá um painel ilustrativo salvo somente neste navegador; não concede autorização institucional.":"O cadastro solicita acesso de gestor. Somente uma autorização no banco habilitará as funções administrativas."):
+      "O perfil gestor demonstra triagem, respostas, andamento e comunicados, sem autorização institucional.":
       role==="docente"?"Área acadêmica para docentes, pesquisa e interesses pessoais. O perfil é autodeclarado.":"Área do estudante, com favoritos e checklist salvos na sua conta.");
   });
   function renderFavorites(){
@@ -109,10 +108,24 @@
     visible($("teacherSection"),account.role==="docente");
     visible($("adminPending"),account.requestedRole==="administrador"&&!account.isAdmin&&!account.isDemoManager);
     visible($("adminSection"),canEdit);
+    visible($("personalTools"),!account.isDemoManager);
+    await window.PortalDemoWorkflowUI.render(account);
     try{
       await Promise.all([refreshFavorites(),refreshProgress(),...(canEdit?[refreshEditorial()]:[])]);
     }catch(e){message("Sua conta foi autenticada, mas há dados indisponíveis: "+e.message,true);}
   }
+  document.querySelectorAll("[data-demo-role]").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      const selected=button.dataset.demoRole;
+      button.disabled=true;
+      try{
+        const profile=await client.signInAs(selected);
+        await showIdentity(profile);
+        message("Perfil fictício selecionado: "+profile.name+". As alterações ficam apenas neste navegador.");
+      }catch(e){message(e.message,true);}
+      finally{button.disabled=false;}
+    });
+  });
   $("loginForm").addEventListener("submit",async event=>{
     event.preventDefault();const form=event.currentTarget;
     busy(form,true);message("");
@@ -135,18 +148,15 @@
       form.reset();
       $("registerPassword").value="";$("registerConfirm").value="";
       if(client.session){await showIdentity(await client.loadIdentity());}
-      message(client.demo?
-        "Conta demonstrativa criada. Seus dados existem apenas neste navegador; não use senha pessoal.":
-        result.needsVerification?
-        "Cadastro solicitado. Verifique seu e-mail e confirme a conta antes de entrar. A aprovação de gestor é separada.":
-        "Cadastro registrado. O acesso de gestor, caso solicitado, depende de aprovação no banco.");
+      message("Conta fictícia criada somente neste navegador. Não utilize dados ou senhas pessoais.");
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}
   });
   $("logoutButton").addEventListener("click",async()=>{
     await client.logout();identity=null;
     visible($("authGuest"),true);visible($("authDashboard"),false);
-    switchTab("login");message("Você saiu da conta.");
+    await window.PortalDemoWorkflowUI.render(null);
+    switchTab("login");message("Você saiu da demonstração.");
   });
   $("addFavorite").addEventListener("click",async()=>{
     const id=selects.value;
@@ -171,14 +181,12 @@
         title:$("editorialTitle").value,body:$("editorialBody").value,
         sourceUrl:$("editorialSource").value,status:$("editorialStatus").value
       });
-      form.reset();await refreshEditorial();message(client.demo?
-        "Comunicado demonstrativo salvo somente neste navegador. Não foi publicado pela DRI.":
-        "Conteúdo registrado no banco. Publicações só são visíveis quando aprovadas.");
+      form.reset();await refreshEditorial();message("Comunicado fictício salvo. Consulte a página de publicações demonstrativas neste mesmo navegador.");
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}
   });
   async function start(){
-    if(client.demo)visible($("authUnavailable"),true);
+    visible($("authUnavailable"),true);
     try{const current=await client.restore();if(current)await showIdentity(current);}
     catch(e){message("Não foi possível restaurar a sessão: "+e.message,true);}
   }
