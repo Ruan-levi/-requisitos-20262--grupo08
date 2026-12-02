@@ -15,9 +15,9 @@ const assert=require("node:assert/strict");
   const page=await context.newPage();
   const browserErrors=[];
   page.on("pageerror",e=>browserErrors.push(e.message));
-  const remoteBackendRequests=[];
+  const unexpectedRemoteApiCalls=[];
   page.on("request",request=>{
-    if(request.url().toLowerCase().includes("nhost.")||request.url().toLowerCase().includes("hasura"))remoteBackendRequests.push(request.url());
+    if(/\/(?:v1\/(?:signin|signup|token)|graphql|api\/(?:auth|session|messages))\b/i.test(request.url()))unexpectedRemoteApiCalls.push(request.url());
   });
   await scenario("portal inicial",async()=>{
     const response=await page.goto(base+"/index.html#/painel",{waitUntil:"domcontentloaded"});
