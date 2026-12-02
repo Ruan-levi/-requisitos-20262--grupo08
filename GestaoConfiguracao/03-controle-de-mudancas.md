@@ -29,7 +29,7 @@ Inspirada nas recomendações de gestão de configuração do [LAPIS](https://gi
 - **M2:** SRS IEEE 830, consistência UML e wireframes/protótipo navegável.
 - **M3:** aprimoramento do protótipo, demonstração local de cadastro e pitch de 8–10 minutos.
 - **Histórico real:** as revisões complementares ocorreram após o início do projeto; os commits originais preservam suas datas e não devem ser retrodatados.
-- **Futuras evoluções:** Nhost remoto e validações de usuários, explicitamente pendentes.
+- **Futuras evoluções:** validação com usuários reais, acessibilidade e eventual estudo de infraestrutura externa, fora da versão apresentada.
 - Criar uma **tag de baseline somente após revisão e aprovação**; este documento **não declara tags já criadas**.
 - Não inventar atas, entrevistas, homologações, commits de outros membros ou aceites institucionais.
 
