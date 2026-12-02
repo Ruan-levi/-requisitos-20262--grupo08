@@ -13,9 +13,9 @@
   const SESSION="internacionaliza.demo.session.v1";
   const DATA="internacionaliza.demo.data.v1";
   const FIXTURES=Object.freeze([
-    {id:"demo-aluno",name:"Marina Almeida",email:"aluno@demo.internacionaliza.local",role:"aluno",requestedRole:"aluno",fixture:true},
-    {id:"demo-docente",name:"Prof. Rafael Costa",email:"docente@demo.internacionaliza.local",role:"docente",requestedRole:"docente",fixture:true},
-    {id:"demo-gestor",name:"Equipe de Mobilidade (demo)",email:"gestor@demo.internacionaliza.local",role:"aluno",requestedRole:"administrador",fixture:true}
+    {id:"demo-aluno",name:"Marina Almeida",email:"aluno@demo.com",demoPassword:"Aluno@12345",role:"aluno",requestedRole:"aluno",fixture:true},
+    {id:"demo-docente",name:"Prof. Rafael Costa",email:"docente@demo.com",demoPassword:"Docente@12345",role:"docente",requestedRole:"docente",fixture:true},
+    {id:"demo-gestor",name:"Equipe de Mobilidade (demo)",email:"gestor@demo.com",demoPassword:"Gestor@12345",role:"aluno",requestedRole:"administrador",fixture:true}
   ]);
   function createClient(options={}){
     const store=options.storage||(typeof localStorage!=="undefined"?localStorage:null);
@@ -86,7 +86,7 @@
     async function login({email,password}){
       if(!email||!password)throw new Error("Preencha e-mail e senha.");
       const found=accounts().find(a=>a.email===String(email).trim().toLowerCase());
-      if(!found||found.fixture||!same(await digest(password,found.salt),found.hash))throw new Error("E-mail ou senha incorretos nesta demonstração.");
+      if(!found||(found.fixture?!same(password,found.demoPassword):!same(await digest(password,found.salt),found.hash)))throw new Error("E-mail ou senha incorretos nesta demonstração.");
       session={id:found.id};write(SESSION,session);return identity(found);
     }
     async function restore(){const saved=read(SESSION,null);if(!saved?.id)return null;
