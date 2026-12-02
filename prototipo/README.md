@@ -14,13 +14,28 @@ Projeto acadêmico independente, inspirado na Diretoria de Relações Internacio
 | Universidades e destinos | **Implementado como referência** | 16 instituições em 11 países, filtros e dossiês, incluindo Salamanca |
 | Guias, documentação e planejamento | **Implementado como demonstração** | Checklists na navegação pública não enviam dados nem representam inscrição |
 | Identidade visual, tema e idioma | **Implementado no navegador** | Nome internacionaliza., referência à marca Unifor, tema claro/escuro e PT/EN/ES; a tradução de conteúdo extenso e documentos oficiais não é completa |
-| Tela de cadastro/login | **Demonstração local funcional** | Três tipos de cadastro, login com perfil reconhecido automaticamente, dados locais separados por conta e gestor com painel apenas ilustrativo; sem backend remoto |
-| Banco PostgreSQL, Nhost Auth e Hasura | **Código preparado, serviço remoto pendente** | SQL, permissões e cliente disponíveis; não houve testes de autenticação real |
-| Administração editorial | **Tela e código cliente preparados** | Simulação de fluxo na página pública; operações reais exigem backend, permissões e testes |
-| Administração de papéis e histórico completo | **Pendente** | Aprovação de gestor precisa ocorrer por canal privilegiado; não há painel de concessões |
+| Acesso aos três perfis | **Demonstração local funcional** | Aluno, docente e gestor predefinidos; entrada imediata sem senha; cadastro manual fictício permanece como opção secundária |
+| Banco PostgreSQL, Nhost Auth e Hasura | **Fora da versão de demonstração** | Arquivos históricos disponíveis, mas nenhum cliente remoto é carregado pelas telas publicadas |
+| Gestão de comunicados | **Simulação funcional** | Gestor pode criar, revisar e publicar comunicados visíveis só neste navegador em /publicacoes.html |
+| Conversas, candidaturas e pareceres | **Simulação funcional** | Aluno abre dúvidas/candidaturas, docente orienta e registra parecer, gestor responde e altera situações; dados são fictícios locais |
 | Figma e wireframes | **Artefatos de design versionados/ligados** | O Figma e os SVGs podem representar um estágio anterior à interface mais recente |
 
-O login nunca é requisito para consultar a área pública. **Não cadastrar usuários reais até a implantação e validação do backend.** O modo demonstrativo salva contas de teste apenas neste navegador (senha derivada com PBKDF2/sal, nunca em texto claro), não fornece autenticação segura de produção e não deve receber credenciais pessoais.
+O login nunca é requisito para consultar a área pública. **Não utilizar nomes, e-mails ou senhas reais.** A versão de demonstração é totalmente estática: não se conecta ao Nhost, não transmite mensagens e não permite autenticação segura de produção. A opção de criar contas adicionais é apenas didática, com dados armazenados neste navegador.
+
+## Demonstração pronta por perfil (02/12/2026)
+
+Em [Minha conta](conta.html), basta clicar em **Entrar como aluno**, **Entrar como docente** ou **Entrar como gestor**, sem senha e sem cadastro prévio. Os nomes e e-mails são inteiramente fictícios:
+
+| Perfil | Identidade de demonstração | O que aparece |
+|---|---|---|
+| Aluno | Marina Almeida | Catálogo, favoritos/checklist, enviar dúvidas, responder em conversa e registrar interesse de candidatura |
+| Docente | Prof. Rafael Costa | Orientações para docentes, responder dúvidas acadêmicas e documentais, registrar parecer acadêmico orientativo |
+| Gestor | Equipe de Mobilidade (demo) | Triar dúvidas de todas as categorias, responder alunos, mudar status das candidaturas e publicar comunicados fictícios |
+
+**Cenário para apresentar:** entre como aluno → envie uma pergunta sobre documentação ou equivalência de disciplinas → entre como docente e responda → volte ao aluno e mostre a resposta. Em seguida, registre um interesse de candidatura → docente adiciona parecer → gestor muda status → aluno acompanha no painel. Para simular publicação, gestor cria comunicado com status *Publicado* e o vê em [Comunicados](publicacoes.html), sempre **no mesmo navegador**.
+
+As mensagens e os status são dados da demonstração. Nada é transmitido à DRI, Unifor ou a visitantes em outros dispositivos. O armazenamento local pode ser limpo pelo usuário; há botão para restaurar os exemplos fictícios de dúvidas e candidaturas. **Não utilizar dados pessoais.**
+
 
 ## Principais caminhos
 
@@ -37,8 +52,8 @@ O login nunca é requisito para consultar a área pública. **Não cadastrar usu
 | Notícias e orientações | `/#/noticias`, `/#/orientacoes` |
 | Planejamento | `/#/planejar` |
 | Contatos | `/#/contatos` |
-| Contas locais demonstrativas / Nhost futuro | `/conta.html` |
-| Comunicados condicionados ao Nhost | `/publicacoes.html` |
+| Perfis predefinidos, dúvidas e candidatura fictícia | `/conta.html` |
+| Comunicados publicados somente neste navegador | `/publicacoes.html` |
 
 ### Usabilidade e identidade
 
@@ -56,9 +71,11 @@ prototipo/
 ├── portal-settings.js                           # PT/EN/ES, tema e preferências
 ├── account-locale.js, media-fallback.js         # Localização de contas e mídia
 ├── conta.html, auth.css, institutional-auth.css # Login, cadastro e espaço pessoal
-├── auth-config.js, auth-client.js, auth-ui.js   # Nhost preparado e interface de contas
-├── demo-auth.js                               # Cadastro/login local ilustrativo, sem backend
-├── publicacoes.html, publicacoes.js             # Leitura editorial condicionada ao Nhost
+├── auth-ui.js, demo-auth.js                     # Contas fictícias e mudança de perfil
+├── demo-workflow.js, demo-workflow-ui.js        # Dúvidas, pareceres e candidatura simulados
+├── demo-workflow.css                            # Estilo dos painéis específicos
+├── auth-config.js, auth-client.js               # Arquivos legados Nhost, não carregados no site
+├── publicacoes.html, publicacoes.js             # Comunicados locais de demonstração
 ├── assets/                                      # SVGs ilustrativos locais
 ├── tests/                                       # Testes Node nativos
 └── wireframes/                                  # Galeria com 25 SVGs
@@ -82,7 +99,7 @@ Para validar os testes:
 node --test prototipo/tests/*.test.cjs
 ```
 
-A validação automática verifica integridade da estrutura, requisitos, rotas, fluxos, autenticação cliente e preferências visuais. **Não substitui inspeção visual real em navegadores e dispositivos**, avaliação de acessibilidade assistiva nem testes contra um Nhost de produção.
+A validação automática verifica integridade, rotas, perfis, casos de uso simulados e preferências. O workflow de Chromium testa navegação e jornada entre papéis. **Não substitui auditoria de acessibilidade assistiva ou teste em dispositivo físico.**
 
 ## Fontes e documentação
 
@@ -96,4 +113,4 @@ Os artefatos P1/P2 são registros **históricos do estágio de especificação**
 
 ## Publicação
 
-O workflow [Publicar protótipo](../.github/workflows/publicar-prototipo.yml) testa o projeto e publica **somente `prototipo/`** no GitHub Pages a partir de `main`. Os requisitos, pesquisas, diagramas e testes permanecem no repositório, fora do site servido. A página de contas permite registros **demonstrativos locais**, sem permitir registros reais, até a ativação do Nhost conforme documentação de implantação.
+O workflow [Publicar protótipo](../.github/workflows/publicar-prototipo.yml) testa o projeto e publica **somente `prototipo/`** no GitHub Pages a partir de `main`. Os requisitos, pesquisas, diagramas e testes permanecem no repositório, fora do site servido. A página de contas utiliza **somente perfis demonstrativos locais**, deliberadamente sem conexão Nhost. Os arquivos remotos antigos continuam disponíveis para estudo histórico, sem execução no Pages.
