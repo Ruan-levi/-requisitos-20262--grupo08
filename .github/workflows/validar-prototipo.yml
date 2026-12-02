@@ -36,14 +36,12 @@ jobs:
           node --check prototipo/account-locale.js
           node --check prototipo/portal-settings.js
           node --check prototipo/media-fallback.js
-          node --check prototipo/auth-client.js
           node --check prototipo/demo-auth.js
           node --check prototipo/demo-workflow.js
-          node --check prototipo/demo-workflow-ui.js
+          node --check prototipo/portal-communication.js
           node --check prototipo/e2e/browser-qa.cjs
           node --check prototipo/e2e/check-links.cjs
           node --check prototipo/auth-ui.js
-          node --check prototipo/auth-config.js
           node --check prototipo/publicacoes.js
 
       - name: Verificar integridade do catálogo e das páginas
