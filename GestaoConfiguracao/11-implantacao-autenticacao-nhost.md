@@ -1,4 +1,8 @@
-# Implantação Nhost — guia de conexão para a nova autenticação
+# [HISTÓRICO] Implantação Nhost — proposta arquivada
+
+> **Decisão de 02/12/2026:** após feedback do professor, o Internacionaliza apresentado no GitHub Pages foi convertido em **protótipo com três perfis fictícios predefinidos**, conversas e candidaturas locais, **sem conexão Nhost**. Não é necessário seguir as etapas de provisionamento abaixo para utilizar ou avaliar a versão atual. As orientações e modelos SQL/Hasura foram preservados apenas como registro histórico de uma alternativa de backend que saiu do escopo. [Issue Nhost arquivada como não planejada](https://github.com/Ruan-levi/-requisitos-20262--grupo08/issues/15) · [Manual da versão demonstrativa](../prototipo/README.md)
+
+## Guia de implantação originalmente proposto — não aplicado à versão atual
 
 **Estado verificado em 29/11/2026:** código de autenticação remoto e SQL/Hasura versionados no repositório, demonstração local ativa; **não há evidência de projeto Nhost provisionado e conectado**. Não use a instância Supabase de terceiros que está conectada a outras aplicações. A implantação completa requer acesso autorizado à conta Nhost e a escolha de recursos/limites de custo.
 
