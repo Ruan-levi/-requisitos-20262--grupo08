@@ -1,5 +1,5 @@
 /* Modo de demonstração acadêmica: contas e dados locais, sem servidor e sem autorização real.
- * NÃO usar senhas pessoais/reais. Perfis de demonstração locais, SEM Nhost.
+ * NÃO usar senhas pessoais/reais. Perfis de demonstração armazenados no navegador.
  */
 (function(factory){
   const root=typeof window!=="undefined"?window:globalThis;
