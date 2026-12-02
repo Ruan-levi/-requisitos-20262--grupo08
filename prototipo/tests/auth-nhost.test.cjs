@@ -74,9 +74,12 @@ test('interface e scripts estão vinculados sem remover aplicação antiga',()=>
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
   const account=fs.readFileSync(path.join(root,'conta.html'),'utf8');
   for(const s of ['href="./conta.html"','src="./app.js"','src="./experience.js"'])assert.ok(html.includes(s),s);
-  for(const s of ['loginForm','registerForm','registerRole','favoriteDestination','checklist','adminSection','authUnavailable','src="./auth-client.js"'])assert.ok(account.includes(s),s);
+  for(const s of ['loginForm','registerForm','registerRole','favoriteDestination','checklist','adminSection','authUnavailable','src="./demo-workflow-ui.js"'])assert.ok(account.includes(s),s);
   assert.ok(!account.includes('id="loginRole"'),'perfil no login é reconhecido automaticamente');
   assert.ok(account.includes('src="./demo-auth.js"'));
+  assert.ok(!account.includes('src="./auth-client.js"'));
+  assert.ok(!account.includes('src="./auth-config.js"'));
+  // Cliente Nhost fica apenas arquivado para a documentação histórica, sem execucao no Pages.
   const configSrc=fs.readFileSync(path.join(root,'auth-config.js'),'utf8');
   assert.match(configSrc,/subdomain: ""/);
   assert.match(configSrc,/region: ""/);
