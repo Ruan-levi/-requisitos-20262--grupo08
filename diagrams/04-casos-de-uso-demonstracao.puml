@@ -1,0 +1,86 @@
+@startuml
+' Versão demonstrativa vigente — UC10 a UC21.
+' P1/P2 preservados como baselines acadêmicos.
+title Internacionaliza · Casos de uso da demonstração (02/12/2026)
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam usecase {
+ BackgroundColor #EAF2FF
+ BorderColor #2A529E
+ FontColor #173775
+}
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+actor "Visitante" as V
+actor "Aluno" as AL
+actor "Docente" as DO
+actor "Gestor
+(fictício)" as GE
+rectangle "Portal Internacionaliza (GitHub Pages)" {
+ package "Área pública" {
+  usecase "Consultar programas,
+destinos e documentos
+(UC01-UC05)" as PUBLIC
+ }
+ package "Cadastro e sessão fictícia" {
+  usecase "UC10 · Criar
+conta local" as UC10
+  usecase "UC11 · Entrar,
+sair e voltar ao início" as UC11
+  usecase "UC14 · Escolher perfil
+no cadastro" as UC14
+  usecase "UC12 · Favoritos" as UC12
+  usecase "UC13 · Checklist" as UC13
+ }
+ package "Comunicação — dados locais" {
+  usecase "UC17 · Enviar dúvida
+(para docente ou gestor)" as UC17
+  usecase "UC18 · Responder
+à dúvida recebida" as UC18
+  usecase "UC19 · Registrar
+interesse de candidatura" as UC19
+  usecase "UC20 · Registrar
+parecer acadêmico" as UC20
+  usecase "UC21 · Atualizar status
+e acompanhar" as UC21
+ }
+ package "Conteúdo demonstrativo" {
+  usecase "UC16 · Consultar
+orientações docentes" as UC16
+  usecase "UC15 · Criar / publicar
+comunicado fictício" as UC15
+ }
+}
+V --> PUBLIC
+AL --> PUBLIC
+DO --> PUBLIC
+GE --> PUBLIC
+AL --> UC10
+DO --> UC10
+GE --> UC10
+UC10 ..> UC14 : <<include>>
+AL --> UC11
+DO --> UC11
+GE --> UC11
+AL --> UC12
+AL --> UC13
+AL --> UC17
+AL --> UC19
+AL --> UC21 : acompanha
+DO --> UC16
+DO --> UC18 : recebe Docente
+DO --> UC20
+GE --> UC18 : recebe Gestor
+GE --> UC21 : altera status
+GE --> UC15
+note bottom of UC18
+  A mensagem é direcionada pelo aluno.
+  Docente e gestor recebem somente
+  as dúvidas endereçadas ao próprio perfil.
+end note
+note bottom of UC15
+  Sem comunicação externa ou
+  autorização institucional.
+  Dados no navegador do demonstrador.
+end note
+@enduml
