@@ -96,7 +96,7 @@
       ticket.updatedAt=at;save(data);return ticket;
     }
     function setTicketStatus(identity,id,status){
-      if(role(identity)!=="gestor")throw new Error("Somente o gestor demonstrativo organiza os atendimentos.");
+      if(!["gestor","docente"].includes(role(identity)))throw new Error("Somente o docente ou gestor destinatário organiza atendimentos.");
       if(!TICKET_STATUS.includes(status))throw new Error("Situação inválida.");
       const data=getData(),ticket=data.tickets.find(t=>t.id===id);
       if(!ticket||!ticketVisible(identity,ticket))throw new Error("Atendimento não disponível para este gestor.");
