@@ -96,7 +96,7 @@ const assert=require("node:assert/strict");
     const href=await page.locator('.site-head a[href*="painel"]').first().getAttribute("href");
     assert.ok(href.includes("index.html#/painel"));
     await page.locator('.site-head a[href*="painel"]').first().click();
-    await page.waitForURL(/index\\.html#\\/painel/);
+    await page.waitForURL(url=>url.hash==="#/painel"&&url.pathname.endsWith("/index.html"));
   });
   await scenario("preferencias de idioma e tema",async()=>{
     await page.goto(base+"/index.html#/painel",{waitUntil:"domcontentloaded"});
