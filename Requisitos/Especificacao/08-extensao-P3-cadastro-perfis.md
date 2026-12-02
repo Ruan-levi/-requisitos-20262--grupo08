@@ -89,3 +89,37 @@ Os casos de uso UC01–UC09 descritos na SRS P2 são um retrato acadêmico de et
 ## 8. Limitações conhecidas e validade
 
 A simulação **não é uma autenticação segura**, e cada usuário fictício pode ser representado por qualquer pessoa que conheça a senha pública. O navegador permite leitura e modificação dos dados locais. Não há sincronização entre dispositivos, confirmação institucional de vínculo docente/gestor, banco de dados, controle de sessão remoto, protocolo de atendimento ou envio real de candidatura. Os testes automatizados cobrem os principais fluxos no Chromium; a validação humana, leitores de tela e acesso por mais navegadores permanece desejável.
+
+## 9. Ampliação por perfil — gestão e planejamento (feedback adicional de 02/12/2026)
+
+A estrutura pública do Internacionaliza não foi removida: **visitantes, alunos, docentes e gestores continuam consultando programas, universidades, documentos, orientações e o passo a passo de intercâmbio**. Os recursos abaixo são apenas um complemento por perfil, demonstrado no navegador.
+
+| Perfil | Finalidade | Diferenciais implementados | Limite |
+|---|---|---|---|
+| **Visitante** | Conhecer a internacionalização e consultar referências | Pesquisa e filtros, informações de cursos, documentação, jornada e contatos oficiais | Não pode enviar mensagens ou acessar áreas pessoais |
+| **Aluno** | Preparar e acompanhar a própria mobilidade | Comunicação com docente ou gestor, acompanhamento de respostas/candidatura fictícia, favoritos, checklist da conta e **planejamento individual com tarefas, prazos e progresso** | Não edita universidades, convênios, comunicados ou situações de candidatura |
+| **Docente** | Orientar estudantes e acompanhar dúvidas acadêmicas | **Painel de atendimentos recebidos**, resumo de demandas, respostas e andamento das mensagens destinadas ao docente, pareceres acadêmicos ilustrativos, consulta às orientações docentes | Não altera convênios, comunicados nem status de candidatura |
+| **Gestor** | Administrar conteúdo e demandas institucionais de forma ilustrativa | **Administração de convênios e universidades**: cadastrar, editar, ocultar, restaurar; acesso à gestão das dúvidas recebidas e candidaturas; criação, edição, publicação e exclusão de comunicados fictícios | As mudanças ocorrem apenas no navegador e não afetam o cadastro oficial nem o código-base |
+
+### Novos requisitos e casos de uso vinculados
+
+| Código | Caso de uso | Ator | Implementação |
+|---|---|---|---|
+| **RF26-D / UC22** | Criar tarefas individuais, marcar etapas, informar prazos e acompanhar progresso do planejamento pessoal | Aluno | `portal-student-plan.js`, `portal-role-dashboard.js` |
+| **RF27-D / UC23** | Triar atendimentos encaminhados ao docente, responder alunos diferentes e acompanhar situações recebidas | Docente | `demo-workflow.js`, `portal-communication.js`, `portal-role-dashboard.js` |
+| **RF28-D / UC24** | Cadastrar, editar e excluir referências fictícias de universidades/convênios, com campo de nome, país, cidade, área, resumo, fonte e passos | Gestor | `portal-agreements.js`, `portal-administration.js`, `experience.js` |
+| **RF29-D / UC25** | Ocultar, restaurar e redefinir simulações sobre registros originais, preservando o catálogo de referência da disciplina | Gestor | `portal-agreements.js`, `portal-administration.js` |
+| **RF30-D / UC26** | Editar texto e fonte ou excluir comunicado fictício previamente criado, além de controlar seu status | Gestor | `demo-auth.js`, `auth-ui.js`, `publicacoes.js` |
+
+### Regras de consistência
+
+- **Não alterar o catálogo original**: as referências-base continuam no JavaScript. O gestor salva apenas uma camada de alterações em `localStorage`; **Excluir** remove inclusão fictícia e **Ocultar** torna um registro-base invisível apenas neste navegador. **Restaurar** recupera o original.
+- A pesquisa do catálogo, os filtros, as telas de detalhes e o catálogo de universidades refletem as alterações fictícias **sem remover documentos, programas, orientações ou passos originais do código**.
+- Registros alterados aparecem identificados como **demonstrativos e não oficiais**. Links fornecidos pelo gestor são apenas endereços de referência; sua existência não confirma convênio vigente.
+- O planejamento pessoal é separado por identificador local de conta; o docente e o gestor não podem alterar tarefas do aluno por meio da interface.
+- A caixa do docente recebe mensagens de alunos diferentes quando endereçadas ao perfil docente, mas não recebe mensagens encaminhadas à gestão. O gestor visualiza apenas a caixa destinada à gestão.
+- **Nenhum direito é concedido de verdade**: o controle de papel ocorre no front-end, as credenciais de exemplo são públicas e os dados locais podem ser manipulados por quem controla o navegador.
+
+### Evidência e risco residual
+
+Testes automatizados específicos estão em `prototipo/tests/roles-administration.test.cjs` e `prototipo/tests/demo-auth.test.cjs`. Os cenários Chromium estão em `prototipo/e2e/browser-qa.cjs`. A interface administrativa não substitui um CMS real; para uma operação institucional seriam necessários autenticação segura, revisão de conteúdo, persistência remota, autorização, auditoria, conformidade com LGPD e fluxo de aprovação.
