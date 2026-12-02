@@ -36,6 +36,18 @@ A página inicial continua sendo o **portal público**. O usuário clica **Entra
 
 Candidaturas e pareceres são **ilustrações**, sem formulário institucional nem validação de vaga. Todos os registros persistem somente no `localStorage` do navegador. E-mails, senhas e nomes são fictícios, visíveis no código; não use dados reais. Em outro dispositivo, as conversas não estarão disponíveis, porque **não há servidor remoto ou comunicação com a Unifor**.
 
+## Funcionalidades adicionais por perfil
+
+**Visitante:** navega por todas as informações públicas, incluindo programas, documentação, universidades, referências internacionais e passo a passo, sem login.
+
+**Aluno:** além das informações públicas, encontra na aba Comunicação conversas com docente/gestor, candidatura de exemplo e **Meu planejamento pessoal**, com tarefas, prazos e progresso por conta. Favoritos/checklist continuam em **Minha conta**.
+
+**Docente:** recebe mensagens endereçadas ao corpo docente de **alunos diferentes**, pode respondê-las, organizar o status de atendimento e elaborar pareceres ilustrativos das candidaturas. Vê indicadores de sua própria caixa de atendimento; não edita o catálogo institucional.
+
+**Gestor:** acompanha atendimentos da gestão e candidaturas, cria/edita/exclui comunicados fictícios na área de conta e acessa a **aba Administração** para criar, editar, ocultar, restaurar e redefinir referências de universidades/convênios. Os filtros e detalhes das páginas **Destinos** e **Universidades** refletem as alterações **apenas neste navegador**; os dados-base, a documentação, os programas e o passo a passo original continuam preservados no código.
+
+**Atenção:** nenhuma conta fornece identidade institucional, segurança de produção ou edição remota do portal. As alterações são fictícias; só quem usar o **mesmo navegador** verá o estado modificado.
+
 ## Principais caminhos
 
 | Página | Caminho |
