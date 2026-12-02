@@ -39,7 +39,7 @@ Protótipo acadêmico de um portal inspirado no atendimento da **Diretoria de Re
 | Docente | `docente@demo.com` | `Docente@12345` |
 | Gestor | `gestor@demo.com` | `Gestor@12345` |
 
-Para trocar de papel, use **Sair**, entre com outro e-mail/senha e abra a aba Comunicação no mesmo navegador. Os cadastros adicionais também podem ser testados na tela de registro. **Não há Nhost, banco remoto ou comunicação real com a DRI/Unifor; dados e senhas fictícios são visíveis no próprio código do protótipo, e os atendimentos só persistem neste navegador.** [Detalhes](prototipo/README.md).
+Para trocar de papel, use **Sair**, entre com outro e-mail/senha e abra a aba Comunicação no mesmo navegador. Os cadastros adicionais também podem ser testados na tela de registro. **Não há banco remoto nem comunicação real com a DRI/Unifor: os dados e senhas são fictícios e visíveis no código, e os atendimentos persistem somente neste navegador.** [Detalhes](prototipo/README.md).
 
 ## 🎤 Pitch — como demonstrar
 
@@ -67,7 +67,6 @@ Os artefatos históricos da P1 e P2 foram preservados porque comprovam as decis�
 | Diagrama de casos de uso, componentes e implantação | [Diagramas UML](diagrams/README.md) |
 | Ampliação de cadastro e casos de uso UC10–UC16 | [Extensão de requisitos](Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md) |
 | Protótipo e testes | [Documentação técnica](prototipo/README.md) |
-| Configuração futura do Nhost | [Instruções de implantação](GestaoConfiguracao/11-implantacao-autenticacao-nhost.md) |
 | Registro e auditorias anteriores | [Gestão de configuração](GestaoConfiguracao/README.md) |
 | Pitch Final M3 e auditoria P1/P2 | [Roteiro, checklist e evidências M3](GestaoConfiguracao/13-pitch-final-M3.md) |
 
@@ -87,7 +86,9 @@ Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfigur
 
 ## Desenvolvimento
 
-**Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; login de demonstração por e-mail e senha fictícios, aba Comunicação integrada ao portal e conversas/candidaturas no armazenamento local. O cliente antigo Nhost Auth/GraphQL e o modelo PostgreSQL/Hasura foram preservados exclusivamente como **material histórico, desconectado das páginas atuais**.
+**Rastreabilidade da versão apresentada:** [extensão de requisitos UC10–UC21](Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md) · [matriz RF × UC × tela × testes](Requisitos/Especificacao/09-matriz-rastreabilidade-prototipo-atual.md) · [novo UML dos perfis](diagrams/04-casos-de-uso-demonstracao.svg). Os artefatos P1/P2 continuam preservados como baselines acadêmicos.
+
+**Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; login de demonstração por e-mail e senha fictícios, aba Comunicação integrada ao portal e conversas/candidaturas no armazenamento local. Não há banco remoto, provedor de autenticação ou API: toda a demonstração é feita em arquivos estáticos.
 
 Rodar os testes a partir da raiz do repositório:
 
