@@ -5,7 +5,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=(f)=>fs.readFileSync(path.join(root,f),'utf8');
 const home=read('index.html'),accounts=read('conta.html'),posts=read('publicacoes.html');
-const primary=read('institutional.css'),auth=read('institutional-auth.css'),config=read('auth-config.js');
+const primary=read('institutional.css'),auth=read('institutional-auth.css');
 test('Identidade Unifor nas páginas do portal, conta e comunicados',()=>{
  for(const [name,html] of [['portal',home],['contas',accounts],['comunicados',posts]]){
   assert.match(html,/institution-brand__logo/,name);
@@ -47,7 +47,9 @@ test('Login/cadastro e fluxos existentes continuam preservados',()=>{
  assert.match(home,/href="#\/destinos"/);
  assert.match(home,/href="\.\/conta\.html"/);
  for(const id of ['authUnavailable','authGuest','authDashboard','loginForm','registerForm','teacherSection','adminSection','editorialForm'])assert.ok(accounts.includes('id="'+id+'"'),id);
- assert.match(config,/subdomain: ""/);
- assert.match(config,/region: ""/);
+ assert.match(home,/src="\.\/demo-auth\.js"/);
+ assert.match(home,/src="\.\/portal-communication\.js"/);
+ assert.match(home,/href="#\/comunicacao"/);
+ assert.match(accounts,/data-demo-fill="aluno"/);
  assert.match(posts,/publicList/);
 });
