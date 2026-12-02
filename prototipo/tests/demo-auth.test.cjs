@@ -92,5 +92,5 @@ test("portal conserva area publica e disponibiliza Comunicacao somente com login
  assert.match(index,/src="\.\/portal-communication\.js"/);
  assert.match(router,/case 'comunicacao'/);
  assert.match(authUI,/window\.location\.assign\("\.\/index\.html#inicio"\)/);
- assert.doesNotMatch(authUI,/data-demo-fill/);
+ assert.doesNotMatch(authUI,/data-demo-role/);
 });
