@@ -14,28 +14,27 @@ Projeto acadêmico independente, inspirado na Diretoria de Relações Internacio
 | Universidades e destinos | **Implementado como referência** | 16 instituições em 11 países, filtros e dossiês, incluindo Salamanca |
 | Guias, documentação e planejamento | **Implementado como demonstração** | Checklists na navegação pública não enviam dados nem representam inscrição |
 | Identidade visual, tema e idioma | **Implementado no navegador** | Nome internacionaliza., referência à marca Unifor, tema claro/escuro e PT/EN/ES; a tradução de conteúdo extenso e documentos oficiais não é completa |
-| Acesso aos três perfis | **Demonstração local funcional** | Aluno, docente e gestor predefinidos; entrada imediata sem senha; cadastro manual fictício permanece como opção secundária |
+| Login dos três perfis | **Demonstração local funcional** | Formulário de e-mail e senha com contas fictícias predefinidas e cadastro adicional; retorno ao portal principal após autenticar |
 | Banco PostgreSQL, Nhost Auth e Hasura | **Fora da versão de demonstração** | Arquivos históricos disponíveis, mas nenhum cliente remoto é carregado pelas telas publicadas |
 | Gestão de comunicados | **Simulação funcional** | Gestor pode criar, revisar e publicar comunicados visíveis só neste navegador em /publicacoes.html |
-| Conversas, candidaturas e pareceres | **Simulação funcional** | Aluno abre dúvidas/candidaturas, docente orienta e registra parecer, gestor responde e altera situações; dados são fictícios locais |
+| Conversas, candidaturas e pareceres | **Simulação funcional no portal principal** | Aba Comunicação aparece somente após login fictício; o aluno escolhe Docente ou Gestor como destinatário e acompanha respostas |
 | Figma e wireframes | **Artefatos de design versionados/ligados** | O Figma e os SVGs podem representar um estágio anterior à interface mais recente |
 
 O login nunca é requisito para consultar a área pública. **Não utilizar nomes, e-mails ou senhas reais.** A versão de demonstração é totalmente estática: não se conecta ao Nhost, não transmite mensagens e não permite autenticação segura de produção. A opção de criar contas adicionais é apenas didática, com dados armazenados neste navegador.
 
-## Demonstração pronta por perfil (02/12/2026)
+## Demonstração por e-mail/senha e atendimento (02/12/2026)
 
-Em [Minha conta](conta.html), basta clicar em **Entrar como aluno**, **Entrar como docente** ou **Entrar como gestor**, sem senha e sem cadastro prévio. Os nomes e e-mails são inteiramente fictícios:
+A página inicial continua sendo o **portal público**. O usuário clica **Entrar / Cadastrar** no cabeçalho, faz login pela tela de e-mail e senha (ou simula novo cadastro), retorna à página inicial e passa a ver a aba **Comunicação**. Não há escolha de papel na tela de login: o perfil é identificado pela conta fictícia. Para trocar de perfil, use **Sair** no cabeçalho e entre com outra conta neste mesmo navegador.
 
-| Perfil | Identidade de demonstração | O que aparece |
-|---|---|---|
-| Aluno | Marina Almeida | Catálogo, favoritos/checklist, enviar dúvidas, responder em conversa e registrar interesse de candidatura |
-| Docente | Prof. Rafael Costa | Orientações para docentes, responder dúvidas acadêmicas e documentais, registrar parecer acadêmico orientativo |
-| Gestor | Equipe de Mobilidade (demo) | Triar dúvidas de todas as categorias, responder alunos, mudar status das candidaturas e publicar comunicados fictícios |
+| Perfil | E-mail fictício | Senha de exemplo | Função na aba Comunicação |
+|---|---|---|---|
+| Aluno — Marina Almeida | `aluno@demo.com` | `Aluno@12345` | Escolhe **Docente** ou **Gestor** como destinatário, envia e acompanha mensagens e interesse de candidatura |
+| Docente — Prof. Rafael Costa | `docente@demo.com` | `Docente@12345` | Lê apenas as mensagens **destinadas a docentes**, responde e registra parecer orientativo |
+| Gestor — Equipe de Mobilidade (demo) | `gestor@demo.com` | `Gestor@12345` | Lê apenas mensagens **encaminhadas ao gestor**, responde e atualiza andamento; edição de comunicados fictícios disponível em Minha conta |
 
-**Cenário para apresentar:** entre como aluno → envie uma pergunta sobre documentação ou equivalência de disciplinas → entre como docente e responda → volte ao aluno e mostre a resposta. Em seguida, registre um interesse de candidatura → docente adiciona parecer → gestor muda status → aluno acompanha no painel. Para simular publicação, gestor cria comunicado com status *Publicado* e o vê em [Comunicados](publicacoes.html), sempre **no mesmo navegador**.
+**Cenário de apresentação:** abra o [portal](index.html), clique em Entrar/Cadastrar e use o aluno. Abra a aba Comunicação, escreva uma pergunta e escolha **Docente**. Saia e entre com a conta de docente; abra Comunicação e responda. Saia, volte ao aluno e mostre a resposta. Repita o processo com uma pergunta **endereçada ao gestor** para confirmar a separação das caixas de atendimento.
 
-As mensagens e os status são dados da demonstração. Nada é transmitido à DRI, Unifor ou a visitantes em outros dispositivos. O armazenamento local pode ser limpo pelo usuário; há botão para restaurar os exemplos fictícios de dúvidas e candidaturas. **Não utilizar dados pessoais.**
-
+Candidaturas e pareceres são **ilustrações**, sem formulário institucional nem validação de vaga. Todos os registros persistem somente no `localStorage` do navegador. E-mails, senhas e nomes são fictícios, visíveis no código; não use dados reais. Em outro dispositivo, as conversas não estarão disponíveis, porque **não há backend, Nhost, servidor ou comunicação com a Unifor**.
 
 ## Principais caminhos
 
@@ -53,6 +52,7 @@ As mensagens e os status são dados da demonstração. Nada é transmitido à DR
 | Planejamento | `/#/planejar` |
 | Contatos | `/#/contatos` |
 | Perfis predefinidos, dúvidas e candidatura fictícia | `/conta.html` |
+| Aba Comunicação de aluno, docente e gestor | `/#/comunicacao` |
 | Comunicados publicados somente neste navegador | `/publicacoes.html` |
 
 ### Usabilidade e identidade
@@ -71,9 +71,9 @@ prototipo/
 ├── portal-settings.js                           # PT/EN/ES, tema e preferências
 ├── account-locale.js, media-fallback.js         # Localização de contas e mídia
 ├── conta.html, auth.css, institutional-auth.css # Login, cadastro e espaço pessoal
-├── auth-ui.js, demo-auth.js                     # Contas fictícias e mudança de perfil
-├── demo-workflow.js, demo-workflow-ui.js        # Dúvidas, pareceres e candidatura simulados
-├── demo-workflow.css                            # Estilo dos painéis específicos
+├── auth-ui.js, demo-auth.js                     # Cadastro e login local por e-mail e senha
+├── demo-workflow.js, portal-communication.js   # Dúvidas encaminhadas, respostas e candidaturas
+├── portal-communication.css                     # Aba Comunicação integrada ao portal
 ├── auth-config.js, auth-client.js               # Arquivos legados Nhost, não carregados no site
 ├── publicacoes.html, publicacoes.js             # Comunicados locais de demonstração
 ├── assets/                                      # SVGs ilustrativos locais
@@ -113,4 +113,4 @@ Os artefatos P1/P2 são registros **históricos do estágio de especificação**
 
 ## Publicação
 
-O workflow [Publicar protótipo](../.github/workflows/publicar-prototipo.yml) testa o projeto e publica **somente `prototipo/`** no GitHub Pages a partir de `main`. Os requisitos, pesquisas, diagramas e testes permanecem no repositório, fora do site servido. A página de contas utiliza **somente perfis demonstrativos locais**, deliberadamente sem conexão Nhost. Os arquivos remotos antigos continuam disponíveis para estudo histórico, sem execução no Pages.
+O workflow [Publicar protótipo](../.github/workflows/publicar-prototipo.yml) testa o projeto e publica **somente `prototipo/`** no GitHub Pages a partir de `main`. Os requisitos, pesquisas, diagramas e testes permanecem no repositório, fora do site servido. A tela de conta faz login por e-mail/senha fictícios e volta ao portal, que oferece a aba Comunicação apenas quando a conta local está ativa, sem conexão Nhost. Os arquivos remotos antigos continuam disponíveis para estudo histórico, sem execução no Pages.
