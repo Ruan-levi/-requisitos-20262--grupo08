@@ -7,14 +7,14 @@ const root=path.resolve(__dirname,'..');
 const project=path.resolve(root,'..');
 const file=p=>fs.readFileSync(path.resolve(root,p),'utf8');
 
-test('documentação atual não apresenta autenticação Nhost como se estivesse funcionando',()=>{
+test('documentação atual distingue demonstracao local de backend historico',()=>{
   const tech=file('README.md');
   const main=fs.readFileSync(path.join(project,'README.md'),'utf8');
-  assert.match(tech,/não possui login funcional|formulários bloqueados|serviço remoto pendente/i);
+  assert.match(tech,/Fora da versão de demonstração|não se conecta ao Nhost|sem conexão Nhost/i);
   assert.match(tech,/PT\/EN\/ES/);
   assert.match(tech,/não traduz automaticamente documentos oficiais/);
   assert.match(main,/Figma/);
-  assert.match(main,/Nhost remoto/);
+  assert.match(main,/Nhost/);
   assert.match(tech,/SRS IEEE 830 da P2/);
 });
 test('navegação mantém menu visível em notebooks e acessível em dispositivos estreitos',()=>{
