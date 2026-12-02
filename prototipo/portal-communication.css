@@ -94,3 +94,13 @@ html[data-theme="dark"] .pc-heading .pc-alert{
   color:#ffe4b5!important;
   border-color:#806b40!important;
 }
+
+
+/* Ajustes de contraste nos rótulos informativos do portal em tema escuro. */
+html[data-theme="dark"] .pc-eyebrow,
+html[data-theme="dark"] .xp-journey-panel .xp-eyebrow{
+  color:#9FC4FF!important;
+}
+html[data-theme="dark"] .xp-statbar span{
+  color:#DAE6FF!important;
+}
