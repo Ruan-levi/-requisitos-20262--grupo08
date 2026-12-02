@@ -7,14 +7,14 @@ const root=path.resolve(__dirname,'..');
 const project=path.resolve(root,'..');
 const file=p=>fs.readFileSync(path.resolve(root,p),'utf8');
 
-test('documentação atual distingue demonstracao local de backend historico',()=>{
+test('documentação atual descreve o protótipo demonstrativo local',()=>{
   const tech=file('README.md');
   const main=fs.readFileSync(path.join(project,'README.md'),'utf8');
-  assert.match(tech,/Fora da versão de demonstração|não se conecta ao Nhost|sem conexão Nhost/i);
+  assert.match(tech,/sem banco remoto|somente no.*navegador|protótipo estático|estática/i);
   assert.match(tech,/PT\/EN\/ES/);
   assert.match(tech,/não traduz automaticamente documentos oficiais/);
   assert.match(main,/Figma/);
-  assert.match(main,/Nhost/);
+  assert.match(main,/sem banco remoto|no mesmo navegador|fictícios/i);
   assert.match(tech,/SRS IEEE 830 da P2/);
 });
 test('navegação mantém menu visível em notebooks e acessível em dispositivos estreitos',()=>{
@@ -54,7 +54,7 @@ test('origem e estrutura dos documentos históricos permanecem identificadas',()
   const ext=fs.readFileSync(path.join(project,'Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md'),'utf8');
   assert.match(srs,/UC01/);assert.match(srs,/UC09/);
   assert.match(ext,/UC10/);assert.match(ext,/UC16/);
-  assert.match(ext,/não foi provisionado um projeto Nhost remoto/);
+  assert.match(ext,/UC17/);assert.match(ext,/UC21/);assert.match(ext,/RF25-D/);
   assert.match(file('README.md'),/artefatos P1\/P2 são registros/);
 });
 
