@@ -1,6 +1,12 @@
 /* Comunicação integrada ao portal principal. Somente o menu é restrito
    na interface; autenticação e permissões aqui são fictícias e locais. */
 [data-portal-private][hidden],[data-portal-logout][hidden]{display:none!important}
+.header-communication{display:inline-flex;align-items:center;justify-content:center;
+ text-decoration:none;background:#e9f1ff;color:#1747b2;font-weight:800;font-size:.77rem;
+ padding:9px 11px;border:1px solid #ccdcfa;border-radius:10px;white-space:nowrap}
+.header-communication:hover{background:#d9e8ff}
+html[data-theme="dark"] .header-communication{background:#203a71;color:#edf3ff;border-color:#4569a1}
+@media(max-width:1080px){.header-communication{display:none!important}}
 .portal-signout{border:1px solid #d5e1fa;background:#f5f8ff;color:#1a3e95;border-radius:11px;
  padding:9px 12px;font-weight:750;cursor:pointer;font-size:.77rem}
 .portal-signout:hover{background:#e9effd}
