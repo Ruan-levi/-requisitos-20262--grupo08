@@ -69,3 +69,28 @@ Para demonstrar UC10–UC16 **sem alegar autenticação real**, foi acrescentado
 Favoritos, checklist e comunicados demonstrativos ficam no armazenamento local, isolados por conta. O solicitante de gestor pode experimentar a interface editorial **apenas como simulação**, sem `isAdmin`, sem concessão na tabela `portal_admin_grants`, sem acesso a documentos administrativos e sem publicação oficial/remota. A ativação de Nhost e testes reais continuam pendentes; nenhum RF de segurança/autorização do produto real é considerado concluído por este modo.
 
 Os artefatos P1 e P2 permanecem como histórico; esta atualização registra o comportamento efetivo da M3.
+
+
+## 6. Demonstração sem Nhost (feedback docente, 02/12/2026)
+
+**Decisão de escopo:** o protótipo publicado no GitHub Pages não carrega mais `auth-config.js` nem `auth-client.js`, não estabelece conexão Nhost e não simula autenticação de produção. Os arquivos Nhost, SQL e Hasura permanecem apenas como **histórico técnico**, não como dependência da demonstração. As descrições de segurança remota nas seções anteriores representam o **cenário proposto originalmente**, não a implementação vigente.
+
+A tela `conta.html` disponibiliza três identidades fictícias selecionáveis sem senha, exclusivamente para demonstrar funcionalidades e responsabilidades distintas:
+
+| Ator do protótipo | Interações demonstráveis | Limitações |
+|---|---|---|
+| Aluno | Consultar áreas públicas, salvar favoritos/checklist, abrir dúvida em conversa, responder, enviar manifestação fictícia de candidatura e acompanhar andamento | Não envia nada para universidade, DRI ou editais |
+| Docente | Consultar mobilidade docente, responder dúvidas acadêmicas/documentais, registrar parecer orientativo em manifestação de interesse | Não aprova vagas e não substitui coordenação de curso |
+| Gestor | Ver todos os atendimentos, responder/atualizar situação, alterar situação das manifestações, criar/revisar/publicar comunicados ilustrativos | Não acessa dados reais nem publica para outros visitantes |
+
+**Requisitos de demonstração adicionais:**
+
+- **RF21-D — Entrada pré-configurada**: três perfis de exemplo, acesso imediato sem senha ou conexão remota.
+- **RF22-D — Conversa acadêmica**: aluno abre dúvida de documentação/editais/assunto acadêmico; docente pode responder documentação/assunto acadêmico; gestor pode responder/administrar todas.
+- **RF23-D — Acompanhamento**: aluno consulta histórico de mensagens e estados após alternar de perfil no mesmo navegador.
+- **RF24-D — Manifestação de interesse**: aluno registra candidatura ilustrativa, docente escreve parecer orientativo, gestor altera estado; nenhuma inscrição real é feita.
+- **RF25-D — Comunicados**: gestor cria conteúdo local e o status “publicado” fica visível na página `publicacoes.html` do mesmo navegador.
+
+**Persistência e privacidade:** `localStorage` é compartilhado por perfis no mesmo navegador para permitir a apresentação encadeada. Não há servidor, sincronização entre dispositivos, controle de identidade, garantia de sigilo ou autorização institucional. O código cliente não pode garantir separação de dados em uma aplicação real. Os três usuários e os dados de demonstração são fictícios. A restauração dos exemplos limpa somente os dados da simulação de dúvidas/candidaturas.
+
+**Arquivos ativos:** `demo-auth.js`, `demo-workflow.js`, `demo-workflow-ui.js`, `auth-ui.js`, `conta.html`, `publicacoes.js`. Casos de uso UC10–UC16 anteriores são um baseline histórico, sem declarar Nhost operacional; UC17 (abrir dúvida), UC18 (responder/triagem), UC19 (interesse de candidatura), UC20 (registrar parecer), UC21 (atualizar estado e comunicar) foram incorporados **somente como demonstração de interface**.
