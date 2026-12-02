@@ -94,3 +94,18 @@ test("portal conserva area publica e disponibiliza Comunicacao somente com login
  assert.match(authUI,/window\.location\.assign\("\.\/index\.html#inicio"\)/);
  assert.doesNotMatch(authUI,/data-demo-role/);
 });
+
+test("gestor fictício pode editar e excluir comunicados, docente e aluno não",async()=>{
+  const storage=store(),client=demo.createClient({storage,crypto:webcrypto});
+  const user=await client.login({email:"gestor@demo.com",password:"Gestor@12345"});
+  assert.equal(user.isDemoManager,true);
+  const publication=await client.createEditorial({title:"Comunicado inicial",body:"Mensagem fictícia para demonstrar edição.",sourceUrl:"https://unifor.br/dri/contatos",status:"publicado"});
+  await client.editEditorial(publication.id,{title:"Comunicado atualizado",body:"Texto alterado pelo gestor fictício no navegador.",sourceUrl:"https://unifor.br/dri/convenios",status:"publicado"});
+  assert.equal((await client.publishedEditorial()).find(x=>x.id===publication.id).title,"Comunicado atualizado");
+  await client.login({email:"docente@demo.com",password:"Docente@12345"});
+  await assert.rejects(()=>client.editEditorial(publication.id,{title:"Docente não autorizado",body:"Texto de origem fictício de docente.",sourceUrl:"https://unifor.br/dri/contatos",status:"publicado"}),/exclusiva/);
+  await assert.rejects(()=>client.deleteEditorial(publication.id),/exclusiva/);
+  await client.login({email:"gestor@demo.com",password:"Gestor@12345"});
+  await client.deleteEditorial(publication.id);
+  assert.equal((await client.publishedEditorial()).some(x=>x.id===publication.id),false);
+});
