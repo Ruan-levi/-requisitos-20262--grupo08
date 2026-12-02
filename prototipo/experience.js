@@ -607,7 +607,7 @@
   function destinationFilters(){
     const countries=[...new Set(currentDestinations().map(d=>d.country))].sort((a,b)=>a.localeCompare(b,lang()!=='en'?'pt-BR':'en'));
     const opts=countries.map(c=>'<option value="'+esc(c)+'"'+(destinationCountry===c?' selected':'')+'>'+esc(c)+'</option>').join('');
-    const fields=['tecnologia','gestao','geral'];
+    const fields=['tecnologia','gestao','saude','geral'];
     return '<form class="xp-destination-filters" role="search" id="xpDestinationForm">'+
       '<label>'+(lang()!=='en'?'Buscar universidade ou cidade':'Find a university or city')+
       '<input id="xpDestinationQuery" type="search" autocomplete="off" value="'+esc(destinationQuery)+'" placeholder="'+(lang()!=='en'?'Ex.: Portugal, engenharia, Montréal':'e.g., Portugal, engineering, Montréal')+'"></label>'+
