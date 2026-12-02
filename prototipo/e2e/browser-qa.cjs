@@ -17,7 +17,7 @@ const assert=require("node:assert/strict");
   page.on("pageerror",e=>browserErrors.push(e.message));
   const remoteBackendRequests=[];
   page.on("request",request=>{
-    if(/(^|\\.)nhost\\.(io|run)|hasura/i.test(request.url()))remoteBackendRequests.push(request.url());
+    if(request.url().toLowerCase().includes("nhost.")||request.url().toLowerCase().includes("hasura"))remoteBackendRequests.push(request.url());
   });
   await scenario("portal inicial",async()=>{
     const response=await page.goto(base+"/index.html#/painel",{waitUntil:"domcontentloaded"});
