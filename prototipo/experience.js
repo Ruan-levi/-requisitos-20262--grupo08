@@ -470,12 +470,16 @@
     d.extraSources=d.id==='salamanca'?salamanaLinks:[];
   });
 
+  // Edições demonstrativas aplicadas somente ao renderizar, sem tocar o catálogo original.
+  const agreementManager=window.PortalAgreements?.createClient()||null;
+  const currentDestinations=()=>agreementManager?agreementManager.list(verifiedDestinations):verifiedDestinations;
+  const isManagedLink=url=>!!agreementManager?.allowedUrl(url);
   const externalWhitelist = new Set(
     verifiedDestinations.flatMap(d=>[d.origin,d.process,d.extra,d.homepage,...d.extraSources.map(s=>s.url)]).filter(Boolean)
       .concat(['https://educationusa.state.gov/your-5-steps-us-study'])
   );
   function verifiedExternal(url, label){
-    if (typeof url !== 'string' || !url.startsWith('https://') || !externalWhitelist.has(url)) return '';
+    if (typeof url !== 'string' || !url.startsWith('https://') || !externalWhitelist.has(url)&&!isManagedLink(url)) return '';
     const host = new URL(url).hostname;
     return '<a class="xp-resource-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><span class="xp-resource-link__text"><strong>'+esc(label)+'</strong><small>'+esc(host)+'</small></span><span aria-hidden="true">↗</span></a>';
   }
@@ -521,6 +525,9 @@
   }
 
   function destinationInstitutionGuide(d){
+    if(d.demoManaged)return '<div class="xp-paper"><p class="pc-destination-demo">✎ Registro editado na demonstração, somente neste navegador</p>'+
+      sectionHeader(lang()!=='en'?'Passo a passo ilustrativo do gestor':'Demonstration guidance','')+
+      steps(tr(d.steps))+'<p>Confirme as informações de convênios com a DRI.</p></div>';
     if(d.id!=='salamanca') return '<div class="xp-info-pair"><div><h3>'+(lang()!=='en'?'Sobre a universidade':'About the university')+'</h3><p>'+esc(d.city?d.name+' — '+d.city+', '+d.country+'.':d.name+', '+d.country+'.')+'</p><p>'+
        (lang()!=='en'?'Confira no site institucional os cursos, calendário, idiomas e serviços oferecidos aos estudantes internacionais.':'Visit the university website to examine degrees, academic calendar, languages and services for international students.')+
        '</p></div><div><h3>'+(lang()!=='en'?'O que é necessário confirmar':'What to verify')+'</h3>'+
@@ -590,14 +597,14 @@
   function destinationCard(d){
     return '<article class="xp-destination-card"><div class="xp-destination-card__top"><span class="xp-destination-flag" aria-hidden="true">'+d.flag+'</span>'+badge(d.country)+'</div>'+
       '<div class="xp-destination-card__meta">'+esc(d.city||'')+' · '+esc(destinationFieldTitle(d.field))+'</div>'+
-      '<h3>'+esc(d.name)+'</h3><p>'+esc(tr(d.summary))+'</p>'+
+      '<h3>'+esc(d.name)+'</h3>'+(d.demoManaged?'<p class="pc-destination-demo">Registro demonstrativo, não oficial</p>':'')+'<p>'+esc(tr(d.summary))+'</p>'+
       '<div class="xp-destination-tags">'+tr(d.subjects).slice(0,2).map(t=>badge(t)).join('')+'</div>'+
       (d.historical?'<p class="xp-destination-warning">'+(lang()!=='en'?'Referência histórica da Unifor.':'Historical UNIFOR reference.')+'</p>':'')+
       '<div class="xp-destination-actions">'+link('destinos/'+d.id,lang()!=='en'?'Informações e portais':'Information and portals')+
       verifiedExternal(d.process,lang()!=='en'?'Portal oficial da universidade':'Official host portal')+'</div></article>';
   }
   function destinationFilters(){
-    const countries=[...new Set(verifiedDestinations.map(d=>d.country))].sort((a,b)=>a.localeCompare(b,lang()!=='en'?'pt-BR':'en'));
+    const countries=[...new Set(currentDestinations().map(d=>d.country))].sort((a,b)=>a.localeCompare(b,lang()!=='en'?'pt-BR':'en'));
     const opts=countries.map(c=>'<option value="'+esc(c)+'"'+(destinationCountry===c?' selected':'')+'>'+esc(c)+'</option>').join('');
     const fields=['tecnologia','gestao','geral'];
     return '<form class="xp-destination-filters" role="search" id="xpDestinationForm">'+
@@ -609,7 +616,7 @@
   }
   function paintDestinationResults(){
     const node=root.querySelector('#xpDestinationResults');if(!node)return;
-    const rows=verifiedDestinations.filter(d=>
+    const rows=currentDestinations().filter(d=>
       (destinationCountry==='all'||d.country===destinationCountry)&&
       (destinationField==='all'||d.field===destinationField)&&
       norm([d.name,d.country,d.city,d.fieldLabel,d.focus,tr(d.summary)].join(' ')).includes(norm(destinationQuery))
@@ -619,7 +626,7 @@
       '<div class="xp-empty">'+(lang()!=='en'?'Nenhuma instituição corresponde à pesquisa. Limpe os filtros ou tente outra expressão.':'No institution matches these filters. Clear filters or try another search.')+'</div>');
   }
   function destinationsPage(id){
-    const d=verifiedDestinations.find(x=>x.id===id);
+    const d=currentDestinations().find(x=>x.id===id);
     if(d){
       return hero(d.name,tr(d.summary),d.flag+' '+d.country,link('destinos',S('back'),'xp-btn--gold'))+
         '<div class="xp-destination-profile"><span>'+esc(d.city||d.country)+'</span><span>'+esc(destinationFieldTitle(d.field))+'</span><span>'+(lang()!=='en'?'Pesquisa documental: novembro de 2026':'Document review: November 2026')+'</span></div>'+
@@ -639,11 +646,11 @@
         '<small>'+esc(S('history'))+'</small></div>'+
         '<div class="xp-sidebar-card"><h3>'+esc(S('next'))+'</h3>'+link('documentos',S('documents'))+link('processo',lang()!=='en'?'Etapas do processo':'Process steps')+link('contatos',S('contacts'))+'</div></aside></div>'+note();
     }
-    const totalCountries=new Set(verifiedDestinations.map(d=>d.country)).size;
+    const totalCountries=new Set(currentDestinations().map(d=>d.country)).size;
     return hero(lang()!=='en'?'Universidades e portais internacionais':'Universities and international portals',
       lang()!=='en'?'Pesquise instituições citadas pela Unifor e conheça os serviços oficiais de cada destino, com orientação sobre como iniciar.':'Browse institutions listed in UNIFOR sources and explore their official services and study procedures.',
       lang()!=='en'?'CATÁLOGO DE REFERÊNCIAS':'REFERENCE DIRECTORY',link('processo',lang()!=='en'?'Entenda as etapas':'Understand the steps','xp-btn--gold'))+
-      '<div class="xp-reference-overview"><div><strong>'+verifiedDestinations.length+'</strong><span>'+(lang()!=='en'?'universidades selecionadas':'selected institutions')+'</span></div><div><strong>'+totalCountries+'</strong><span>'+(lang()!=='en'?'países representados':'countries represented')+'</span></div><p>'+(lang()!=='en'?'Listagem orientativa, não é o número total de convênios ativos da Unifor.':'Illustrative list, not the total number of currently active UNIFOR agreements.')+'</p></div>'+
+      '<div class="xp-reference-overview"><div><strong>'+currentDestinations().length+'</strong><span>'+(lang()!=='en'?'universidades selecionadas':'selected institutions')+'</span></div><div><strong>'+totalCountries+'</strong><span>'+(lang()!=='en'?'países representados':'countries represented')+'</span></div><p>'+(lang()!=='en'?'Listagem orientativa, não é o número total de convênios ativos da Unifor.':'Illustrative list, not the total number of currently active UNIFOR agreements.')+'</p></div>'+
       '<div class="xp-disclaimer xp-disclaimer--soft"><span>ⓘ</span><p>'+
       (lang()!=='en'?'As referências vêm de páginas institucionais ou notícias da Unifor. A oferta de intercâmbio depende do curso, de acordo vigente, de editais e de eventual nomeação.':'References come from UNIFOR listings or institutional news. Mobility depends on academic area, active agreements, calls and any required nomination.')+
       '</p></div>'+destinationFilters()+'<div id="xpDestinationResults" aria-live="polite"></div>'+
@@ -828,18 +835,40 @@
       '<div class="xp-sidebar-card"><h3>'+esc(lang()!=='en'?'Continue sua pesquisa':'Keep exploring')+'</h3>'+link('universidades',S('universities'))+link('documentos',S('documents'))+link('contatos',S('contacts'))+'</div></aside></div>'+
       sectionHeader(lang()!=='en'?'Outros programas':'Other programs','')+'<div class="xp-cards xp-cards--3">'+related.map(item=>'<a class="xp-mini" href="#/programas/'+item.id+'">'+iconBox(item.icon)+'<strong>'+esc(tr(item.label))+'</strong><span>→</span></a>').join('')+'</div>'+note();
   }
+  function currentUniversities(){
+    const catalogue=currentDestinations(),map=new Map(catalogue.map(d=>[d.id,d]));
+    const present=new Set();
+    const rows=universities.filter(u=>{
+      const id=u.destinationId||(u.id==='salamanca'?'salamanca':u.id==='cuyo'?'cuyo':u.id.startsWith('porto-')?'porto':null);
+      return !id||map.has(id);
+    }).map(u=>{
+      const id=u.destinationId||(u.id==='salamanca'?'salamanca':u.id==='cuyo'?'cuyo':u.id.startsWith('porto-')?'porto':null);
+      if(id)present.add(id);
+      const d=id?map.get(id):null;
+      return d?.demoManaged?{...u,name:d.name,country:d.country,flag:d.flag,field:d.field,
+        destinationId:d.id,context:L(d.focus,d.focus),label:L(d.fieldLabel,d.fieldLabel),
+        source:d.origin,demoManaged:true}:u;
+    });
+    for(const d of catalogue){
+      if(!d.id.startsWith('demo-')||present.has(d.id))continue;
+      rows.push({id:'catalogo-'+d.id,destinationId:d.id,name:d.name,country:d.country,flag:d.flag,
+        field:d.field,label:L(d.fieldLabel,d.fieldLabel),context:L(d.focus,d.focus),
+        source:d.origin,demoManaged:true});
+    }
+    return rows;
+  }
   function universityCard(u){
-    return '<article class="xp-uni-card"><div class="xp-uni-top"><span class="xp-country-icon">'+u.flag+'</span>'+badge(u.country)+'</div><h3>'+esc(u.name)+'</h3><p>'+esc(tr(u.label))+'</p><div class="xp-uni-footer"><span>'+esc(S('history'))+'</span><a href="#/universidades/'+u.id+'">'+esc(S('details'))+' →</a></div></article>';
+    return '<article class="xp-uni-card"><div class="xp-uni-top"><span class="xp-country-icon">'+u.flag+'</span>'+badge(u.country)+'</div><h3>' +esc(u.name)+'</h3>'+(u.demoManaged?'<p class="pc-destination-demo">Registro local demonstrativo</p>':'')+'<p>'+esc(tr(u.label))+'</p><div class="xp-uni-footer"><span>'+esc(S('history'))+'</span><a href="#/universidades/'+u.id+'">'+esc(S('details'))+' →</a></div></article>';
   }
   function filters(){
-    const countryOpts = [...new Set(universities.map(u=>u.country))].sort((a,b)=>a.localeCompare(b,lang()!=='en'?'pt-BR':'en'));
+    const countryOpts = [...new Set(currentUniversities().map(u=>u.country))].sort((a,b)=>a.localeCompare(b,lang()!=='en'?'pt-BR':'en'));
     const country = '<label>'+esc(S('selectedCountry'))+'<select id="xpCountry"><option value="all">'+esc(S('allCountries'))+'</option>'+countryOpts.map(c=>'<option value="'+c+'"'+(selectedCountry===c?' selected':'')+'>'+c+'</option>').join('')+'</select></label>';
     const fieldOpts = [['geral',L('Geral / intercultural','General / intercultural')],['tecnologia',L('Engenharia e tecnologia','Engineering and technology')],['saude',L('Ciências da saúde','Health sciences')],['gestao',L('Negócios e administração','Business and management')]];
     const field = '<label>'+esc(S('selectedCourse'))+'<select id="xpField"><option value="all">'+esc(S('allCourses'))+'</option>'+fieldOpts.map(([key,value])=>'<option value="'+key+'"'+(selectedField===key?' selected':'')+'>'+esc(tr(value))+'</option>').join('')+'</select></label>';
     return '<div class="xp-filterbar"><label>'+esc(S('find'))+'<input id="xpUniSearch" type="search" autocomplete="off" placeholder="'+esc(S('find'))+'" value="'+esc(query)+'"></label>'+country+field+'</div>';
   }
   function unisPage(id){
-    const u=universities.find(item=>item.id===id);
+    const u=currentUniversities().find(item=>item.id===id);
     if(u && u.destinationId)return destinationsPage(u.destinationId);
     if(u){
       return hero(u.name, u.country+' • '+tr(u.label),S('universities'))+
@@ -857,7 +886,7 @@
   }
   function paintUniversityResults(){
     const result = root.querySelector('#xpUniResults'); if(!result) return;
-    const rows = universities.filter(u=>(selectedCountry==='all'||u.country===selectedCountry)&&(selectedField==='all'||u.field===selectedField)&&norm(u.name+' '+u.country+' '+tr(u.label)).includes(norm(query)));
+    const rows = currentUniversities().filter(u=>(selectedCountry==='all'||u.country===selectedCountry)&&(selectedField==='all'||u.field===selectedField)&&norm(u.name+' '+u.country+' '+tr(u.label)).includes(norm(query)));
     result.innerHTML = '<div class="xp-results-count">'+rows.length+' '+esc(S('results'))+'</div>'+(rows.length?'<div class="xp-cards xp-cards--3">'+rows.map(universityCard).join('')+'</div>':'<div class="xp-empty">'+esc(S('noResults'))+'</div>');
   }
 
@@ -981,7 +1010,8 @@
     ['painel',S('title')],['programas',S('programs')],['universidades',S('universities')],
     ['documentos',S('documents')],['processo',lang()!=='en'?'Como funciona':'How it works'],['destinos',lang()!=='en'?'Portais estrangeiros':'Host portals'],['noticias',S('news')],['docentes',S('faculty')],['internacionais',S('incoming')],
     ['orientacoes',S('guides')],['planejar',S('planning')],['contatos',S('contacts')],
-    ...(window.PortalCommunication?.current?[['comunicacao',lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação']]:[])
+    ...(window.PortalCommunication?.current?[['comunicacao',lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação']]:[]),
+    ...(window.PortalCommunication?.current?.isDemoManager?[['administracao',lang()==='en'?'Administration':lang()==='es'?'Administración':'Administração']]:[])
   ];
   function navigation(){
     return '<div class="xp-shell"><div class="xp-breadcrumb"><a href="#inicio">⌂ '+esc(S('home'))+'</a><span aria-hidden="true">/</span><span>'+esc(S('title'))+'</span></div>'+
@@ -1020,12 +1050,14 @@
       case 'planejar':content=planningPage();break;
       case 'contatos':content=contactsPage();break;
       case 'comunicacao':content='<div class="xp-communication" id="portalCommunication" aria-live="polite"></div>';break;
+      case 'administracao':content='<div class="xp-communication" id="portalAdmin" aria-live="polite"></div>';break;
       default:content=hero(S('missing'),S('missingDesc'))+link('painel',S('home'));
     }
     view.innerHTML=content;
     if(page==='comunicacao'&&window.PortalCommunication){
       window.PortalCommunication.render(view.querySelector('#portalCommunication'));
     }
+    if(page==='administracao'&&window.PortalAdministration){window.PortalAdministration.render(view.querySelector('#portalAdmin'),verifiedDestinations);}
     const active=root.querySelector('.xp-sidenav [data-path="'+page+'"]');
     if(active){active.classList.add('is-active');active.setAttribute('aria-current','page');}
     if(page==='universidades'&&!id)paintUniversityResults();
@@ -1034,7 +1066,7 @@
     const oldHome=document.querySelector('#menu-principal .nav-active');
     if(oldHome)oldHome.classList.remove('nav-active');
     const pageTitleKey={painel:'title',programas:'programs',universidades:'universities',documentos:'documents',processo:'programs',destinos:'universities',noticias:'news',docentes:'faculty',internacionais:'incoming',orientacoes:'guides',planejar:'planning',contatos:'contacts'};
-    document.title=(page==='comunicacao'?(lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação'):S(pageTitleKey[page]||'title'))+' | Grupo 08';
+    document.title=(page==='comunicacao'?(lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação'):page==='administracao'?'Administração':S(pageTitleKey[page]||'title'))+' | Grupo 08';
     window.scrollTo(0,0);
   }
   root.addEventListener('input',e=>{
