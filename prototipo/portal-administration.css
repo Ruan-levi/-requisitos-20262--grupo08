@@ -1,0 +1,37 @@
+/* Administração fictícia: mesma linguagem visual do portal, responsiva. */
+.pc-admin-layout{display:grid;grid-template-columns:minmax(290px,.87fr) minmax(340px,1.13fr);gap:19px;align-items:start;min-width:0}
+.pc-admin-layout .pc-card{min-width:0}
+.pc-admin-editor .pc-form{gap:12px}
+.pc-admin-editor textarea{min-height:88px}
+.pc-admin-heading{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.pc-admin-heading h3{margin:0}
+.pc-admin-badge{display:inline-flex;align-items:center;border-radius:99px;background:#eaf0ff;color:#2c50a3;
+ padding:5px 10px;font-size:.73rem;font-weight:800}
+.pc-admin-search{width:100%;min-height:43px;border:1px solid #bdcee8;border-radius:10px;
+ padding:10px 12px;margin:13px 0 5px;background:#fbfdff;color:#1d377a;font:inherit}
+.pc-admin-search:focus-visible{outline:3px solid #88b6f7;outline-offset:2px}
+.pc-admin-records{display:grid;gap:10px;max-height:720px;overflow:auto;padding-right:3px}
+.pc-admin-record{display:flex;justify-content:space-between;align-items:center;gap:12px;
+ padding:13px 12px;background:#fbfdff;border:1px solid #e2eaf9;border-radius:12px}
+.pc-admin-record--hidden{opacity:.68;background:#f4f4f6}
+.pc-admin-record-info{display:grid;gap:4px;min-width:0}
+.pc-admin-record-info strong{color:#254382;font-size:.86rem;overflow-wrap:anywhere}
+.pc-admin-record-info small{font-size:.72rem;color:#657ba2}
+.pc-admin-record-info .pc-admin-badge{justify-self:start}
+.pc-admin-record-actions,.pc-admin-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pc-admin-record-actions .pc-button{padding:8px 10px;font-size:.76rem}
+.pc-admin-controls{margin-top:10px}
+.pc-admin-reset{margin-top:18px;background:#fff4f2;color:#97382f;border:1px solid #e6beb6}
+.pc-admin-reset:hover{background:#ffe6e0}
+.pc-destination-demo{display:block;margin:8px 0;color:#8b5716;background:#fff4dc;
+ border-radius:8px;padding:6px 10px;font-weight:800;font-size:.78rem}
+html[data-theme="dark"] .pc-admin-record{background:#23375c;border-color:#405981}
+html[data-theme="dark"] .pc-admin-record-info strong{color:#f1f5ff}
+html[data-theme="dark"] .pc-admin-record-info small{color:#bfcee8}
+html[data-theme="dark"] .pc-admin-badge{color:#e8f1ff;background:#304b81}
+html[data-theme="dark"] .pc-admin-search{color:#f1f6ff;background:#283c63;border-color:#50668a}
+html[data-theme="dark"] .pc-destination-demo{background:#4c391f;color:#ffe7ae}
+@media(max-width:1100px){.pc-admin-layout{grid-template-columns:1fr}}
+@media(max-width:640px){.pc-admin-record{align-items:flex-start;flex-direction:column}
+.pc-admin-record-actions{width:100%}.pc-admin-record-actions button{flex:1}
+.pc-admin-layout{display:grid;grid-template-columns:minmax(0,1fr)}}
