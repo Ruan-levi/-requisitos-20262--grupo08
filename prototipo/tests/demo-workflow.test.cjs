@@ -19,10 +19,10 @@ test("amostras iniciais de duvidas e candidatura aparecem ao aluno",async()=>{
  const apps=data.listApplications(student);
  assert.equal(apps.length,1);assert.equal(apps[0].status,"em_analise");
 });
-test("aluno envia uma duvida: docente responde apenas documentacao ou academico; gestor ve tudo",async()=>{
+test("duvidas sao encaminhadas somente ao destinatario escolhido mesmo com assunto identico",async()=>{
  const {auth,data}=fixture(),student=await auth.signInAs("aluno");
- const academic=data.openTicket(student,{category:"academico",subject:"Aproveitamento de creditos",text:"Gostaria de saber sobre o processo de equivalencia."});
- const edital=data.openTicket(student,{category:"edital",subject:"Prazo do edital 2027",text:"Qual a fonte para conferir o prazo atualizado?"});
+ const academic=data.openTicket(student,{recipientRole:"docente",category:"academico",subject:"Aproveitamento de creditos",text:"Gostaria de saber sobre o processo de equivalencia."});
+ const edital=data.openTicket(student,{recipientRole:"gestor",category:"academico",subject:"Acompanhamento da candidatura",text:"Qual a fonte para conferir o andamento atualizado?"});
  const teacher=await auth.signInAs("docente");
  assert.ok(data.listTickets(teacher).some(x=>x.id===academic.id));
  assert.ok(!data.listTickets(teacher).some(x=>x.id===edital.id));
@@ -31,7 +31,9 @@ test("aluno envia uma duvida: docente responde apenas documentacao ou academico;
  assert.equal(answered.status,"respondido");
  const manager=await auth.signInAs("gestor");
  assert.ok(data.listTickets(manager).some(x=>x.id===edital.id));
- data.reply(manager,edital.id,"Consulte a pagina de editais da DRI (exemplo ilustrativo).");
+ assert.ok(!data.listTickets(manager).some(x=>x.id===academic.id));
+ assert.throws(()=>data.reply(manager,academic.id,"Não sou destinatário"),/não disponível/);
+ data.reply(manager,edital.id,"Consulte a equipe da gestão para conferir seu pedido fictício.");
  data.setTicketStatus(manager,edital.id,"resolvido");
  const again=await auth.signInAs("aluno");
  assert.equal(data.listTickets(again).find(x=>x.id===academic.id).messages.length,2);
@@ -67,4 +69,18 @@ test("restaurar a demonstracao reinicia os exemplos compartilhados",async()=>{
  data.reset();
  assert.equal(data.listTickets(student).length,2);
  assert.equal(data.listApplications(student).length,1);
+});
+
+test("mensagem sobre documentacao enviada ao gestor nao aparece no docente",async()=>{
+ const {auth,data}=fixture(),student=await auth.login({email:"aluno@demo.com",password:"Aluno@12345"});
+ const request=data.openTicket(student,{recipientRole:"gestor",category:"documentacao",
+   subject:"Duvida de documentos para gestor",text:"Preciso de uma orientacao de gerenciamento da documentacao."});
+ const doc=await auth.login({email:"docente@demo.com",password:"Docente@12345"});
+ assert.ok(!data.listTickets(doc).some(t=>t.id===request.id));
+ assert.throws(()=>data.reply(doc,request.id,"Resposta de quem nao recebeu"),/não disponível/);
+ const manager=await auth.login({email:"gestor@demo.com",password:"Gestor@12345"});
+ assert.ok(data.listTickets(manager).some(t=>t.id===request.id));
+ data.reply(manager,request.id,"Consulte a area oficial da DRI, resposta demonstrativa.");
+ const studentAgain=await auth.login({email:"aluno@demo.com",password:"Aluno@12345"});
+ assert.match(data.listTickets(studentAgain).find(t=>t.id===request.id).messages[1].text,/DRI/);
 });
