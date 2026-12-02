@@ -189,6 +189,16 @@ const assert=require("node:assert/strict");
     page.once("dialog",dialog=>dialog.accept());
     await item.getByRole("button",{name:"Excluir"}).click();
     await page.locator("#portalAdmin .pc-admin-record").filter({hasText:"Instituto Acadêmico Atlântico Editado"}).waitFor({state:"detached"});
+    // Editar registro original não pode apagar o passo a passo especial de Salamanca.
+    const salamancaBefore=page.locator("#portalAdmin .pc-admin-record").filter({hasText:"Universidad de Salamanca"}).first();
+    await salamancaBefore.getByRole("button",{name:"Editar"}).click();
+    await page.locator('#agreementEditorForm [name="city"]').fill("Salamanca");
+    await page.locator('#agreementEditorForm [name="description"]').fill("Descrição complementada pelo gestor, somente neste navegador.");
+    await page.locator("#agreementEditorForm").getByRole("button",{name:"Salvar edição local"}).click();
+    await page.goto(base+"/index.html#/destinos/salamanca",{waitUntil:"domcontentloaded"});
+    assert.match(await page.locator("#xpContent").innerText(),/Descrição complementada pelo gestor/);
+    assert.equal(await page.locator(".xp-campus-timeline li").count(),6);
+    await page.goto(base+"/index.html#/administracao",{waitUntil:"domcontentloaded"});
     const original=page.locator("#portalAdmin .pc-admin-record").filter({hasText:"Universidad de Salamanca"}).first();
     page.once("dialog",dialog=>dialog.accept());
     await original.getByRole("button",{name:"Ocultar"}).click();
