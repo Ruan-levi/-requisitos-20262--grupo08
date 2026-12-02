@@ -48,10 +48,10 @@ test('novos menus possuem traduções PT-BR e inglês', () => {
   }
   assert.match(app,/navDestinations: 'Host portals'/);
 });
-test('README oferece link real do Figma sem fingir backend', () => {
+test('README oferece Figma e documenta o prototipo sem backend', () => {
   const readme=fs.readFileSync(path.join(base, '../README.md'),'utf8');
   assert.match(readme,/https:\/\/www\.figma\.com\/design\/wINNQ9DbvhYKjjxyRV2lYc/);
-  assert.match(readme,/sem backend remoto configurado|sem conexão real/i);
-  assert.match(readme,/contas demonstrativas locais/i);
-  assert.match(readme,/sem permissão institucional/i);
+  assert.match(readme,/sem comunicação real|sem servidor|não se conecta ao Nhost/i);
+  assert.match(readme,/entrar diretamente como aluno, docente ou gestor/i);
+  assert.match(readme,/não constituem autenticação segura|não substitui editais/i);
 });
