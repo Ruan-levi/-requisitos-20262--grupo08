@@ -66,6 +66,15 @@ function overview(container,identity){
  }else{
   links.append(link("Orientações docentes","#/docentes"),link("Consultar documentação","#/documentos"));
  }
+ if(isManager){
+  const reset=el("button","pc-button pc-button--secondary","Restaurar atendimentos de exemplo");
+  reset.type="button";
+  reset.addEventListener("click",()=>{
+    if(!window.confirm("Restaurar conversas e candidaturas fictícias iniciais? Isso apaga as simulações locais feitas neste navegador."))return;
+    messages.reset();window.location.reload();
+  });
+  panel.append(reset);
+ }
  panel.append(links);container.append(panel);
 }
 window.PortalRoleDashboard={render(container,identity,change){
