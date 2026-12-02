@@ -66,6 +66,7 @@ async function refreshHeader(){
     }
   });
   document.querySelectorAll("[data-portal-logout]").forEach(button=>{button.hidden=!logged;});
+  document.querySelectorAll("[data-portal-admin]").forEach(link=>{link.hidden=!(logged&&role(current)==="gestor");});
   return current;
 }
 async function logout(){
@@ -99,7 +100,7 @@ function entry(ticket){
     });
     box.append(form);
   }
-  if(role(current)==="gestor"){
+  if(role(current)==="gestor"||role(current)==="docente"){
     const group=el("div","pc-controls"),select=el("select","");
     select.setAttribute("aria-label","Situação do atendimento "+ticket.id);
     for(const value of flow.ticketStatuses){const o=el("option","",tr(value));o.value=value;select.append(o);}
@@ -205,10 +206,11 @@ async function render(container){
  if(feedback){const status=el("p","pc-feedback",feedback);status.setAttribute("role","status");container.append(status);}
  try{
    if(r==="aluno")studentView(container);
+   window.PortalRoleDashboard?.render(container,user,text=>{notify(text);rerender();});
    renderTickets(container);
    renderApplications(container);
    if(r==="gestor"){
-     const note=el("p","pc-note","Para editar e publicar comunicados fictícios, abra Minha conta → Gestão demonstrativa.");
+     const note=el("p","pc-note","Para editar convênios demonstrativos, abra Administração. Para editar comunicados, abra Minha conta.");
      container.append(note);
    }
  }catch(error){container.append(el("p","pc-feedback",error.message));}
