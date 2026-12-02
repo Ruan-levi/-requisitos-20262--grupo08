@@ -37,7 +37,12 @@ test("interface em modo local mantém o login aberto e identifica perfil pela co
   assert.match(html,/src="\.\/demo-auth\.js"/);
   assert.match(html,/id="registerRole"/);
   assert.doesNotMatch(html,/id="loginRole"/);
-  assert.match(ui,/realClient\.configured\?realClient:window\.PortalDemoAuth\.createClient/);
+  assert.match(ui,/const client=window\.PortalDemoAuth\.createClient\(\)/);
+  assert.doesNotMatch(html,/src="\.\/auth-client\.js"/);
+  assert.doesNotMatch(html,/src="\.\/auth-config\.js"/);
+  assert.match(html,/data-demo-role="aluno"/);
+  assert.match(html,/data-demo-role="docente"/);
+  assert.match(html,/data-demo-role="gestor"/);
   assert.doesNotMatch(ui,/input\.disabled=true;\s*return;/);
 });
 
@@ -58,4 +63,22 @@ test("gestor demonstrativo identificado sem rotulo inicial de aluno",()=>{
   const ui=fs.readFileSync(path.join(base,"auth-ui.js"),"utf8");
   assert.match(ui,/account\.isDemoManager\?ui\("Gestor demonstrativo \(sem autorização real\)"\):roleText\(account\.role\)/);
   assert.match(ui,/identity\.isDemoManager\?ui\("Gestor demonstrativo \(sem autorização real\)"\):roleText\(identity\.role\)/);
+});
+
+test("tres perfis prontos sem senha nem Nhost podem alternar e preservar sessao",async()=>{
+  const storage=store(),client=demo.createClient({storage,crypto:webcrypto});
+  assert.equal(client.profiles.length,3);
+  const student=await client.signInAs("aluno");
+  assert.equal(student.role,"aluno");assert.equal(student.isDemoManager,false);
+  await client.saveFavorite("salamanca",true);
+  const teacher=await client.signInAs("docente");
+  assert.equal(teacher.role,"docente");assert.deepEqual(await client.favorites(),[]);
+  const manager=await client.signInAs("gestor");
+  assert.equal(manager.isDemoManager,true);assert.equal(manager.isAdmin,false);
+  assert.equal((await demo.createClient({storage,crypto:webcrypto}).restore()).id,"demo-gestor");
+  const item=await client.createEditorial({title:"Comunicado de teste de mobilidade",body:"Texto ficticio para a area de publicacoes.",sourceUrl:"https://unifor.br/dri/contatos",status:"publicado"});
+  assert.ok((await client.publishedEditorial()).some(x=>x.id===item.id));
+  await client.signInAs("aluno");
+  assert.deepEqual(await client.favorites(),["salamanca"]);
+  await assert.rejects(()=>client.login({email:"gestor@demo.internacionaliza.local",password:"SenhaDemoTeste#123"}),/incorretos/);
 });
