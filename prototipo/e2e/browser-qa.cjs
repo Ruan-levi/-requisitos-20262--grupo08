@@ -155,8 +155,8 @@ const assert=require("node:assert/strict");
     const width=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:window.innerWidth}));
     assert.ok(width.page<=width.viewport+4,"A aba Comunicação não deve causar rolagem horizontal: "+JSON.stringify(width));
   });
-  await scenario("nenhuma requisicao a Nhost ou Hasura",async()=>{
-    assert.deepEqual(remoteBackendRequests,[]);
+  await scenario("sem chamadas remotas de autenticação ou mensagens",async()=>{
+    assert.deepEqual(unexpectedRemoteApiCalls,[]);
   });
   await scenario("sem excecoes JavaScript",async()=>{
     assert.deepEqual(browserErrors,[]);
