@@ -6,6 +6,7 @@
   let identity=null;
   let favoriteIds=new Set();
   let editorialCache=[];
+  let editingEditorialId=null;
   let lastMessage='';
   const ui=text=>window.PortalAccountLocale?.t(text)||text;
   const selects=$("favoriteDestination");
@@ -94,6 +95,27 @@
         });
         buttons.append(button);
       }
+      const editButton=document.createElement("button");editButton.className="secondary";editButton.type="button";editButton.textContent="Editar texto";
+      editButton.addEventListener("click",()=>{
+        editingEditorialId=item.id;
+        $("editorialTitle").value=item.title;$("editorialBody").value=item.body;
+        $("editorialSource").value=item.source_url;$("editorialStatus").value=item.status;
+        $("editorialForm").querySelector('button[type="submit"]').textContent="Salvar edição do comunicado";
+        $("editorialForm").scrollIntoView({block:"start",behavior:"smooth"});
+        message("Editando comunicado demonstrativo: "+item.title);
+      });
+      buttons.append(editButton);
+      const deleteButton=document.createElement("button");deleteButton.className="secondary";deleteButton.type="button";deleteButton.textContent="Excluir comunicado";
+      deleteButton.addEventListener("click",async()=>{
+        if(!window.confirm("Excluir este comunicado fictício do navegador?"))return;
+        deleteButton.disabled=true;
+        try{
+          await client.deleteEditorial(item.id);
+          if(editingEditorialId===item.id){editingEditorialId=null;$("editorialForm").reset();}
+          await refreshEditorial();message("Comunicado excluído da demonstração.");
+        }catch(e){message(e.message,true);deleteButton.disabled=false;}
+      });
+      buttons.append(deleteButton);
       div.append(buttons);box.append(div);
     }
   }
@@ -179,11 +201,13 @@
     event.preventDefault();if(!identity?.isAdmin&&!identity?.isDemoManager){message("Acesso administrativo não autorizado.",true);return;}
     const form=event.currentTarget;busy(form,true);
     try{
-      await client.createEditorial({
-        title:$("editorialTitle").value,body:$("editorialBody").value,
-        sourceUrl:$("editorialSource").value,status:$("editorialStatus").value
-      });
-      form.reset();await refreshEditorial();message("Comunicado fictício salvo. Consulte a página de publicações demonstrativas neste mesmo navegador.");
+      const values={title:$("editorialTitle").value,body:$("editorialBody").value,
+        sourceUrl:$("editorialSource").value,status:$("editorialStatus").value};
+      if(editingEditorialId)await client.editEditorial(editingEditorialId,values);
+      else await client.createEditorial(values);
+      const wasEditing=!!editingEditorialId;editingEditorialId=null;
+      form.reset();form.querySelector('button[type="submit"]').textContent="Salvar conteúdo";
+      await refreshEditorial();message(wasEditing?"Comunicado fictício atualizado.":"Comunicado fictício salvo. Consulte a página de publicações demonstrativas neste mesmo navegador.");
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}
   });
