@@ -17,13 +17,13 @@
     return {
       tickets:[
         {id:"DUV-1001",authorId:"demo-aluno",authorName:"Marina Almeida",category:"documentacao",
-          subject:"Documentos para estudar em Salamanca",status:"respondido",createdAt:"2026-11-25T10:00:00.000Z",
+          subject:"Documentos para estudar em Salamanca",recipientRole:"docente",status:"respondido",createdAt:"2026-11-25T10:00:00.000Z",
           updatedAt:"2026-11-26T14:00:00.000Z",messages:[
             {senderId:"demo-aluno",senderName:"Marina Almeida",senderRole:"aluno",text:"Quais documentos devo conferir antes de iniciar meu processo de mobilidade?",at:"2026-11-25T10:00:00.000Z"},
             {senderId:"demo-docente",senderName:"Prof. Rafael Costa",senderRole:"docente",text:"Confira o edital vigente, histórico acadêmico, idioma e orientações da DRI. Esta resposta é somente ilustrativa.",at:"2026-11-26T14:00:00.000Z"}
           ]},
         {id:"DUV-1002",authorId:"demo-aluno",authorName:"Marina Almeida",category:"academico",
-          subject:"Aproveitamento de disciplinas",status:"aberto",createdAt:"2026-11-28T09:00:00.000Z",
+          subject:"Aproveitamento de disciplinas",recipientRole:"gestor",status:"aberto",createdAt:"2026-11-28T09:00:00.000Z",
           updatedAt:"2026-11-28T09:00:00.000Z",messages:[
             {senderId:"demo-aluno",senderName:"Marina Almeida",senderRole:"aluno",text:"Como posso organizar uma consulta sobre equivalência de disciplinas?",at:"2026-11-28T09:00:00.000Z"}
           ]}
@@ -63,20 +63,25 @@
     }
     function ticketVisible(identity,ticket){
       const r=role(identity);
-      return r==="gestor"||(r==="docente"&&["academico","documentacao"].includes(ticket.category))||
+      // A caixa de entrada é do destinatário escolhido pelo aluno.
+      // O outro perfil não pode ler/responder a mensagem endereçada a terceiros.
+      return (r==="gestor"&&ticket.recipientRole==="gestor")||
+        (r==="docente"&&ticket.recipientRole==="docente")||
         (r==="aluno"&&ticket.authorId===identity.id);
     }
     function listTickets(identity){
       const data=getData();role(identity);
       return data.tickets.filter(t=>ticketVisible(identity,t)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
     }
-    function openTicket(identity,{subject,category,text}){
+    function openTicket(identity,{subject,category,recipientRole,text}){
       if(role(identity)!=="aluno")throw new Error("Somente alunos enviam dúvidas neste protótipo.");
       if(!CATEGORY.includes(category))throw new Error("Assunto inválido.");
+      const destination=recipientRole||(["academico","documentacao"].includes(category)?"docente":"gestor");
+      if(!["docente","gestor"].includes(destination))throw new Error("Escolha Docente ou Gestor como destinatário.");
       const subjectSafe=safe(subject,5,100,"O título");
       const message=safe(text,10,1500,"A mensagem");
       const at=now(),data=getData();
-      const item={id:uid("DUV"),authorId:identity.id,authorName:identity.name,category,
+      const item={id:uid("DUV"),authorId:identity.id,authorName:identity.name,category,recipientRole:destination,
         subject:subjectSafe,status:"aberto",createdAt:at,updatedAt:at,
         messages:[{senderId:identity.id,senderName:identity.name,senderRole:"aluno",text:message,at}]};
       data.tickets.unshift(item);save(data);return item;
@@ -94,7 +99,7 @@
       if(role(identity)!=="gestor")throw new Error("Somente o gestor demonstrativo organiza os atendimentos.");
       if(!TICKET_STATUS.includes(status))throw new Error("Situação inválida.");
       const data=getData(),ticket=data.tickets.find(t=>t.id===id);
-      if(!ticket)throw new Error("Atendimento não encontrado.");
+      if(!ticket||!ticketVisible(identity,ticket))throw new Error("Atendimento não disponível para este gestor.");
       ticket.status=status;ticket.updatedAt=now();save(data);return ticket;
     }
     function listApplications(identity){
