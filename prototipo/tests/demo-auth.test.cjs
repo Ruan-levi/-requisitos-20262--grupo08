@@ -65,7 +65,7 @@ test("gestor demonstrativo identificado sem rotulo inicial de aluno",()=>{
   assert.match(ui,/identity\.isDemoManager\?ui\("Gestor demonstrativo \(sem autorização real\)"\):roleText\(identity\.role\)/);
 });
 
-test("tres logins ficticios exigem email e senha e preservam sessao sem Nhost",async()=>{
+test("tres logins ficticios exigem email e senha e preservam sessao local",async()=>{
   const storage=store(),client=demo.createClient({storage,crypto:webcrypto});
   assert.equal(client.profiles.length,3);
   const student=await client.login({email:"aluno@demo.com",password:"Aluno@12345"});
