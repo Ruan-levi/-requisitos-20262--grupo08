@@ -1,96 +1,91 @@
-# Extensão de requisitos — Cadastro, autenticação e painel pessoal (P3)
+# Extensão de requisitos — versão demonstrativa por perfis (02/12/2026)
 
-**Grupo 08 · 26/11/2026 · Versão 3.0 proposta.** Complementa a [SRS IEEE 830 da P2](06-SRS-IEEE830-P2.md) sem reescrever entregas históricas. A implementação cliente está no GitHub; **não foi provisionado um projeto Nhost remoto** nesta sessão.
+**Grupo 08 · Pós-feedback docente · Versão funcional 3.1**  
+Complementa a [SRS IEEE 830 da P2](06-SRS-IEEE830-P2.md), que foi entregue como **baseline histórico**. Este documento descreve **somente o comportamento implementado** no portal atual. Não altera retrospectivamente a SRS, os diagramas nem os wireframes das sprints anteriores.
 
-## 1. Requisitos funcionais novos e ampliados
+## 1. Escopo efetivamente demonstrável
 
-| ID | Requisito | Critério de aceite | Implementação |
+O Internacionaliza é um **protótipo acadêmico independente**, publicado como site estático no GitHub Pages. Não há serviço de autenticação institucional, API, banco de dados remoto, tramitação de inscrição, contato efetivo com a DRI ou gestão oficial de editais. As três contas de exemplo, senhas e nomes são **fictícios**, públicos no código da aplicação. Os dados de conversas e candidaturas são locais ao navegador, compartilhados entre as contas da demonstração naquele dispositivo. Não utilizar dados pessoais.
+
+A página inicial e as rotas públicas de consulta continuam acessíveis **sem login**. O botão do canto superior direito leva ao formulário de **e-mail e senha**; após autenticar uma conta fictícia, o usuário volta à página inicial, visualiza seu perfil no cabeçalho e pode abrir **Comunicação**.
+
+## 2. Personas e permissões da interface demonstrativa
+
+| Ator | Sem login | Com login fictício | Restrição |
 |---|---|---|---|
-| RF09 (refinado) | Autenticar por e-mail/senha usando Nhost Auth | Login exige sessão válida emitida pelo serviço; sessão inválida não abre dados privados | Cliente REST implementado; requer Nhost |
-| RF10 (refinado) | Gestor autorizado pode cadastrar orientação no banco | Só usuário com concessão `portal_admin_grants` e permissões Hasura pode inserir | Formulário + GraphQL + modelo Hasura |
-| RF11–RF12 (refinados) | Gestor revisa, aprova e publica registros editoriais | Estados rascunho, revisão, publicado; API rejeita não gestor | Formulário/mutações; publicação em página de comunicados |
-| RF14 (refinado) | Administrador atribui acesso de gestor sob autorização | Seleção pública de perfil **não** libera acesso; aprovação ocorre fora do navegador por operação privilegiada | Tabela de concessão; painel de concessões ainda futuro |
-| **RF15** | Cadastro com aluno, docente e solicitação de administrador | Três opções visíveis; administrador é solicitação sem privilégio | Tela implementada; requer Nhost |
-| **RF16** | Perfil autenticado e encerramento de sessão | Perfil vem do banco; botão de logout revoga token | Cliente e interface implementados; requer Nhost |
-| **RF17** | Salvar universidades favoritas por usuário | Usuário só acessa registros cujo `user_id` consta no JWT | Tabela, permissão e interface |
-| **RF18** | Sincronizar checklist de preparação | Mudança persistida por usuário, com mensagem de sucesso/falha | Tabela, GraphQL e interface |
-| **RF19** | Orientar docentes com espaço próprio | Conta docente tem área informativa; autodeclaração não concede privilégios editoriais | Interface implementada |
-| **RF20** | Publicar comunicados complementares | Leitura pública apenas quando `status = publicado`; demais estados ocultos | Modelo Hasura e página de comunicados |
+| Visitante | Programas, universidades, destinos, documentos, jornada, fontes, notícias e contatos | — | Aba Comunicação não é apresentada no menu; acessar a rota diretamente solicita login |
+| Aluno | Todas as consultas públicas | Escolhe **Docente** ou **Gestor** como destinatário; envia mensagens; lê e responde conversas próprias; registra interesse de candidatura e acompanha histórico; guarda favoritos e checklist na conta local | Não responde em caixa de terceiros, não atribui parecer nem altera status de candidaturas |
+| Docente | Todas as consultas públicas | Lê e responde **somente** mensagens encaminhadas ao docente; registra parecer orientativo em candidatura ilustrativa | Não recebe mensagens destinadas ao gestor e não altera situação da candidatura |
+| Gestor | Todas as consultas públicas | Lê e responde **somente** mensagens encaminhadas ao gestor; altera situação dos atendimentos e candidaturas; cria/revisa/publica comunicados fictícios na área Minha conta | Não recebe mensagens destinadas ao docente; não realiza aprovação institucional |
 
-### Atores
+**Importante:** o controle de perfil é exclusivamente uma **simulação de front-end**, não mecanismo de segurança ou autorização real. A edição manual de `localStorage` pode alterar os dados.
 
-**Visitante** — consulta conteúdos públicos, sem login.  
-**Aluno** — pode criar conta, consultar destinos, salvar favoritos e checklist.  
-**Docente** — pode criar conta e consultar área acadêmica, salvar favoritos e checklist. Perfil autodeclarado (não atestado institucionalmente).  
-**Solicitante de gestor** — registra pedido de acesso, mas permanece no perfil comum até aprovação.  
-**Administrador autorizado** — concedido manualmente no backend, acessa interface editorial. Seu privilégio não depende do campo escolhido no cadastro.
+## 3. Credenciais para demonstração
 
-## 2. Casos de uso complementares
-
-| Caso | Atores | Pré-condição | Fluxo principal | Exceção / garantia |
-|---|---|---|---|---|
-| **UC10 — Cadastrar conta** | Aluno, docente, solicitante de gestor | Nhost configurado e cadastro habilitado | Selecionar perfil, nome, email e senha → enviar ao Nhost → confirmar e-mail conforme configuração | Solicitação de gestor **não** recebe papel privilegiado |
-| **UC11 — Entrar e sair** | Aluno, docente, gestor autorizado | Conta cadastrada | Informar e-mail/senha → autenticar no Nhost → consultar perfil no Hasura → exibir a área correspondente → sair | A aplicação não pede seleção redundante de perfil no login; permissões são determinadas no servidor |
-| **UC12 — Salvar universidades** | Aluno, docente | Sessão válida | Selecionar destino → salvar → visualizar lista → remover | Hasura limita registros ao usuário autenticado |
-| **UC13 — Manter checklist pessoal** | Aluno, docente | Sessão válida | Marcar etapa → enviar mutação → atualizar estado | Falha restaura marcação anterior; não divulga dados a terceiros |
-| **UC14 — Solicitar gestor** | Usuário no cadastro | Nhost configurado | Selecionar administrador → registrar solicitação no campo metadata → responsável analisa no backend | Autorizar requer concessão explícita por canal privilegiado |
-| **UC15 — Publicar comunicado** | Gestor aprovado | Concessão real no banco | Criar conteúdo com fonte HTTPS → salvar rascunho/revisão/publicado → listar em comunicados | Backend barra não gestores; público vê apenas publicado |
-| **UC16 — Orientações para docentes** | Docente autenticado | Conta docente (autodeclarada) | Entrar → abrir área de mobilidade docente | Não representa confirmação de vínculo empregatício |
-
-## 3. Segurança e não funcionais
-
-- **RNF10:** nenhum admin-secret, service key, senha ou token fixo no GitHub Pages.
-- **RNF11:** perfis privados por `user_id = X-Hasura-User-Id`, com regras configuradas no servidor Hasura.
-- **RNF12:** privilégios administrativos só por concessão persistida em `portal_admin_grants`, **sem INSERT/UPDATE/DELETE pelo cliente**.
-- **RNF13:** cadastro e autenticação exigem email verificado se configurado no Nhost; expiração de sessão e rotação de refresh token.
-- **RNF14:** preservação da experiência pública; sem login obrigatório para consultar programas, universidades e documentos.
-- **RNF15:** limitar dados coletados a nome, email e perfil solicitado. LGPD, política e governança precisam de validação antes de utilizar dados de usuários reais.
-
-## 4. Mapa de artefatos
-
-| Artefato | Local | Função |
+| Perfil | E-mail fictício | Senha fictícia |
 |---|---|---|
-| Interface de cadastro/login/perfis | `prototipo/conta.html`, `auth-ui.js`, `auth.css` | Três opções e área de usuário |
-| Cliente REST Auth + GraphQL | `prototipo/auth-client.js` | Credenciais, sessão, favoritos, checklist, publicações |
-| Configuração pública | `prototipo/auth-config.js` | Subdomínio e região do projeto Nhost (vazios por padrão) |
-| Comunicados publicados | `prototipo/publicacoes.html`, `publicacoes.js` | Leitura pública após configuração |
-| SQL e metadados Hasura | `nhost/migrations`, `nhost/metadata` | Modelo e permissões por usuário |
-| Instalação e limites | `GestaoConfiguracao/11-implantacao-autenticacao-nhost.md` | Guia para ligar serviço real |
+| Aluno (Marina Almeida) | `aluno@demo.com` | `Aluno@12345` |
+| Docente (Prof. Rafael Costa) | `docente@demo.com` | `Docente@12345` |
+| Gestor (Equipe de Mobilidade — demonstração) | `gestor@demo.com` | `Gestor@12345` |
 
-**Importante:** componentes entregues são código aplicável, mas **o serviço de autenticação e banco PostgreSQL remoto ainda depende de projeto Nhost autenticado**. Cadastro e login reais não funcionam enquanto o `auth-config.js` estiver vazio; a interface mostra essa condição explicitamente.
+A tela de login apresenta as contas apenas para **preenchimento** do formulário. A entrada exige acionar **Entrar na minha conta**. O usuário também pode criar outras contas fictícias localmente pela aba **Criar conta**. Não utilizar e-mails/senhas verdadeiros. O logout encerra a sessão local, preservando dados de demonstração para a próxima conta, no mesmo navegador.
 
-Esta extensão não altera os casos UC01–UC09 ou o escopo histórico da P1/P2.
+## 4. Requisitos funcionais adicionais demonstrados
 
-
-## 5. Atualização de demonstração M3 — 29/11/2026
-
-Para demonstrar UC10–UC16 **sem alegar autenticação real**, foi acrescentado o módulo `prototipo/demo-auth.js`. Quando `auth-config.js` contém subdomínio/região Nhost válidos, a UI mantém o cliente remoto e as permissões Hasura; caso contrário, habilita **modo acadêmico local**, com cadastro em um único navegador, login por e-mail/senha e identificação automática de aluno/docente/solicitante de gestor. A senha não fica em claro: seu derivado PBKDF2 com sal é salvo localmente, mas isso **não transforma o navegador em servidor seguro**. Não usar e-mail/senha reais.
-
-Favoritos, checklist e comunicados demonstrativos ficam no armazenamento local, isolados por conta. O solicitante de gestor pode experimentar a interface editorial **apenas como simulação**, sem `isAdmin`, sem concessão na tabela `portal_admin_grants`, sem acesso a documentos administrativos e sem publicação oficial/remota. A ativação de Nhost e testes reais continuam pendentes; nenhum RF de segurança/autorização do produto real é considerado concluído por este modo.
-
-Os artefatos P1 e P2 permanecem como histórico; esta atualização registra o comportamento efetivo da M3.
-
-
-## 6. Demonstração sem Nhost (feedback docente, 02/12/2026)
-
-**Decisão de escopo:** o protótipo publicado no GitHub Pages não carrega mais `auth-config.js` nem `auth-client.js`, não estabelece conexão Nhost e não simula autenticação de produção. Os arquivos Nhost, SQL e Hasura permanecem apenas como **histórico técnico**, não como dependência da demonstração. As descrições de segurança remota nas seções anteriores representam o **cenário proposto originalmente**, não a implementação vigente.
-
-A tela `conta.html` disponibiliza três identidades fictícias selecionáveis sem senha, exclusivamente para demonstrar funcionalidades e responsabilidades distintas:
-
-| Ator do protótipo | Interações demonstráveis | Limitações |
+| ID | Exigência | Aceite na implementação |
 |---|---|---|
-| Aluno | Consultar áreas públicas, salvar favoritos/checklist, abrir dúvida em conversa, responder, enviar manifestação fictícia de candidatura e acompanhar andamento | Não envia nada para universidade, DRI ou editais |
-| Docente | Consultar mobilidade docente, responder dúvidas acadêmicas/documentais, registrar parecer orientativo em manifestação de interesse | Não aprova vagas e não substitui coordenação de curso |
-| Gestor | Ver todos os atendimentos, responder/atualizar situação, alterar situação das manifestações, criar/revisar/publicar comunicados ilustrativos | Não acessa dados reais nem publica para outros visitantes |
+| RF15-D | Cadastrar conta fictícia com perfil | Selecionar Aluno, Docente ou Gestor, informar nome/e-mail/senha de teste e receber sessão local |
+| RF16-D | Entrar e sair por e-mail e senha | Perfil reconhecido sem seleção redundante no login; retorno à página inicial; opção **Sair** |
+| RF17-D | Salvar favoritos | Destino adicionado/removido da lista do aluno, isolado pelo identificador local da conta |
+| RF18-D | Manter checklist | Marcação persiste no mesmo navegador para a respectiva conta |
+| RF19-D | Demonstrar espaço do docente | Docente vê mensagens que lhe foram encaminhadas e pode redigir parecer |
+| RF20-D | Publicar comunicado fictício | Gestor cria rascunho/revisão/publicado na área pessoal; a página `publicacoes.html` exibe apenas os **publicados** daquele navegador |
+| RF21-D | Oferecer contas predefinidas de teste | Três perfis ilustrativos disponíveis no formulário, com e-mail e senha fictícios |
+| RF22-D | Encaminhar mensagem ao destinatário escolhido | Aluno escolhe **Docente** ou **Gestor** e um assunto; somente a caixa de atendimento escolhida recebe a mensagem |
+| RF23-D | Responder e acompanhar histórico | Destinatário registra resposta; aluno lê no mesmo diálogo após autenticar novamente no mesmo navegador |
+| RF24-D | Registrar interesse de candidatura | Aluno salva manifestação fictícia com modalidade, destino e objetivo; docente registra parecer; gestor atualiza andamento |
+| RF25-D | Diferenciar gerenciamento por perfil | Gestor altera status; docente não altera status; visitante não vê conteúdo privado sem login demonstrativo |
 
-**Requisitos de demonstração adicionais:**
+As funções de cadastro, favoritos, checklist, edição editorial e comunicação devem ser interpretadas como **simulações de uso**, não sistemas de produção.
 
-- **RF21-D — Entrada pré-configurada**: três perfis de exemplo, acesso imediato sem senha ou conexão remota.
-- **RF22-D — Conversa acadêmica**: aluno abre dúvida de documentação/editais/assunto acadêmico; docente pode responder documentação/assunto acadêmico; gestor pode responder/administrar todas.
-- **RF23-D — Acompanhamento**: aluno consulta histórico de mensagens e estados após alternar de perfil no mesmo navegador.
-- **RF24-D — Manifestação de interesse**: aluno registra candidatura ilustrativa, docente escreve parecer orientativo, gestor altera estado; nenhuma inscrição real é feita.
-- **RF25-D — Comunicados**: gestor cria conteúdo local e o status “publicado” fica visível na página `publicacoes.html` do mesmo navegador.
+## 5. Casos de uso UC10–UC21: estado atual
 
-**Persistência e privacidade:** `localStorage` é compartilhado por perfis no mesmo navegador para permitir a apresentação encadeada. Não há servidor, sincronização entre dispositivos, controle de identidade, garantia de sigilo ou autorização institucional. O código cliente não pode garantir separação de dados em uma aplicação real. Os três usuários e os dados de demonstração são fictícios. A restauração dos exemplos limpa somente os dados da simulação de dúvidas/candidaturas.
+| Caso | Ator | Fluxo principal | Implementação |
+|---|---|---|---|
+| UC10 — Cadastrar conta fictícia | Aluno/Docente/Gestor | Abrir Entrar/Cadastrar → Criar conta → escolher perfil → preencher dados fictícios → cadastrar → voltar ao portal | `conta.html`, `auth-ui.js`, `demo-auth.js` |
+| UC11 — Entrar e sair | Todos os perfis | Digitar e-mail/senha → Entrar → voltar ao início → perfil no cabeçalho → Sair para trocar conta | `demo-auth.js`, `auth-ui.js`, `portal-communication.js` |
+| UC12 — Favoritar instituição | Aluno | Abrir Minha conta → selecionar destino → favoritar → visualizar/remover | `auth-ui.js`, `demo-auth.js` |
+| UC13 — Checklist pessoal | Aluno | Abrir Minha conta → marcar etapas → atualizar e reabrir a conta | `auth-ui.js`, `demo-auth.js` |
+| UC14 — Selecionar perfil no cadastro | Todos | Selecionar uma das três opções no **registro**, nunca no login; permissões são simuladas conforme a conta | `conta.html`, `demo-auth.js` |
+| UC15 — Criar e publicar comunicado fictício | Gestor | Minha conta → criar/revisar → publicar → conferir em Comunicados no mesmo navegador | `auth-ui.js`, `publicacoes.js` |
+| UC16 — Consultar orientações docentes | Docente | Navegar em Docentes, programas e fontes públicas | `experience.js`, `app.js` |
+| UC17 — Abrir dúvida | Aluno | Login → Comunicação → selecionar Docente/Gestor → assunto/título/mensagem → enviar | `portal-communication.js`, `demo-workflow.js` |
+| UC18 — Responder à dúvida | Docente/Gestor destinatário | Login com conta destinatária → Comunicação → localizar mensagem recebida → responder | `portal-communication.js`, `demo-workflow.js` |
+| UC19 — Manifestar interesse de candidatura | Aluno | Comunicação → selecionar modalidade/destino → justificar interesse fictício → registrar | `portal-communication.js`, `demo-workflow.js` |
+| UC20 — Registrar parecer orientativo | Docente | Comunicação → localizar candidatura → redigir parecer → salvar | `portal-communication.js`, `demo-workflow.js` |
+| UC21 — Atualizar situação e acompanhar | Gestor/Aluno | Gestor altera situação de atendimento/candidatura → aluno acessa a mesma conversa/histórico após novo login | `portal-communication.js`, `demo-workflow.js` |
 
-**Arquivos ativos:** `demo-auth.js`, `demo-workflow.js`, `demo-workflow-ui.js`, `auth-ui.js`, `conta.html`, `publicacoes.js`. Casos de uso UC10–UC16 anteriores são um baseline histórico, sem declarar Nhost operacional; UC17 (abrir dúvida), UC18 (responder/triagem), UC19 (interesse de candidatura), UC20 (registrar parecer), UC21 (atualizar estado e comunicar) foram incorporados **somente como demonstração de interface**.
+Os casos de uso UC01–UC09 descritos na SRS P2 são um retrato acadêmico de etapa anterior. Algumas funcionalidades editoriais naquele documento eram apenas propostas; para o status atual utilizar esta extensão e a [matriz de rastreabilidade atual](09-matriz-rastreabilidade-prototipo-atual.md).
+
+## 6. Requisitos não funcionais relevantes
+
+- **RNF-D01 · Transparência:** cada tela de comunicação e candidatura deve sinalizar que não envia dados nem realiza atendimento institucional.
+- **RNF-D02 · Responsividade:** a aba Comunicação deve funcionar em desktop e celular sem rolagem horizontal indevida.
+- **RNF-D03 · Navegação:** login deve redirecionar à página inicial; visitante mantém acesso ao portal; aba Comunicação não deve aparecer como área privada ativa ao visitante.
+- **RNF-D04 · Privacidade demonstrativa:** dados fictícios apenas; conversas armazenadas exclusivamente no navegador, visíveis a quem utilizar aquele dispositivo.
+- **RNF-D05 · Representação segura do texto:** mensagens e históricos fornecidos no formulário devem ser renderizados com `textContent`, sem executar HTML inserido por usuário.
+- **RNF-D06 · Idiomas e acessibilidade:** PT/EN/ES em elementos públicos; o conteúdo novo da Comunicação é predominantemente PT-BR e ainda precisa de tradução completa e auditoria manual de acessibilidade.
+
+## 7. Fluxo para avaliação
+
+1. Visitante consulta o portal; abre **Entrar / Cadastrar** e faz login como `aluno@demo.com`.
+2. Volta ao portal principal; abre **Comunicação**; escolhe **Docente** e envia dúvida acadêmica.
+3. Sai, entra como `docente@demo.com`, abre Comunicação e responde. Não vê mensagens dirigidas ao gestor.
+4. Sai, entra como aluno e visualiza a resposta no histórico.
+5. Envia outra mensagem escolhendo **Gestor**; faz login como gestor e responde. Não vê mensagens dirigidas ao docente.
+6. Opcional: aluno registra candidatura de exemplo; docente registra parecer; gestor altera situação; aluno acompanha.
+7. Opcional: gestor publica comunicado fictício pela área **Minha conta** e acessa **Comunicados**.
+
+## 8. Limitações conhecidas e validade
+
+A simulação **não é uma autenticação segura**, e cada usuário fictício pode ser representado por qualquer pessoa que conheça a senha pública. O navegador permite leitura e modificação dos dados locais. Não há sincronização entre dispositivos, confirmação institucional de vínculo docente/gestor, banco de dados, controle de sessão remoto, protocolo de atendimento ou envio real de candidatura. Os testes automatizados cobrem os principais fluxos no Chromium; a validação humana, leitores de tela e acesso por mais navegadores permanece desejável.
