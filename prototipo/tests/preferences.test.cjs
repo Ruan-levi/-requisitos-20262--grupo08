@@ -66,11 +66,12 @@ test('espanhol existe nas traduções do app e do painel interno sem remover idi
  assert.match(xp,/Mi recorrido/);
  assert.match(source('account-locale.js'),/Tres caminos, un mismo portal/);
 });
-test('interface nova preserva autenticação e os avisos de Nhost não configurado',()=>{
- const account=source('conta.html');
- const cfg=source('auth-config.js');
+test('o login de demonstração preserva cadastro e integração com o portal',()=>{
+ const account=source('conta.html'),portal=source('index.html');
  for(const id of ['loginForm','registerForm','registerRole','authUnavailable','adminSection','authDashboard'])assert.ok(account.includes('id="'+id+'"'),id);
- assert.match(cfg,/subdomain: ""/);assert.match(cfg,/region: ""/);
- assert.ok(source('index.html').includes('src="./experience.js"'));
- assert.ok(source('index.html').includes('href="./conta.html"'));
+ for(const role of ['aluno','docente','gestor'])assert.ok(account.includes('data-demo-fill="'+role+'"'));
+ assert.ok(portal.includes('src="./experience.js"'));
+ assert.ok(portal.includes('src="./portal-communication.js"'));
+ assert.ok(portal.includes('href="./conta.html"'));
+ assert.ok(portal.includes('data-portal-private'));
 });
