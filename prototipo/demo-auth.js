@@ -1,5 +1,5 @@
 /* Modo de demonstração acadêmica: contas e dados locais, sem servidor e sem autorização real.
- * NÃO usar senhas pessoais/reais. A integração Nhost é usada quando configurada.
+ * NÃO usar senhas pessoais/reais. Perfis de demonstração locais, SEM Nhost.
  */
 (function(factory){
   const root=typeof window!=="undefined"?window:globalThis;
@@ -12,6 +12,11 @@
   const ACCOUNTS="internacionaliza.demo.accounts.v1";
   const SESSION="internacionaliza.demo.session.v1";
   const DATA="internacionaliza.demo.data.v1";
+  const FIXTURES=Object.freeze([
+    {id:"demo-aluno",name:"Marina Almeida",email:"aluno@demo.internacionaliza.local",role:"aluno",requestedRole:"aluno",fixture:true},
+    {id:"demo-docente",name:"Prof. Rafael Costa",email:"docente@demo.internacionaliza.local",role:"docente",requestedRole:"docente",fixture:true},
+    {id:"demo-gestor",name:"Equipe de Mobilidade (demo)",email:"gestor@demo.internacionaliza.local",role:"aluno",requestedRole:"administrador",fixture:true}
+  ]);
   function createClient(options={}){
     const store=options.storage||(typeof localStorage!=="undefined"?localStorage:null);
     const crypt=options.crypto||(typeof globalThis!=="undefined"?globalThis.crypto:null);
@@ -26,7 +31,18 @@
       try{if(value===null)store.removeItem(key);else store.setItem(key,JSON.stringify(value));}
       catch(e){throw new Error("Não foi possível salvar a demonstração neste navegador.");}
     }
-    function accounts(){const list=read(ACCOUNTS,[]);return Array.isArray(list)?list:[];}
+    function accounts(){
+      const list=read(ACCOUNTS,[]);
+      const custom=Array.isArray(list)?list.filter(a=>!a.fixture&&!FIXTURES.some(f=>f.id===a.id||f.email===a.email)):[];
+      return [...FIXTURES,...custom];
+    }
+    async function signInAs(role){
+      const requested=role==="gestor"?"administrador":role;
+      const fixture=FIXTURES.find(a=>a.requestedRole===requested);
+      if(!fixture)throw new Error("Perfil demonstrativo inválido.");
+      session={id:fixture.id};write(SESSION,session);
+      return identity(fixture);
+    }
     function records(){const obj=read(DATA,{});return obj&&typeof obj==="object"&&!Array.isArray(obj)?obj:{};}
     function uuid(){
       if(!crypt?.getRandomValues)throw new Error("Abra o portal em HTTPS ou localhost para usar a demonstração.");
@@ -70,7 +86,7 @@
     async function login({email,password}){
       if(!email||!password)throw new Error("Preencha e-mail e senha.");
       const found=accounts().find(a=>a.email===String(email).trim().toLowerCase());
-      if(!found||!same(await digest(password,found.salt),found.hash))throw new Error("E-mail ou senha incorretos nesta demonstração.");
+      if(!found||found.fixture||!same(await digest(password,found.salt),found.hash))throw new Error("E-mail ou senha incorretos nesta demonstração.");
       session={id:found.id};write(SESSION,session);return identity(found);
     }
     async function restore(){const saved=read(SESSION,null);if(!saved?.id)return null;
@@ -108,7 +124,14 @@
         changed=true;return {...item,status};});});
       if(!changed)throw new Error("Comunicado não encontrado.");
     }
-    return {configured:true,demo:true,get session(){return session;},register,login,restore,loadIdentity,logout,
+    async function publishedEditorial(){
+      const all=records();
+      return accounts().filter(a=>a.requestedRole==="administrador")
+        .flatMap(a=>(all[a.id]?.editorial||[]).filter(e=>e.status==="publicado"))
+        .sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));
+    }
+    return {configured:true,demo:true,profiles:FIXTURES.map(a=>({id:a.id,name:a.name,role:a.requestedRole})),
+      get session(){return session;},signInAs,publishedEditorial,register,login,restore,loadIdentity,logout,
       favorites,saveFavorite,progress,saveProgress,editorial,createEditorial,updateEditorial};
   }
   return {createClient};
