@@ -1,0 +1,73 @@
+/* Comunicação integrada ao portal principal. Somente o menu é restrito
+   na interface; autenticação e permissões aqui são fictícias e locais. */
+[data-portal-private][hidden],[data-portal-logout][hidden]{display:none!important}
+.portal-signout{border:1px solid #d5e1fa;background:#f5f8ff;color:#1a3e95;border-radius:11px;
+ padding:9px 12px;font-weight:750;cursor:pointer;font-size:.77rem}
+.portal-signout:hover{background:#e9effd}
+.site-header .main-nav .nav-communication{background:#e8f0ff;color:#1943a0!important;border-radius:9px;font-weight:800}
+.site-header .main-nav .nav-communication.is-active{background:#244fc0;color:white!important}
+.xp-communication{display:grid;gap:23px;min-width:0}
+.pc-heading{padding:25px 27px;background:linear-gradient(115deg,#f5f9ff,#e9f2ff);border:1px solid #d8e7ff;border-radius:19px}
+.pc-eyebrow{font-size:.71rem;font-weight:850;letter-spacing:.13em;color:#2b56b9}
+.pc-heading h2{color:#182f81;margin:8px 0;font-size:clamp(1.45rem,3vw,2.05rem)}
+.pc-heading p{margin:5px 0 9px;line-height:1.6;color:#536b99}
+.pc-heading .pc-alert{margin:13px 0 0;padding:11px 14px;border-radius:11px;
+ background:#fff8e9;border:1px solid #eeddb4;color:#725220;font-size:.81rem}
+.pc-card{background:#fff;border-radius:17px;border:1px solid #dce6f6;padding:22px;
+ box-shadow:0 12px 32px #1b399409;min-width:0}
+.pc-card h3{margin:0 0 12px;font-size:1.22rem;color:#193b8a}
+.pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+.pc-field{display:grid;gap:6px;font-size:.84rem;font-weight:750;color:#344d83}
+.pc-form{display:grid;gap:14px;margin-top:15px}
+.pc-field input,.pc-field select,.pc-field textarea,.pc-controls select{width:100%;min-width:0;
+ box-sizing:border-box;border:1px solid #bfcfea;border-radius:10px;background:#fbfdff;
+ color:#1b366f;padding:12px 13px;font:inherit;min-height:43px}
+.pc-field textarea{resize:vertical;line-height:1.5}
+.pc-field :is(input,select,textarea):focus-visible,.pc-button:focus-visible,.portal-signout:focus-visible{
+ outline:3px solid #87b7fe;outline-offset:2px}
+.pc-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+ border:0;border-radius:10px;padding:11px 15px;background:#1644b4;color:#fff;font:inherit;
+ font-size:.83rem;font-weight:800;cursor:pointer}
+.pc-button:hover{background:#0e3299}
+.pc-button--secondary{background:#e9efff;color:#1b4197;border:1px solid #cbdaf7}
+.pc-button--secondary:hover{background:#d9e5ff}
+.pc-button:disabled{opacity:.55;cursor:wait}
+.pc-ticket{border:1px solid #dce6f4;padding:18px;border-radius:14px;margin:15px 0;
+ background:linear-gradient(#fff,#fafcff);min-width:0}
+.pc-ticket-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pc-ticket-head strong{font-size:.98rem;color:#203c7a;overflow-wrap:anywhere}
+.pc-status{border-radius:99px;background:#e9f0ff;color:#2d539f;font-size:.75rem;
+ font-weight:800;padding:5px 11px;white-space:normal}
+.pc-meta{font-size:.81rem!important;color:#687b9f!important;margin:9px 0!important}
+.pc-thread{display:grid;gap:10px;padding:11px 0}
+.pc-message{max-width:94%;border-radius:13px;background:#eff5ff;border:1px solid #dce8fb;
+ padding:12px 14px;justify-self:start;overflow-wrap:anywhere}
+.pc-message--student{background:#f4f6fc;justify-self:end}
+.pc-message strong{font-size:.78rem;color:#34589b}
+.pc-message p{white-space:pre-wrap;margin:6px 0 0!important;line-height:1.52;color:#25416d!important}
+.pc-inline-form{display:grid;gap:12px;margin-top:11px}
+.pc-inline-form .pc-button{justify-self:start}
+.pc-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.pc-controls select{width:auto;flex:1}
+.pc-history{border-left:3px solid #bccffa;padding-left:14px;margin:12px 0}
+.pc-history p{font-size:.84rem!important;color:#485d85!important;overflow-wrap:anywhere}
+.pc-notice{color:#5e739a;font-size:.88rem;line-height:1.6}
+.pc-feedback{background:#e8f5ee;color:#225a42;border:1px solid #b9dfcd;
+ border-radius:12px;padding:13px 17px;line-height:1.55}
+.pc-note{color:#586a90}
+html[data-theme="dark"] .pc-card,html[data-theme="dark"] .pc-ticket{
+ background:#162646;border-color:#34496d;color:#f2f5ff}
+html[data-theme="dark"] .pc-heading{background:#192b50;border-color:#34496d}
+html[data-theme="dark"] .pc-card h3,html[data-theme="dark"] .pc-heading h2,
+html[data-theme="dark"] .pc-ticket-head strong{color:#f0f5ff}
+html[data-theme="dark"] .pc-heading p,html[data-theme="dark"] .pc-notice,
+html[data-theme="dark"] .pc-meta,html[data-theme="dark"] .pc-history p{color:#c8d6f3!important}
+html[data-theme="dark"] .pc-message{background:#263a62;border-color:#39567f}
+html[data-theme="dark"] .pc-message p,html[data-theme="dark"] .pc-message strong{color:#f1f5ff!important}
+html[data-theme="dark"] .pc-field{color:#deebff}
+html[data-theme="dark"] .pc-field input,html[data-theme="dark"] .pc-field select,
+html[data-theme="dark"] .pc-field textarea{background:#23395e;border-color:#4a6795;color:#f5f7ff}
+html[data-theme="dark"] .site-header .main-nav .nav-communication{background:#233965!important;color:#eef4ff!important}
+@media(max-width:900px){.pc-grid{grid-template-columns:1fr}}
+@media(max-width:580px){.pc-card{padding:15px}.pc-heading{padding:19px}.pc-ticket{padding:13px}.pc-ticket-head{align-items:start}.pc-controls{display:grid;grid-template-columns:1fr}.pc-controls select{width:100%}.pc-message{max-width:100%}.portal-signout{padding:8px}}
+@media(prefers-reduced-motion:reduce){.pc-button,.portal-signout{transition:none}}
