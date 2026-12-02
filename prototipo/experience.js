@@ -980,7 +980,8 @@
   const routeMap=() => [
     ['painel',S('title')],['programas',S('programs')],['universidades',S('universities')],
     ['documentos',S('documents')],['processo',lang()!=='en'?'Como funciona':'How it works'],['destinos',lang()!=='en'?'Portais estrangeiros':'Host portals'],['noticias',S('news')],['docentes',S('faculty')],['internacionais',S('incoming')],
-    ['orientacoes',S('guides')],['planejar',S('planning')],['contatos',S('contacts')]
+    ['orientacoes',S('guides')],['planejar',S('planning')],['contatos',S('contacts')],
+    ...(window.PortalCommunication?.current?[['comunicacao',lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação']]:[])
   ];
   function navigation(){
     return '<div class="xp-shell"><div class="xp-breadcrumb"><a href="#inicio">⌂ '+esc(S('home'))+'</a><span aria-hidden="true">/</span><span>'+esc(S('title'))+'</span></div>'+
@@ -1018,9 +1019,13 @@
       case 'orientacoes':content=guidesPage(id);break;
       case 'planejar':content=planningPage();break;
       case 'contatos':content=contactsPage();break;
+      case 'comunicacao':content='<div class="xp-communication" id="portalCommunication" aria-live="polite"></div>';break;
       default:content=hero(S('missing'),S('missingDesc'))+link('painel',S('home'));
     }
     view.innerHTML=content;
+    if(page==='comunicacao'&&window.PortalCommunication){
+      window.PortalCommunication.render(view.querySelector('#portalCommunication'));
+    }
     const active=root.querySelector('.xp-sidenav [data-path="'+page+'"]');
     if(active){active.classList.add('is-active');active.setAttribute('aria-current','page');}
     if(page==='universidades'&&!id)paintUniversityResults();
@@ -1029,7 +1034,7 @@
     const oldHome=document.querySelector('#menu-principal .nav-active');
     if(oldHome)oldHome.classList.remove('nav-active');
     const pageTitleKey={painel:'title',programas:'programs',universidades:'universities',documentos:'documents',processo:'programs',destinos:'universities',noticias:'news',docentes:'faculty',internacionais:'incoming',orientacoes:'guides',planejar:'planning',contatos:'contacts'};
-    document.title=S(pageTitleKey[page]||'title')+' | Grupo 08';
+    document.title=(page==='comunicacao'?(lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação'):S(pageTitleKey[page]||'title'))+' | Grupo 08';
     window.scrollTo(0,0);
   }
   root.addEventListener('input',e=>{
