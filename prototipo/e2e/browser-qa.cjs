@@ -149,6 +149,11 @@ const assert=require("node:assert/strict");
     await page.waitForTimeout(500);
     await page.screenshot({path:"qa-portal-mobile.png",fullPage:true});screenshots++;
     assert.ok((await page.locator("body").innerText()).length>200);
+    await page.goto(base+"/index.html#/comunicacao",{waitUntil:"domcontentloaded"});
+    await page.locator("#portalCommunication h2").first().waitFor({state:"visible",timeout:10000});
+    await page.screenshot({path:"qa-comunicacao-mobile.png",fullPage:true});screenshots++;
+    const width=await page.evaluate(()=>({page:document.documentElement.scrollWidth,viewport:window.innerWidth}));
+    assert.ok(width.page<=width.viewport+4,"A aba Comunicação não deve causar rolagem horizontal: "+JSON.stringify(width));
   });
   await scenario("nenhuma requisicao a Nhost ou Hasura",async()=>{
     assert.deepEqual(remoteBackendRequests,[]);
