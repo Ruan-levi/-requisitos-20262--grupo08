@@ -11,7 +11,7 @@ Protótipo acadêmico de um portal inspirado no atendimento da **Diretoria de Re
 | 🌐 **Aplicação navegável** | **[Abrir o internacionaliza.](https://ruan-levi.github.io/-requisitos-20262--grupo08/)** |
 | 🎨 **Figma** | **[Visualizar as telas do projeto](https://www.figma.com/design/wINNQ9DbvhYKjjxyRV2lYc)** |
 | 🧩 **Wireframes** | [Galeria com 25 telas](https://ruan-levi.github.io/-requisitos-20262--grupo08/wireframes/) |
-| 🔐 **Contas e perfis** | [Acessar perfis aluno, docente e gestor sem senha](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html) |
+| 🔐 **Contas e perfis** | [Login fictício de aluno, docente e gestor](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html) |
 | 📚 **Requisitos e casos de uso** | [Documentação acadêmica](Requisitos/README.md) |
 
 **Experiência:** modo claro/escuro, português (PT), inglês (EN) e espanhol (ES) para a interface. As preferências são salvas apenas no navegador. Páginas e documentos institucionais extensos podem permanecer no idioma em que foram publicados.
@@ -28,11 +28,18 @@ Protótipo acadêmico de um portal inspirado no atendimento da **Diretoria de Re
 | Documentação | Guias, fontes da DRI, checklists e documentos por modalidade | [Documentos](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/documentos) |
 | Planejamento | Etapas de pesquisa e roteiro orientativo | [Minha jornada](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/planejar) |
 | Públicos | Orientações específicas para alunos, docentes e internacionais | [Painel](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/painel) |
-| Atendimento | Contatos e links institucionais para confirmar informações | [Contatos](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/contatos) |
+| Atendimento | Contatos oficiais para confirmar informações | [Contatos](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/contatos) |
+| **Comunicação (após login fictício)** | Aluno escolhe Docente ou Gestor para enviar mensagem; destinatário responde e o aluno acompanha | [Comunicação](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/comunicacao) |
 
-**Contas e atendimento simulados:** na [área de perfis](https://ruan-levi.github.io/-requisitos-20262--grupo08/conta.html), é possível **entrar diretamente como aluno, docente ou gestor, sem senha e sem cadastro**, usando identidades predefinidas. O aluno envia dúvidas e manifestações de interesse de candidatura; o docente orienta e registra pareceres; o gestor responde, muda estados e publica comunicados ilustrativos. Tudo é armazenado **somente neste navegador**, sem comunicação real, servidor ou Nhost. A demonstração não substitui editais, inscrição ou atendimento oficial. Use somente dados fictícios.
+**Login e comunicação simulados:** o portal continua sendo a página inicial e preserva a navegação pública para visitantes. O botão **Entrar / Cadastrar** (canto superior direito) abre um formulário comum de e-mail e senha. Os três cadastros fictícios abaixo já existem, sem precisar criá-los. Depois do login, o navegador retorna à **página inicial do portal**, identifica o perfil e libera a aba **Comunicação**. O aluno escolhe se a pergunta será enviada ao **Docente** ou ao **Gestor**; ela aparece somente na caixa de atendimento escolhida, e as respostas são acompanhadas pelo aluno. Candidaturas e pareceres continuam demonstrativos.
 
-**Como testar:** selecione Aluno → envie uma dúvida → selecione Docente → responda → volte ao Aluno para visualizar a resposta. No mesmo painel, é possível simular candidatura, parecer docente e alteração de situação pelo Gestor. [Detalhes da demonstração e limitações](prototipo/README.md).
+| Perfil | E-mail fictício | Senha fictícia |
+|---|---|---|
+| Aluno | `aluno@demo.com` | `Aluno@12345` |
+| Docente | `docente@demo.com` | `Docente@12345` |
+| Gestor | `gestor@demo.com` | `Gestor@12345` |
+
+Para trocar de papel, use **Sair**, entre com outro e-mail/senha e abra a aba Comunicação no mesmo navegador. Os cadastros adicionais também podem ser testados na tela de registro. **Não há Nhost, banco remoto ou comunicação real com a DRI/Unifor; dados e senhas fictícios são visíveis no próprio código do protótipo, e os atendimentos só persistem neste navegador.** [Detalhes](prototipo/README.md).
 
 ## 🎤 Pitch — como demonstrar
 
@@ -80,7 +87,7 @@ Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfigur
 
 ## Desenvolvimento
 
-**Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; perfis fictícios pré-configurados, conversas, candidaturas e histórico de acompanhamento em armazenamento local. O cliente antigo Nhost Auth/GraphQL e o modelo PostgreSQL/Hasura foram preservados exclusivamente como **material histórico, desconectado das páginas atuais**.
+**Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; login de demonstração por e-mail e senha fictícios, aba Comunicação integrada ao portal e conversas/candidaturas no armazenamento local. O cliente antigo Nhost Auth/GraphQL e o modelo PostgreSQL/Hasura foram preservados exclusivamente como **material histórico, desconectado das páginas atuais**.
 
 Rodar os testes a partir da raiz do repositório:
 
