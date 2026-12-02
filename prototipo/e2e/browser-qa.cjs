@@ -50,8 +50,13 @@ const assert=require("node:assert/strict");
     assert.ok((await page.locator("#loginPassword").inputValue()).length>=10);
     await page.locator('#loginForm button[type="submit"]').click();
     await page.waitForURL(url=>url.pathname.endsWith("/index.html")&&url.hash==="#inicio",{timeout:12000});
-    await page.locator('.header-actions [data-portal-private]').waitFor({state:"visible",timeout:12000});
-    await page.locator('.header-actions [data-portal-private]').click();
+    await page.waitForFunction(()=>document.querySelector('.site-header .main-nav [data-portal-private]')?.hidden===false,{timeout:12000});
+    const desktopMessages=page.locator('.header-actions [data-portal-private]');
+    if(await desktopMessages.isVisible())await desktopMessages.click();
+    else{
+      await page.locator("#menuButton").click();
+      await page.locator('.site-header .main-nav.is-open a[href="#/comunicacao"]').click();
+    }
     await page.waitForURL(url=>url.hash==="#/comunicacao");
     await page.locator("#portalCommunication h2").first().waitFor({state:"visible"});
   }
