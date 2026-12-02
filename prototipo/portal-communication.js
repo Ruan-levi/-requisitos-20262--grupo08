@@ -1,5 +1,5 @@
 /* Aba Comunicação: o portal principal permanece público; os fluxos privados
- * são apenas simulação entre perfis no mesmo navegador, sem backend ou Nhost.
+ * são apenas simulação entre perfis no mesmo navegador, sem servidor remoto.
  * Mensagens sempre são renderizadas com textContent, nunca com HTML de usuário.
  */
 (function(){
@@ -200,7 +200,7 @@ async function render(container){
  heading.append(el("span","pc-eyebrow","ÁREA DE COMUNICAÇÃO · DEMONSTRAÇÃO"),
    el("h2","",r==="aluno"?"Portal de mensagens do aluno":r==="docente"?"Atendimento do docente":"Central de atendimento do gestor"),
    el("p","",r==="aluno"?"Envie dúvidas e acompanhe as respostas recebidas.":r==="docente"?"Responda às mensagens destinadas aos docentes e registre pareceres.":"Responda às mensagens encaminhadas à gestão e acompanhe candidaturas."));
- const hint=el("p","pc-alert","Simulação acadêmica: dados fictícios armazenados somente neste navegador. Não há servidor, Nhost ou contato real com a DRI.");
+ const hint=el("p","pc-alert","Simulação acadêmica: dados fictícios armazenados somente neste navegador. Não há servidor remoto ou contato real com a DRI.");
  heading.append(hint);container.append(heading);
  if(feedback){const status=el("p","pc-feedback",feedback);status.setAttribute("role","status");container.append(status);}
  try{
