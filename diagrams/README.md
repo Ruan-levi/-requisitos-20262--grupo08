@@ -2,6 +2,14 @@
 
 **Grupo 08 · Proposta 4 · Atividades P1 / P2**
 
+## Diagrama da demonstração atual (pós-feedback · 02/12/2026)
+
+Os diagramas M1/P2 abaixo são **baselines históricos** da especificação. Para a versão do portal que foi implementada no GitHub Pages, consulte os casos de uso por perfil: cadastro/login fictício, mensagem direcionada, resposta, candidatura/parecer, situação e comunicado ilustrativo.
+
+[**Visualizar casos de uso em SVG**](04-casos-de-uso-demonstracao.svg) · [**Editar fonte PlantUML**](04-casos-de-uso-demonstracao.puml) · [**Matriz de rastreabilidade atual**](../Requisitos/Especificacao/09-matriz-rastreabilidade-prototipo-atual.md).
+
+A visualização SVG é um **quadro explicativo** dos casos; a notação PlantUML é a fonte UML editável. Não há implantação de backend, permissões ou serviços institucionais na versão demonstrativa.
+
 ## Diagramas atualizados — Trabalho P2 / Milestone M2
 
 Os modelos abaixo foram revisados à luz da [SRS IEEE 830 v2](../Requisitos/Especificacao/06-SRS-IEEE830-P2.md) e da [matriz de consistência](../Requisitos/Especificacao/07-matriz-consistencia-P2.md). Os arquivos antigos da M1 permanecem preservados logo abaixo.
