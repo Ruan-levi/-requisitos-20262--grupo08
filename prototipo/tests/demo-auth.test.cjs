@@ -65,20 +65,32 @@ test("gestor demonstrativo identificado sem rotulo inicial de aluno",()=>{
   assert.match(ui,/identity\.isDemoManager\?ui\("Gestor demonstrativo \(sem autorização real\)"\):roleText\(identity\.role\)/);
 });
 
-test("tres perfis prontos sem senha nem Nhost podem alternar e preservar sessao",async()=>{
+test("tres logins ficticios exigem email e senha e preservam sessao sem Nhost",async()=>{
   const storage=store(),client=demo.createClient({storage,crypto:webcrypto});
   assert.equal(client.profiles.length,3);
-  const student=await client.signInAs("aluno");
+  const student=await client.login({email:"aluno@demo.com",password:"Aluno@12345"});
   assert.equal(student.role,"aluno");assert.equal(student.isDemoManager,false);
   await client.saveFavorite("salamanca",true);
-  const teacher=await client.signInAs("docente");
+  const teacher=await client.login({email:"docente@demo.com",password:"Docente@12345"});
   assert.equal(teacher.role,"docente");assert.deepEqual(await client.favorites(),[]);
-  const manager=await client.signInAs("gestor");
+  const manager=await client.login({email:"gestor@demo.com",password:"Gestor@12345"});
   assert.equal(manager.isDemoManager,true);assert.equal(manager.isAdmin,false);
   assert.equal((await demo.createClient({storage,crypto:webcrypto}).restore()).id,"demo-gestor");
   const item=await client.createEditorial({title:"Comunicado de teste de mobilidade",body:"Texto ficticio para a area de publicacoes.",sourceUrl:"https://unifor.br/dri/contatos",status:"publicado"});
   assert.ok((await client.publishedEditorial()).some(x=>x.id===item.id));
-  await client.signInAs("aluno");
+  await client.login({email:"aluno@demo.com",password:"Aluno@12345"});
   assert.deepEqual(await client.favorites(),["salamanca"]);
-  await assert.rejects(()=>client.login({email:"gestor@demo.internacionaliza.local",password:"SenhaDemoTeste#123"}),/incorretos/);
+  await assert.rejects(()=>client.login({email:"gestor@demo.com",password:"SenhaErrada#123"}),/incorretos/);
+});
+
+test("portal conserva area publica e disponibiliza Comunicacao somente com login ficticio",()=>{
+ const fs=require("node:fs"),path=require("node:path"),base=path.resolve(__dirname,"..");
+ const index=fs.readFileSync(path.join(base,"index.html"),"utf8");
+ const router=fs.readFileSync(path.join(base,"experience.js"),"utf8");
+ const authUI=fs.readFileSync(path.join(base,"auth-ui.js"),"utf8");
+ assert.match(index,/href="#\/comunicacao"[^>]*data-portal-private/);
+ assert.match(index,/src="\.\/portal-communication\.js"/);
+ assert.match(router,/case 'comunicacao'/);
+ assert.match(authUI,/window\.location\.assign\("\.\/index\.html#inicio"\)/);
+ assert.doesNotMatch(authUI,/data-demo-role/);
 });
