@@ -78,7 +78,7 @@ function createClient(options={}){
     })).concat(s.custom.map(x=>({...asDestination(x),demoStatus:"adicionado"})));
   }
   function savedFields(data){
-    return {...data,stepsText:data.stepsText||(
+    return {...data,city:data.city||({salamanca:"Salamanca",porto:"Porto",cuyo:"Mendoza"}[data.id]||""),stepsText:data.stepsText||(
       Array.isArray(data.steps?.pt)?data.steps.pt.join("\n"):
       Array.isArray(data.steps)?data.steps.join("\n"):""
     ),description:data.description||data.summary?.pt||data.focus||"" ,
