@@ -109,21 +109,23 @@
     visible($("adminPending"),account.requestedRole==="administrador"&&!account.isAdmin&&!account.isDemoManager);
     visible($("adminSection"),canEdit);
     visible($("personalTools"),!account.isDemoManager);
-    await window.PortalDemoWorkflowUI.render(account);
     try{
       await Promise.all([refreshFavorites(),refreshProgress(),...(canEdit?[refreshEditorial()]:[])]);
     }catch(e){message("Sua conta foi autenticada, mas há dados indisponíveis: "+e.message,true);}
   }
-  document.querySelectorAll("[data-demo-role]").forEach(button=>{
-    button.addEventListener("click",async()=>{
-      const selected=button.dataset.demoRole;
-      button.disabled=true;
-      try{
-        const profile=await client.signInAs(selected);
-        await showIdentity(profile);
-        message("Perfil fictício selecionado: "+profile.name+". As alterações ficam apenas neste navegador.");
-      }catch(e){message(e.message,true);}
-      finally{button.disabled=false;}
+  const demoCredentials={
+    aluno:{email:"aluno@demo.com",password:"Aluno@12345"},
+    docente:{email:"docente@demo.com",password:"Docente@12345"},
+    gestor:{email:"gestor@demo.com",password:"Gestor@12345"}
+  };
+  document.querySelectorAll("[data-demo-fill]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const preset=demoCredentials[button.dataset.demoFill];
+      if(!preset)return;
+      switchTab("login");
+      $("loginEmail").value=preset.email;
+      $("loginPassword").value=preset.password;
+      $("loginForm").querySelector('button[type="submit"]').focus();
     });
   });
   $("loginForm").addEventListener("submit",async event=>{
@@ -132,7 +134,8 @@
     try{
       const account=await client.login({email:$("loginEmail").value,password:$("loginPassword").value});
       $("loginPassword").value="";
-      await showIdentity(account);message("Autenticação concluída.");
+      // A sessão fictícia foi salva pelo cliente: voltar ao portal principal.
+      window.location.assign("./index.html#inicio");
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}
   });
@@ -147,7 +150,7 @@
       });
       form.reset();
       $("registerPassword").value="";$("registerConfirm").value="";
-      if(client.session){await showIdentity(await client.loadIdentity());}
+      if(client.session){window.location.assign("./index.html#inicio");return;}
       message("Conta fictícia criada somente neste navegador. Não utilize dados ou senhas pessoais.");
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}
@@ -155,7 +158,6 @@
   $("logoutButton").addEventListener("click",async()=>{
     await client.logout();identity=null;
     visible($("authGuest"),true);visible($("authDashboard"),false);
-    await window.PortalDemoWorkflowUI.render(null);
     switchTab("login");message("Você saiu da demonstração.");
   });
   $("addFavorite").addEventListener("click",async()=>{
