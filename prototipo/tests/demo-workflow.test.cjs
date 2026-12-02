@@ -38,7 +38,7 @@ test("duvidas sao encaminhadas somente ao destinatario escolhido mesmo com assun
  const again=await auth.signInAs("aluno");
  assert.equal(data.listTickets(again).find(x=>x.id===academic.id).messages.length,2);
  assert.equal(data.listTickets(again).find(x=>x.id===edital.id).status,"resolvido");
- assert.throws(()=>data.setTicketStatus(again,academic.id,"resolvido"),/gestor demonstrativo/);
+ assert.throws(()=>data.setTicketStatus(again,academic.id,"resolvido"),/docente ou gestor destinatário/);
  assert.throws(()=>data.openTicket(manager,{subject:"Nao permitido",category:"edital",text:"Teste qualquer valor"}),/Somente alunos/);
 });
 test("docente registra parecer e gestor muda status da candidatura visivel ao aluno",async()=>{
