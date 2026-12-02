@@ -25,15 +25,15 @@
 2. **Público e objetivos (1:05–1:55):** estudantes, docentes e internacionais; DRI como fonte oficial, nunca substituída.
 3. **Solução e diferencial (1:55–2:55):** informação dentro do portal, depois saída contextual aos sites oficiais.
 4. **Funcionalidades (2:55–3:50):** programas, destinos, documentos, jornada, tradução e tema.
-5. **Demonstração ao vivo (3:50–6:20):** catálogo → Espanha → Salamanca → roteiro; dupla titulação → documentação → jornada. Se houver tempo, criar conta fictícia e mostrar perfil detectado automaticamente; conta real Nhost não configurada.
+5. **Demonstração ao vivo (3:50–6:20):** catálogo → Espanha → Salamanca → roteiro; dupla titulação → documentação → jornada. Se houver tempo, criar conta fictícia e mostrar perfil detectado automaticamente; o login demonstrativo utiliza somente contas fictícias locais.
 6. **Evolução por sprint + GitHub (6:20–7:55):** M1 (visão/elicitação/RF-RNF/UML), M2 (SRS formal/matriz/wireframes/protótipo/CI), M3 (refinamento, auditoria, pitch). Abrir issues e milestones, reconhecer pendências reais.
-7. **Impactos e limites / encerramento (7:55–9:00):** clareza e autonomia; não há inscrições, vagas em tempo real, homologação ou autenticação Nhost remota.
+7. **Impactos e limites / encerramento (7:55–9:00):** clareza e autonomia; não há inscrições, vagas em tempo real, homologação ou autenticação institucional real.
 
 ## Evidências e status sem exageros
 
 - **Implementado / demonstrável:** aplicação estática, SPA, conteúdo interno, filtros, destinos, roteiros, checklists informativos, preferências locais.
-- **Demonstração M3:** cadastro aluno/docente/gestor ilustrativo, login automático por perfil, favoritos e checklist locais, painéis pessoais, simulação editorial do gestor (somente navegador). Não há autorização, conta ou publicação real no Nhost.
-- **Preparado, mas não conectado:** cliente Nhost/GraphQL e migrações PostgreSQL/Hasura, sem serviço remoto configurado.
+- **Demonstração M3:** cadastro aluno/docente/gestor ilustrativo, login automático por perfil, favoritos e checklist locais, painéis pessoais, simulação editorial do gestor (somente navegador). Não há autorização, conta ou publicação institucional real.
+- **Decisão de escopo (02/12):** o protótipo passa a demonstrar login fictício por e-mail/senha e aba Comunicação com atendimento por destinatário, sem tecnologia remota de autenticação.
 - **Sem evidência suficiente:** entrevista real (#3), submissão AVA (#10), validação visual cross-browser (#13/#16), conferência integral de links (#14), GitHub Project (#17).
 - **Controles de qualidade:** testes de código em `prototipo/tests`, GitHub Actions; execução atual deve ser conferida antes da banca.
 - **Atenção às sprints:** criação tardia de artefatos complementares deve ser apresentada como refinamento posterior, nunca retroativamente.
@@ -45,7 +45,7 @@
 - [x] Issues #33–#36 organizadas: #33 (slides) e #36 (cadastro demonstrativo) concluídas; #34 (apresentação) e #35 (entrega) aguardam evidências externas.
 - [x] Milestone M3 (#3) criada e issues #33–#35 vinculadas (verificação por issue #33); issue #36 acrescentada para a melhoria de login.
 - [x] CI e publicação do protótipo aprovadas: [CI](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46320204993) e [GitHub Pages](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46320204966).
-- [ ] Testar rotas do protótipo publicadas em navegador desktop e celular.
+- [x] Fluxo público e demonstração em desktop e celular testados automaticamente em Chromium: [teste com seis capturas](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46985921815). Avaliação visual humana adicional ainda pode ser realizada.
 - [ ] Ensaiar por 8 a 10 minutos, distribuindo falas entre os três integrantes.
 - [ ] Entregar PDF no AVA e registrar evidência do envio.
 
@@ -62,7 +62,7 @@
 | P2/M2 — SRS IEEE 830 | `06-SRS-IEEE830-P2.md` com RF01–RF14, RNF01–RNF09 e UC01–UC09 | Deve-se distinguir requisito especificado de software implementado |
 | P2/M2 — consistência | `07-matriz-consistencia-P2.md` relaciona RF, UC, regras, UML, wireframes e telas; UML revisada em `*-P2` | Cobertura de tela parcial para alguns RF; governança depende de backend |
 | P2/M2 — prototipação | 25 wireframes SVG e galeria; protótipo HTML/CSS/JS em GitHub Pages | Revisão visual cross-browser, acessibilidade e links externos em #13/#14/#16 |
-| M3 — login demonstrativo | `prototipo/demo-auth.js` e `auth-ui.js`; usuário aluno/docente/gestor ilustrativo, favoritos, checklist e login que identifica perfil | Não é Nhost remoto, servidor nem autorização real; não usar dados pessoais; #36 continua aberta para teste visual |
+| M3 — login demonstrativo | `prototipo/demo-auth.js` e `auth-ui.js`; usuário aluno/docente/gestor ilustrativo, favoritos, checklist e login que identifica perfil | Não é login institucional nem autorização real; não usar dados pessoais; #36 foi concluída como implementação, e #37 cobre o fluxo pós-feedback |
 | M3 — pitch | Roteiro de 9 minutos, PDF/PPTX preparados no chat, issues #33–#36 e Milestone M3 (#3) | PDF do chat precisa ser enviado no AVA; não há comprovação de ensaio, entrega ou publicação PDF dentro do GitHub |
 
 ### Rastreabilidade a apresentar em sala
@@ -82,7 +82,7 @@
 
 ### Segurança do modo de demonstração
 
-O módulo local utiliza PBKDF2 com sal para evitar armazenar senhas legíveis, mas **não garante segurança de autenticação em ambiente público**. Dados são editáveis por quem controla o navegador, podem ser apagados ao limpar o armazenamento e não sincronizam entre dispositivos. A área editorial de gestor é ilustrativa; nenhuma configuração do Nhost ou concessão de acesso institucional é criada no modo local.
+**As contas pré-definidas possuem senhas fictícias publicadas no código e não representam segurança.** Contas adicionais de demonstração utilizam PBKDF2 com sal no armazenamento local, mas isso **também não garante autenticação segura**. Dados são editáveis por quem controla o navegador, podem ser apagados ao limpar o armazenamento e não sincronizam entre dispositivos. A área editorial de gestor é ilustrativa; nenhum serviço remoto ou concessão de acesso institucional é criado no modo local.
 
 ## Conferência para a avaliação GitHub — 30/11/2026
 
@@ -92,3 +92,12 @@ O módulo local utiliza PBKDF2 com sal para evitar armazenar senhas legíveis, m
 - **Nome do repositório:** `-requisitos-20262--grupo08` diverge do padrão `requisitos-20262--grupo08` por um hífen inicial extra. Uma renomeação exige atualização de links e conferência de GitHub Pages; não foi realizada automaticamente para preservar a apresentação em 01/12.
 - **GitHub Projects/Kanban:** ainda não comprovado; issue #17 permanece aberta. As milestones e issues, por outro lado, estão versionadas/registradas no próprio GitHub.
 - **Organização das issues:** histórias previstas na [lista do LAPIS](https://github.com/marcelobezerra-dotcom/Lapis-unifor) estão contempladas por assuntos, mas foram agrupadas em issues mais abrangentes. Não foram criadas duplicatas artificiais.
+
+## Atualização pós-feedback docente — versão operacional em 02/12/2026
+
+O roteiro acima descreve a **apresentação de 01/12**, mantendo a cronologia das sprints. Após o feedback, foi incorporado ao protótipo o caso de uso de **comunicação direcionada por destinatário**: o aluno escolhe Docente ou Gestor, a mensagem é vista na caixa correta, o destinatário responde e o aluno acompanha. O login fictício usa e-mail/senha e redireciona ao portal inicial, sem retirar a navegação pública. As candidaturas, pareceres e publicações permanecem simulações no mesmo navegador.
+
+- [Extensão UC10–UC21](../Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md) · [Matriz atual RF × UC × tela × teste](../Requisitos/Especificacao/09-matriz-rastreabilidade-prototipo-atual.md).
+- [Diagrama dos casos de uso demonstrados](../diagrams/04-casos-de-uso-demonstracao.svg).
+- [CI pós-feedback](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46985921513) · [Chromium com seis capturas](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46985921815) · [GitHub Pages](https://github.com/Ruan-levi/-requisitos-20262--grupo08/actions/runs/46985921401).
+- A nova revisão de limpeza e rastreabilidade deve ser confirmada com **novas execuções**, sem presumir que o teste de um commit anterior valida mudanças posteriores.
