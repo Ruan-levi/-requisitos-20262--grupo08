@@ -58,3 +58,16 @@ test("documentação vigente distingue as sprints históricas da demonstração 
  assert.match(uml,/UC17/);
  assert.match(uml,/UC21/);
 });
+
+
+test("referências locais de CSS JS imagens e links das três páginas existentes",()=>{
+  for(const file of ["index.html","conta.html","publicacoes.html"]){
+    const html=read(file);
+    const links=[...html.matchAll(/(?:src|href)="(\.\/[^\"<>]+)"/g)].map(m=>m[1]);
+    for(let u of links){
+      u=u.split("#")[0].split("?")[0];
+      if(!u)continue;
+      assert.ok(fs.existsSync(path.resolve(root,u)),file+": referência ausente "+u);
+    }
+  }
+});
