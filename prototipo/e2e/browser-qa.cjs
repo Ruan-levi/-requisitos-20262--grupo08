@@ -45,19 +45,19 @@ const assert=require("node:assert/strict");
     assert.ok((await page.locator("#loginPassword").inputValue()).length>=10);
     await page.locator('#loginForm button[type="submit"]').click();
     await page.waitForURL(url=>url.pathname.endsWith("/index.html")&&url.hash==="#inicio",{timeout:12000});
-    await page.locator('[data-portal-private]').waitFor({state:"visible",timeout:12000});
-    await page.locator('[data-portal-private]').click();
+    await page.locator('.header-actions [data-portal-private]').waitFor({state:"visible",timeout:12000});
+    await page.locator('.header-actions [data-portal-private]').click();
     await page.waitForURL(url=>url.hash==="#/comunicacao");
     await page.locator("#portalCommunication h2").first().waitFor({state:"visible"});
   }
   async function portalLogout(){
     await page.locator('[data-portal-logout]').click();
     await page.waitForURL(url=>url.hash==="#inicio");
-    assert.equal(await page.locator('[data-portal-private]').isVisible(),false);
+    assert.equal(await page.locator('.header-actions [data-portal-private]').isVisible(),false);
   }
   await scenario("login real de formulario e mensagens para destinatarios separados",async()=>{
     await page.goto(base+"/index.html#inicio",{waitUntil:"domcontentloaded"});
-    await page.locator('[data-portal-private]').waitFor({state:"hidden"});
+    await page.locator('.header-actions [data-portal-private]').waitFor({state:"hidden"});
     assert.equal(await page.locator('.header-actions [data-portal-account]').isVisible(),true);
     await portalLogin("aluno");
     assert.match(await page.locator("#portalCommunication h2").first().innerText(),/Portal de mensagens do aluno/);
