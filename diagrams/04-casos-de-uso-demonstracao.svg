@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="850" viewBox="0 0 1440 850" role="img" aria-labelledby="title desc">
+<title id="title">Casos de uso do Internacionaliza: versão demonstrativa por perfis</title>
+<desc id="desc">Visitante consulta informações públicas. Aluno se autentica ficticiamente, favorita destinos, abre dúvidas para docente ou gestor, acompanha respostas e cria interesse de candidatura. Docente responde dúvidas a ele destinadas e registra parecer; gestor responde dúvidas recebidas, altera situações e publica comunicados fictícios. Tudo fica no navegador.</desc>
+<rect width="1440" height="850" fill="#F7FAFF"/>
+<style>
+text{font-family:Inter,Arial,sans-serif;fill:#15315D}
+h1{font-size:34px}
+.actor{font-size:19px;font-weight:700}
+.block{font-size:17px;font-weight:700}
+.desc{font-size:13px;fill:#526A92}
+.case{font-size:17px;font-weight:700}
+.label{font-size:14px;fill:#536B91}
+svg line{stroke:#9EB6DA;stroke-width:2;stroke-linecap:round}
+svg .chip{fill:#EAF2FE;stroke:#BFD1F0;stroke-width:1.8}
+</style>
+<text x="58" y="58" font-size="30" font-weight="800">Internacionaliza · Casos de uso demonstrados</text>
+<text x="60" y="88" class="desc">Pós-feedback docente · 02/12/2026 · protótipo estático e local, sem autenticação institucional</text>
+<rect x="50" y="118" width="260" height="620" rx="20" fill="#132190"/>
+<text x="76" y="155" font-size="17" fill="#FFFFFF" font-weight="800">ATORES</text>
+<rect x="72" y="177" width="216" height="92" rx="12" fill="#F5FAFF"/>
+<text class="actor" x="90" y="205">Visitante</text>
+<text class="desc" x="90" y="231">Consulta pública sem login</text>
+<rect x="72" y="286" width="216" height="92" rx="12" fill="#F5FAFF"/>
+<text class="actor" x="90" y="315">Aluno</text>
+<text class="desc" x="90" y="342">Envia dúvidas e acompanha</text>
+<rect x="72" y="395" width="216" height="92" rx="12" fill="#F5FAFF"/>
+<text class="actor" x="90" y="423">Docente</text>
+<text class="desc" x="90" y="451">Responde / registra parecer</text>
+<rect x="72" y="504" width="216" height="92" rx="12" fill="#F5FAFF"/>
+<text class="actor" x="90" y="532">Gestor fictício</text>
+<text class="desc" x="90" y="559">Triagem e comunicados</text>
+<text x="76" y="660" font-size="14" fill="#E5EDFF">Os perfis são ilustrativos.</text>
+<text x="76" y="681" font-size="14" fill="#E5EDFF">Não são usuários reais.</text>
+<rect x="345" y="118" width="1046" height="620" rx="20" fill="#FFFFFF" stroke="#CEDDF3" stroke-width="2"/>
+<text x="375" y="153" class="block">FUNÇÕES DISPONÍVEIS NO PORTAL</text>
+<text x="376" y="177" class="desc">Setas indicam responsabilidades por perfil (não permissões de produção)</text>
+<line x1="289" y1="225" x2="360" y2="225"/>
+<line x1="289" y1="334" x2="360" y2="334"/>
+<line x1="289" y1="444" x2="360" y2="444"/>
+<line x1="289" y1="554" x2="360" y2="554"/>
+<g>
+<rect class="chip" x="373" y="191" width="464" height="76" rx="14"/>
+<text class="case" x="391" y="221">UC01–UC05 · Consulta pública</text>
+<text class="desc" x="391" y="244">Programas, universidades, documentos e fontes</text>
+<rect class="chip" x="855" y="191" width="508" height="76" rx="14"/>
+<text class="case" x="874" y="221">UC10/11/14 · Conta fictícia</text>
+<text class="desc" x="874" y="244">Cadastro, e-mail/senha, login e saída</text>
+<rect class="chip" x="373" y="283" width="464" height="76" rx="14"/>
+<text class="case" x="392" y="312">UC12/13 · Área pessoal</text>
+<text class="desc" x="392" y="335">Favoritos e checklist por conta fictícia</text>
+<rect class="chip" x="855" y="283" width="508" height="76" rx="14"/>
+<text class="case" x="875" y="312">UC17 · Encaminhar dúvida</text>
+<text class="desc" x="875" y="335">Aluno escolhe Docente ou Gestor</text>
+<rect class="chip" x="373" y="375" width="464" height="76" rx="14"/>
+<text class="case" x="392" y="404">UC18 · Responder ao destinatário</text>
+<text class="desc" x="392" y="427">Docente ou gestor, conforme escolha do aluno</text>
+<rect class="chip" x="855" y="375" width="508" height="76" rx="14"/>
+<text class="case" x="875" y="404">UC19 · Interesse de candidatura</text>
+<text class="desc" x="875" y="427">Registro fictício de modalidade e destino</text>
+<rect class="chip" x="373" y="467" width="464" height="76" rx="14"/>
+<text class="case" x="392" y="496">UC20 · Parecer acadêmico</text>
+<text class="desc" x="392" y="519">Docente orienta candidatura fictícia</text>
+<rect class="chip" x="855" y="467" width="508" height="76" rx="14"/>
+<text class="case" x="875" y="496">UC21 · Status e acompanhamento</text>
+<text class="desc" x="875" y="519">Gestor atualiza; aluno acompanha</text>
+<rect class="chip" x="373" y="559" width="464" height="76" rx="14"/>
+<text class="case" x="392" y="588">UC16 · Orientação docente</text>
+<text class="desc" x="392" y="611">Consulta às informações e fontes públicas</text>
+<rect class="chip" x="855" y="559" width="508" height="76" rx="14"/>
+<text class="case" x="875" y="588">UC15 · Comunicados demonstrativos</text>
+<text class="desc" x="875" y="611">Gestor publica apenas neste navegador</text>
+</g>
+<rect x="374" y="651" width="989" height="62" rx="12" fill="#FFF7E9" stroke="#ECDAB5"/>
+<text x="390" y="675" font-size="15" font-weight="700">REGRA DE ENCAMINHAMENTO</text>
+<text x="390" y="697" class="label">Mensagem destinada ao docente não aparece no gestor; mensagem ao gestor não aparece no docente.</text>
+<text x="60" y="785" font-size="15" font-weight="700">Limitação: dados e credenciais de demonstração no navegador, sem integração com a universidade.</text>
+<text x="60" y="812" font-size="13" fill="#526A92">Fonte acadêmica: Grupo 08 · Casos UC10–UC21; SRS P2 preservada como baseline de requisitos.</text>
+</svg>
