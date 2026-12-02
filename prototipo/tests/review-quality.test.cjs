@@ -41,7 +41,7 @@ test('sair da conta preserva a mensagem; trocar idioma atualiza textos dinâmico
   const ui=file('auth-ui.js'),dictionary=file('account-locale.js');
   assert.doesNotThrow(()=>new Function(ui));
   assert.doesNotThrow(()=>new Function(dictionary));
-  assert.match(ui,/switchTab\("login"\);message\("Você saiu da conta\."\);/);
+  assert.match(ui,/switchTab\("login"\);message\("Você saiu da demonstração\."\);/);
   assert.match(ui,/portal:language/);
   assert.match(ui,/PortalAccountLocale/);
   assert.match(ui,/renderFavorites\(\)/);
