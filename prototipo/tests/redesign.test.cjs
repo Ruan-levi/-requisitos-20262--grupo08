@@ -51,7 +51,7 @@ test('novos menus possuem traduções PT-BR e inglês', () => {
 test('README oferece Figma e documenta o prototipo sem backend', () => {
   const readme=fs.readFileSync(path.join(base, '../README.md'),'utf8');
   assert.match(readme,/https:\/\/www\.figma\.com\/design\/wINNQ9DbvhYKjjxyRV2lYc/);
-  assert.match(readme,/Não há Nhost|sem conexão real|sem servidor/i);
+  assert.match(readme,/banco remoto|somente neste navegador|não há servidor/i);
   assert.match(readme,/formulário comum de e-mail e senha|Login fictício de aluno/i);
   assert.match(readme,/sem autorização institucional|não substitui editais|dados e senhas fictícios/i);
 });
