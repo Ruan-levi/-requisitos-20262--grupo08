@@ -1,5 +1,5 @@
 /* Camada de identidade Unifor aplicada às telas de conta, docente e gestor.
- * Somente interface: não modifica Nhost, JWT, cadastro ou autorização.
+ * Identidade visual do cadastro e login fictícios, sem autorização institucional.
  * Guia Unifor: #004AF7 #132190 #87B7FE #E4F2FE
  */
 :root{--nav:#132190;--ink:#15295E;--muted:#5D7191;--line:#D7E4F6;--mint:#E4F2FE;--bg:#F4F8FF;--accent:#004AF7}
