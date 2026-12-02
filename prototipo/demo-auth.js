@@ -124,6 +124,25 @@
         changed=true;return {...item,status};});});
       if(!changed)throw new Error("Comunicado não encontrado.");
     }
+    async function editEditorial(id,{title,body,sourceUrl,status}){
+      manager();
+      if(typeof title!=="string"||title.trim().length<5||title.trim().length>160)throw Error("Título inválido.");
+      if(typeof body!=="string"||body.trim().length<12||body.trim().length>3000)throw Error("Conteúdo inválido.");
+      let url;try{url=new URL(sourceUrl);}catch(_){throw Error("Fonte HTTPS inválida.");}
+      if(url.protocol!=="https:")throw Error("A fonte deve utilizar HTTPS.");
+      if(!["rascunho","revisao","publicado"].includes(status))throw Error("Status inválido.");
+      const old=await editorial();
+      if(!old.some(item=>item.id===id))throw Error("Comunicado não encontrado.");
+      change(d=>{d.editorial=(d.editorial||[]).map(item=>item.id!==id?item:{
+        ...item,title:title.trim(),body:body.trim(),source_url:url.href,status,updated_at:new Date().toISOString()
+      });});
+    }
+    async function deleteEditorial(id){
+      manager();
+      const old=await editorial();
+      if(!old.some(item=>item.id===id))throw Error("Comunicado não encontrado.");
+      change(d=>{d.editorial=(d.editorial||[]).filter(item=>item.id!==id);});
+    }
     async function publishedEditorial(){
       const all=records();
       return accounts().filter(a=>a.requestedRole==="administrador")
@@ -132,7 +151,7 @@
     }
     return {configured:true,demo:true,profiles:FIXTURES.map(a=>({id:a.id,name:a.name,role:a.requestedRole})),
       get session(){return session;},signInAs,publishedEditorial,register,login,restore,loadIdentity,logout,
-      favorites,saveFavorite,progress,saveProgress,editorial,createEditorial,updateEditorial};
+      favorites,saveFavorite,progress,saveProgress,editorial,createEditorial,updateEditorial,editEditorial,deleteEditorial};
   }
   return {createClient};
 });
