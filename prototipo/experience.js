@@ -525,9 +525,10 @@
   }
 
   function destinationInstitutionGuide(d){
-    if(d.demoManaged)return '<div class="xp-paper"><p class="pc-destination-demo">✎ Registro editado na demonstração, somente neste navegador</p>'+
-      sectionHeader(lang()!=='en'?'Passo a passo ilustrativo do gestor':'Demonstration guidance','')+
-      steps(tr(d.steps))+'<p>Confirme as informações de convênios com a DRI.</p></div>';
+    // Preservar o guia de Salamanca, acrescentando apenas os passos fictícios.
+    const managerSupplement=d.demoManaged&&d.id==='salamanca'
+      ?'<div class="xp-paper"><p class="pc-destination-demo">Passos complementares fictícios do gestor</p>'+
+        steps(tr(d.steps))+'</div>':'';
     if(d.id!=='salamanca') return '<div class="xp-info-pair"><div><h3>'+(lang()!=='en'?'Sobre a universidade':'About the university')+'</h3><p>'+esc(d.city?d.name+' — '+d.city+', '+d.country+'.':d.name+', '+d.country+'.')+'</p><p>'+
        (lang()!=='en'?'Confira no site institucional os cursos, calendário, idiomas e serviços oferecidos aos estudantes internacionais.':'Visit the university website to examine degrees, academic calendar, languages and services for international students.')+
        '</p></div><div><h3>'+(lang()!=='en'?'O que é necessário confirmar':'What to verify')+'</h3>'+
@@ -548,7 +549,7 @@
       ['5. Review insurance, language and entry requirements','Verify current rules with USAL and relevant authorities rather than assuming archived calls are valid.'],
       ['6. Prepare enrollment and arrival','The international coordinator at the host center can guide course choices, registration, and arrival/departure documents.']
     ];
-    return '<section class="xp-campus-feature"><div class="xp-campus-feature__heading"><span class="xp-eyebrow">UNIVERSIDAD DE SALAMANCA</span><h2>'+(lang()!=='en'?'Como funciona estudar em Salamanca?':'How does studying in Salamanca work?')+'</h2><p>'+
+    return managerSupplement+'<section class="xp-campus-feature"><div class="xp-campus-feature__heading"><span class="xp-eyebrow">UNIVERSIDAD DE SALAMANCA</span><h2>'+(lang()!=='en'?'Como funciona estudar em Salamanca?':'How does studying in Salamanca work?')+'</h2><p>'+
       (lang()!=='en'?'A USAL é uma universidade espanhola com diversos programas internacionais. Nem todas as opções de mobilidade usam o mesmo formulário, calendário ou conjunto de exigências.':
       'USAL is a Spanish university with several international mobility schemes. Different programs may have distinct application processes and requirements.')+'</p></div>'+
       '<ol class="xp-campus-timeline">'+stepsSal.map(([title,description],index)=>'<li><span class="xp-campus-index">'+String(index+1).padStart(2,'0')+'</span><div><h3>'+esc(title)+'</h3><p>'+esc(description)+'</p></div></li>').join('')+'</ol>'+
@@ -601,7 +602,7 @@
       '<div class="xp-destination-tags">'+tr(d.subjects).slice(0,2).map(t=>badge(t)).join('')+'</div>'+
       (d.historical?'<p class="xp-destination-warning">'+(lang()!=='en'?'Referência histórica da Unifor.':'Historical UNIFOR reference.')+'</p>':'')+
       '<div class="xp-destination-actions">'+link('destinos/'+d.id,lang()!=='en'?'Informações e portais':'Information and portals')+
-      verifiedExternal(d.process,lang()!=='en'?'Portal oficial da universidade':'Official host portal')+'</div></article>';
+      verifiedExternal(d.process,d.demoManaged?'Link informado na demonstração (não verificado)':lang()!=='en'?'Portal oficial da universidade':'Official host portal')+'</div></article>';
   }
   function destinationFilters(){
     const countries=[...new Set(currentDestinations().map(d=>d.country))].sort((a,b)=>a.localeCompare(b,lang()!=='en'?'pt-BR':'en'));
@@ -639,8 +640,8 @@
         '<div class="xp-source-journey"><span>1 · Unifor / DRI</span><span aria-hidden="true">→</span><span>2 · '+esc(d.name)+'</span><span aria-hidden="true">→</span><span>3 · '+(lang()!=='en'?'Aceitação formal':'Formal acceptance')+'</span></div></article>'+
         '<aside class="xp-aside"><div class="xp-sidebar-card"><h3>'+(lang()!=='en'?'Portais e informações oficiais':'Official portals and resources')+'</h3><p>'+(lang()!=='en'?'A referência da Unifor e os serviços da universidade de destino têm finalidades diferentes. Confirme o processo aplicável.':'UNIFOR listings and host university portals serve different purposes. Confirm the applicable procedure.')+'</p>'+
         verifiedExternal(d.homepage,lang()!=='en'?'Conhecer a universidade — site institucional':'Visit university website')+
-        verifiedExternal(d.origin,lang()!=='en'?'Onde a Unifor cita esta instituição':'UNIFOR institutional reference')+
-        verifiedExternal(d.process,lang()!=='en'?'Portal de mobilidade / informação do destino':'Host university mobility portal')+
+        verifiedExternal(d.origin,d.demoManaged?'Fonte informada no protótipo (verificar na DRI)':lang()!=='en'?'Onde a Unifor cita esta instituição':'UNIFOR institutional reference')+
+        verifiedExternal(d.process,d.demoManaged?'Link de mobilidade informado na demonstração':lang()!=='en'?'Portal de mobilidade / informação do destino':'Host university mobility portal')+
         verifiedExternal(d.extra,lang()!=='en'?'Serviços, orientações ou formulários oficiais':'Official services, forms or guidance')+
         (d.extraSources||[]).map(item=>verifiedExternal(item.url,lang()!=='en'?item.pt:item.en)).join('')+
         '<small>'+esc(S('history'))+'</small></div>'+
