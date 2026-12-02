@@ -4,7 +4,7 @@
 
 **[Abrir aplicação](https://ruan-levi.github.io/-requisitos-20262--grupo08/) · [Figma](https://www.figma.com/design/wINNQ9DbvhYKjjxyRV2lYc) · [25 wireframes](wireframes/index.html) · [SRS P2](../Requisitos/Especificacao/06-SRS-IEEE830-P2.md)**
 
-Projeto acadêmico independente, inspirado na Diretoria de Relações Internacionais (DRI). **Não é um sistema homologado ou oficial da Unifor.** As informações de universidades e documentos orientam a consulta; não confirmam vagas, editais ativos ou elegibilidade.
+Projeto acadêmico independente, inspirado na Diretoria de Relações Internacionais (DRI). **Não é um sistema homologado ou oficial da Unifor.** As informações de universidades e documentos orientam a consulta; não confirmam vagas, editais ativos ou elegibilidade. A área de Comunicação representa trocas fictícias por destinatário no mesmo navegador.
 
 ## Estado da versão atual
 
@@ -15,12 +15,12 @@ Projeto acadêmico independente, inspirado na Diretoria de Relações Internacio
 | Guias, documentação e planejamento | **Implementado como demonstração** | Checklists na navegação pública não enviam dados nem representam inscrição |
 | Identidade visual, tema e idioma | **Implementado no navegador** | Nome internacionaliza., referência à marca Unifor, tema claro/escuro e PT/EN/ES; a tradução de conteúdo extenso e documentos oficiais não é completa |
 | Login dos três perfis | **Demonstração local funcional** | Formulário de e-mail e senha com contas fictícias predefinidas e cadastro adicional; retorno ao portal principal após autenticar |
-| Banco PostgreSQL, Nhost Auth e Hasura | **Fora da versão de demonstração** | Arquivos históricos disponíveis, mas nenhum cliente remoto é carregado pelas telas publicadas |
+| Infraestrutura e autenticação | **Somente simulação local** | Não há banco remoto nem serviço de identidade; acesso por credenciais fictícias públicas |
 | Gestão de comunicados | **Simulação funcional** | Gestor pode criar, revisar e publicar comunicados visíveis só neste navegador em /publicacoes.html |
 | Conversas, candidaturas e pareceres | **Simulação funcional no portal principal** | Aba Comunicação aparece somente após login fictício; o aluno escolhe Docente ou Gestor como destinatário e acompanha respostas |
 | Figma e wireframes | **Artefatos de design versionados/ligados** | O Figma e os SVGs podem representar um estágio anterior à interface mais recente |
 
-O login nunca é requisito para consultar a área pública. **Não utilizar nomes, e-mails ou senhas reais.** A versão de demonstração é totalmente estática: não se conecta ao Nhost, não transmite mensagens e não permite autenticação segura de produção. A opção de criar contas adicionais é apenas didática, com dados armazenados neste navegador.
+O login nunca é requisito para consultar a área pública. **Não utilizar nomes, e-mails ou senhas reais.** A versão demonstrativa é totalmente estática: não transmite mensagens para outros usuários/dispositivos e não oferece autenticação segura de produção. A opção de criar contas adicionais é apenas didática, com dados armazenados neste navegador.
 
 ## Demonstração por e-mail/senha e atendimento (02/12/2026)
 
@@ -34,7 +34,7 @@ A página inicial continua sendo o **portal público**. O usuário clica **Entra
 
 **Cenário de apresentação:** abra o [portal](index.html), clique em Entrar/Cadastrar e use o aluno. Abra a aba Comunicação, escreva uma pergunta e escolha **Docente**. Saia e entre com a conta de docente; abra Comunicação e responda. Saia, volte ao aluno e mostre a resposta. Repita o processo com uma pergunta **endereçada ao gestor** para confirmar a separação das caixas de atendimento.
 
-Candidaturas e pareceres são **ilustrações**, sem formulário institucional nem validação de vaga. Todos os registros persistem somente no `localStorage` do navegador. E-mails, senhas e nomes são fictícios, visíveis no código; não use dados reais. Em outro dispositivo, as conversas não estarão disponíveis, porque **não há backend, Nhost, servidor ou comunicação com a Unifor**.
+Candidaturas e pareceres são **ilustrações**, sem formulário institucional nem validação de vaga. Todos os registros persistem somente no `localStorage` do navegador. E-mails, senhas e nomes são fictícios, visíveis no código; não use dados reais. Em outro dispositivo, as conversas não estarão disponíveis, porque **não há servidor remoto ou comunicação com a Unifor**.
 
 ## Principais caminhos
 
@@ -51,7 +51,7 @@ Candidaturas e pareceres são **ilustrações**, sem formulário institucional n
 | Notícias e orientações | `/#/noticias`, `/#/orientacoes` |
 | Planejamento | `/#/planejar` |
 | Contatos | `/#/contatos` |
-| Perfis predefinidos, dúvidas e candidatura fictícia | `/conta.html` |
+| Cadastro/login fictícios e área pessoal | `/conta.html` |
 | Aba Comunicação de aluno, docente e gestor | `/#/comunicacao` |
 | Comunicados publicados somente neste navegador | `/publicacoes.html` |
 
@@ -73,8 +73,8 @@ prototipo/
 ├── conta.html, auth.css, institutional-auth.css # Login, cadastro e espaço pessoal
 ├── auth-ui.js, demo-auth.js                     # Cadastro e login local por e-mail e senha
 ├── demo-workflow.js, portal-communication.js   # Dúvidas encaminhadas, respostas e candidaturas
+├── e2e/                                          # Testes com Chromium e auditoria de links
 ├── portal-communication.css                     # Aba Comunicação integrada ao portal
-├── auth-config.js, auth-client.js               # Arquivos legados Nhost, não carregados no site
 ├── publicacoes.html, publicacoes.js             # Comunicados locais de demonstração
 ├── assets/                                      # SVGs ilustrativos locais
 ├── tests/                                       # Testes Node nativos
@@ -105,12 +105,12 @@ A validação automática verifica integridade, rotas, perfis, casos de uso simu
 
 - [DRI — página inicial](https://unifor.br/dri/inicial) · [Convênios](https://unifor.br/dri/convenios) · [Apoio ao estudante](https://unifor.br/dri/aluno) · [Contatos](https://unifor.br/dri/contatos).
 - [Guia Prático do Intercambista — edição de 2024](https://unifor.br/documents/20143/3197315/guia-aluno-intercambista-2024.pdf) e [Manual de Boas Práticas de Internacionalização — 2026](https://unifor.br/documents/d/nei/manual-de-boas-praticas-de-internacionalizacao-atualizado-digital-2026).
-- [SRS IEEE 830 da P2](../Requisitos/Especificacao/06-SRS-IEEE830-P2.md), [matriz de consistência](../Requisitos/Especificacao/07-matriz-consistencia-P2.md), [extensão UC10–UC16](../Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md) e [diagramas UML](../diagrams/README.md).
-- [Pesquisa de destinos estrangeiros](../GestaoConfiguracao/08-catalogo-universidades-internacionais-2026.md), [diretrizes visuais](../GestaoConfiguracao/12-diretrizes-visuais-dri-unifor.md) e [guia de implantação Nhost](../GestaoConfiguracao/11-implantacao-autenticacao-nhost.md).
+- [SRS IEEE 830 da P2](../Requisitos/Especificacao/06-SRS-IEEE830-P2.md), [matriz de consistência](../Requisitos/Especificacao/07-matriz-consistencia-P2.md), [extensão UC10–UC21](../Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md), [matriz atual](../Requisitos/Especificacao/09-matriz-rastreabilidade-prototipo-atual.md) e [diagramas UML](../diagrams/README.md).
+- [Pesquisa de destinos estrangeiros](../GestaoConfiguracao/08-catalogo-universidades-internacionais-2026.md) e [diretrizes visuais](../GestaoConfiguracao/12-diretrizes-visuais-dri-unifor.md).
 - [Figma](https://www.figma.com/design/wINNQ9DbvhYKjjxyRV2lYc) · [Galeria de wireframes](wireframes/index.html) · [Pitch e auditoria histórica](../GestaoConfiguracao/09-auditoria-transversal-pitch-2026.md).
 
 Os artefatos P1/P2 são registros **históricos do estágio de especificação**: algumas frases, especialmente sobre funcionalidades ainda não implementadas naquela época, não representam o código mais recente. Para o status operacional atual, considere esta página e a extensão de requisitos. Requisitos como sinalização de conteúdo desatualizado, gestão completa de acessos e auditoria editorial permanecem planejados.
 
 ## Publicação
 
-O workflow [Publicar protótipo](../.github/workflows/publicar-prototipo.yml) testa o projeto e publica **somente `prototipo/`** no GitHub Pages a partir de `main`. Os requisitos, pesquisas, diagramas e testes permanecem no repositório, fora do site servido. A tela de conta faz login por e-mail/senha fictícios e volta ao portal, que oferece a aba Comunicação apenas quando a conta local está ativa, sem conexão Nhost. Os arquivos remotos antigos continuam disponíveis para estudo histórico, sem execução no Pages.
+O workflow [Publicar protótipo](../.github/workflows/publicar-prototipo.yml) testa o projeto e publica **somente `prototipo/`** no GitHub Pages a partir de `main`. Os requisitos, pesquisas, diagramas e testes permanecem no repositório, fora do site servido. A tela de conta faz login por e-mail/senha fictícios e volta ao portal, que oferece a aba Comunicação apenas quando a conta local está ativa, somente com sessão demonstrativa. Todo o código e as informações de apresentação pertencem à versão estática.
