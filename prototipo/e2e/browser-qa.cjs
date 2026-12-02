@@ -15,6 +15,10 @@ const assert=require("node:assert/strict");
   const page=await context.newPage();
   const browserErrors=[];
   page.on("pageerror",e=>browserErrors.push(e.message));
+  const remoteBackendRequests=[];
+  page.on("request",request=>{
+    if(/(^|\\.)nhost\\.(io|run)|hasura/i.test(request.url()))remoteBackendRequests.push(request.url());
+  });
   await scenario("portal inicial",async()=>{
     const response=await page.goto(base+"/index.html#/painel",{waitUntil:"domcontentloaded"});
     assert.equal(response.status(),200);
@@ -116,6 +120,9 @@ const assert=require("node:assert/strict");
     await page.waitForTimeout(500);
     await page.screenshot({path:"qa-portal-mobile.png",fullPage:true});screenshots++;
     assert.ok((await page.locator("body").innerText()).length>200);
+  });
+  await scenario("nenhuma requisicao a Nhost ou Hasura",async()=>{
+    assert.deepEqual(remoteBackendRequests,[]);
   });
   await scenario("sem excecoes JavaScript",async()=>{
     assert.deepEqual(browserErrors,[]);
