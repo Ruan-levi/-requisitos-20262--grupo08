@@ -1011,7 +1011,9 @@
     ['painel',S('title')],['programas',S('programs')],['universidades',S('universities')],
     ['documentos',S('documents')],['processo',lang()!=='en'?'Como funciona':'How it works'],['destinos',lang()!=='en'?'Portais estrangeiros':'Host portals'],['noticias',S('news')],['docentes',S('faculty')],['internacionais',S('incoming')],
     ['orientacoes',S('guides')],['planejar',S('planning')],['contatos',S('contacts')],
-    ...(window.PortalCommunication?.current?[['comunicacao',lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação']]:[]),
+    ...(window.PortalCommunication?.current?[['comunicacao',lang()==='en'?'Messages':lang()==='es'?'Mensajes':'Mensagens']]:[]),
+    ...(window.PortalCommunication?.current?.role==='aluno'&&!window.PortalCommunication?.current?.isDemoManager?[['meu-intercambio','Meu Intercâmbio']]:[]),
+    ...(window.PortalCommunication?.current?.role==='docente'?[['area-docente','Área do Docente']]:[]),
     ...(window.PortalCommunication?.current?.isDemoManager?[['administracao',lang()==='en'?'Administration':lang()==='es'?'Administración':'Administração']]:[])
   ];
   function navigation(){
@@ -1029,7 +1031,10 @@
     const parts=currentRoute();
     const main=document.getElementById('conteudo');
     const home=!parts;
-    [...main.children].forEach(child=>{child.hidden = home ? child===root : child!==root;});
+    [...main.children].forEach(child=>{
+      if(child.id==='profileHighlights'){child.hidden=!home||!window.PortalCommunication?.current;return;}
+      child.hidden = home ? child===root : child!==root;
+    });
     document.body.classList.toggle('xp-is-open',!home);
     if(home){const homeNav=document.querySelector('#menu-principal [href="#inicio"]');if(homeNav)homeNav.classList.add('nav-active');if(!location.hash||location.hash==='#inicio')window.scrollTo(0,0);document.title = lang()==='es'?'Portal de Internacionalización | Prototipo — Grupo 08':lang()!=='en'?'Portal de Internacionalização | Protótipo — Grupo 08':'Internationalization Portal | Prototype — Group 08';return;}
     root.hidden=false;
@@ -1051,12 +1056,20 @@
       case 'planejar':content=planningPage();break;
       case 'contatos':content=contactsPage();break;
       case 'comunicacao':content='<div class="xp-communication" id="portalCommunication" aria-live="polite"></div>';break;
+      case 'meu-intercambio':content='<div class="ps-space" id="portalStudentSpace" aria-live="polite"></div>';break;
+      case 'area-docente':content='<div class="ps-space" id="portalFacultySpace" aria-live="polite"></div>';break;
       case 'administracao':content='<div class="xp-communication" id="portalAdmin" aria-live="polite"></div>';break;
       default:content=hero(S('missing'),S('missingDesc'))+link('painel',S('home'));
     }
     view.innerHTML=content;
     if(page==='comunicacao'&&window.PortalCommunication){
       window.PortalCommunication.render(view.querySelector('#portalCommunication'));
+    }
+    if(page==='meu-intercambio'&&window.PortalStudentSpace){
+      window.PortalStudentSpace.render(view.querySelector('#portalStudentSpace'),currentDestinations());
+    }
+    if(page==='area-docente'&&window.PortalFacultySpace){
+      window.PortalFacultySpace.render(view.querySelector('#portalFacultySpace'));
     }
     if(page==='administracao'&&window.PortalAdministration){window.PortalAdministration.render(view.querySelector('#portalAdmin'),verifiedDestinations);}
     const active=root.querySelector('.xp-sidenav [data-path="'+page+'"]');
@@ -1067,7 +1080,7 @@
     const oldHome=document.querySelector('#menu-principal .nav-active');
     if(oldHome)oldHome.classList.remove('nav-active');
     const pageTitleKey={painel:'title',programas:'programs',universidades:'universities',documentos:'documents',processo:'programs',destinos:'universities',noticias:'news',docentes:'faculty',internacionais:'incoming',orientacoes:'guides',planejar:'planning',contatos:'contacts'};
-    document.title=(page==='comunicacao'?(lang()==='en'?'Messages':lang()==='es'?'Comunicación':'Comunicação'):page==='administracao'?'Administração':S(pageTitleKey[page]||'title'))+' | Grupo 08';
+    document.title=(page==='comunicacao'?(lang()==='en'?'Messages':lang()==='es'?'Mensajes':'Mensagens'):page==='administracao'?'Administração':page==='meu-intercambio'?'Meu Intercâmbio':page==='area-docente'?'Área do Docente':S(pageTitleKey[page]||'title'))+' | Grupo 08';
     window.scrollTo(0,0);
   }
   root.addEventListener('input',e=>{
