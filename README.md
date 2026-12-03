@@ -29,17 +29,19 @@ Protótipo acadêmico de um portal inspirado no atendimento da **Diretoria de Re
 | Planejamento | Etapas de pesquisa e roteiro orientativo | [Minha jornada](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/planejar) |
 | Públicos | Orientações específicas para alunos, docentes e internacionais | [Painel](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/painel) |
 | Atendimento | Contatos oficiais para confirmar informações | [Contatos](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/contatos) |
-| **Comunicação (após login fictício)** | Aluno escolhe Docente ou Gestor para enviar mensagem; destinatário responde e o aluno acompanha | [Comunicação](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/comunicacao) |
+| **Mensagens (após login fictício)** | O aluno escolhe Docente ou Gestor; o destinatário responde, e o aluno acompanha | [Mensagens](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/comunicacao) |
 
-**Login e comunicação simulados:** o portal continua sendo a página inicial e preserva a navegação pública para visitantes. O botão **Entrar / Cadastrar** (canto superior direito) abre um formulário comum de e-mail e senha. Os três cadastros fictícios abaixo já existem, sem precisar criá-los. Depois do login, o navegador retorna à **página inicial do portal**, identifica o perfil e libera a aba **Comunicação**. O aluno escolhe se a pergunta será enviada ao **Docente** ou ao **Gestor**; ela aparece somente na caixa de atendimento escolhida, e as respostas são acompanhadas pelo aluno. Candidaturas e pareceres continuam demonstrativos.
+**Acesso demonstrativo organizado por perfil:** o portal mantém as informações públicas para qualquer visitante. O botão **Entrar / Cadastrar** abre o formulário de e-mail e senha, com uma opção **recolhida** para preencher um dos perfis fictícios sem expor credenciais na tela. Após o login, a página inicial apresenta atalhos personalizados e o menu libera as funções do perfil.
 
-| Perfil | E-mail fictício | Senha fictícia |
+| Perfil | Área de trabalho | Principais funções |
 |---|---|---|
-| Aluno | `aluno@demo.com` | `Aluno@12345` |
-| Docente | `docente@demo.com` | `Docente@12345` |
-| Gestor | `gestor@demo.com` | `Gestor@12345` |
+| **Visitante** | Portal público | Programas, universidades, documentação, processo, fontes e contatos |
+| **Aluno** | [Meu Intercâmbio](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/meu-intercambio) | Favoritos, comparação de destinos, manifestação de interesse, histórico, planejamento e tarefas |
+| **Docente** | [Área do Docente](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/area-docente) | Busca e triagem de demandas, pareceres e sugestões acadêmicas revisáveis |
+| **Gestor** | [Administração](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/administracao) | Convênios de exemplo, análise de sugestões e gestão de comunicados, orientações e avisos de edital |
+| **Usuários logados** | [Mensagens](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/comunicacao) | Caixa de entrada por destinatário, respostas e estados |
 
-Para trocar de papel, use **Sair**, entre com outro e-mail/senha e abra a aba Comunicação no mesmo navegador. Os cadastros adicionais também podem ser testados na tela de registro. **Não há banco remoto nem comunicação real com a DRI/Unifor: os dados e senhas são fictícios e visíveis no código, e os atendimentos persistem somente neste navegador.** [Detalhes](prototipo/README.md).
+**Tudo é fictício e local:** o projeto não possui banco de dados remoto nem serviço de autenticação ou mensagens. Alterações só existem no navegador usado na demonstração. Nunca utilize dados ou senhas pessoais. [Manual do protótipo](prototipo/README.md).
 
 ## 🎤 Pitch — como demonstrar
 
@@ -88,9 +90,9 @@ Os relatórios históricos de pesquisa e auditoria permanecem em `GestaoConfigur
 
 **Rastreabilidade da versão apresentada:** [extensão de requisitos UC10–UC21](Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md) · [matriz RF × UC × tela × testes](Requisitos/Especificacao/09-matriz-rastreabilidade-prototipo-atual.md) · [novo UML dos perfis](diagrams/04-casos-de-uso-demonstracao.svg). Os artefatos P1/P2 continuam preservados como baselines acadêmicos.
 
-**Administração demonstrativa:** ao entrar como gestor (`gestor@demo.com`), a aba [Administração](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/administracao) permite **cadastrar, editar, ocultar e restaurar universidades/convênios fictícios**, com reflexos no catálogo local de destinos e universidades. A área **Minha conta** permite criar, editar e excluir comunicados simulados. O aluno tem planejamento individual com tarefas e prazos; o docente acompanha e organiza os atendimentos recebidos. **Programas, documentação, passos e referências originais do código permanecem preservados**. Veja [papéis e casos UC22–UC26](Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md).
+**Administração demonstrativa:** ao entrar com o perfil de gestor, a aba [Administração](https://ruan-levi.github.io/-requisitos-20262--grupo08/#/administracao) permite **cadastrar, editar, ocultar e restaurar universidades/convênios fictícios**, com reflexos no catálogo local de destinos e universidades. A área **Minha conta** permite criar, editar e excluir comunicados simulados. O aluno tem planejamento individual com tarefas e prazos; o docente acompanha e organiza os atendimentos recebidos. **Programas, documentação, passos e referências originais do código permanecem preservados**. Veja [papéis e casos UC22–UC26](Requisitos/Especificacao/08-extensao-P3-cadastro-perfis.md).
 
-**Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; login de demonstração por e-mail e senha fictícios, aba Comunicação integrada ao portal e conversas/candidaturas no armazenamento local. Não há banco remoto, provedor de autenticação ou API: toda a demonstração é feita em arquivos estáticos.
+**Stack atual:** HTML5, CSS3 e JavaScript; GitHub Pages; cadastro e login fictícios, áreas pessoais separadas e mensagens no armazenamento local. Não há banco remoto, provedor de autenticação ou API: toda a demonstração é feita em arquivos estáticos.
 
 Rodar os testes a partir da raiz do repositório:
 
