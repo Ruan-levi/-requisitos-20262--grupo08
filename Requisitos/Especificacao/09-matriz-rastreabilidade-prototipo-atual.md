@@ -2,7 +2,7 @@
 
 **Grupo 08 · 02/12/2026 · Complemento de implementação à SRS P2.**
 
-Esta matriz liga os requisitos **RF15-D–RF30-D** aos casos de uso do protótipo estático, telas, scripts e testes. **A SRS P2 e seus UML são baselines históricos**: o que foi proposto naquela entrega não deve ser automaticamente contado como funcionalidade implantada.
+Esta matriz liga os requisitos **RF15-D–RF35-D** aos casos de uso do protótipo estático, telas, scripts e testes. **A SRS P2 e seus UML são baselines históricos**: o que foi proposto naquela entrega não deve ser automaticamente contado como funcionalidade implantada.
 
 ## 1. Da especificação à evidência
 
@@ -17,15 +17,20 @@ Esta matriz liga os requisitos **RF15-D–RF30-D** aos casos de uso do protótip
 | RF21-D Três credenciais fictícias | UC11 | Três perfis | `conta.html` | `demo-auth.js`, `auth-ui.js` | `demo-auth.test.cjs`, `browser-qa.cjs` | Demonstrado localmente |
 | RF22-D Encaminhar ao destinatário | UC17 | Aluno | `#/comunicacao` | `demo-workflow.js`, `portal-communication.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Demonstrado localmente |
 | RF23-D Responder/acompanhamento | UC18, UC21 | Aluno/Docente/Gestor | `#/comunicacao` | `demo-workflow.js`, `portal-communication.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Demonstrado localmente |
-| RF24-D Interesse fictício de candidatura | UC19, UC20, UC21 | Aluno/Docente/Gestor | `#/comunicacao` | `demo-workflow.js`, `portal-communication.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Demonstrado localmente |
+| RF24-D Interesse fictício de candidatura | UC19, UC20, UC21 | Aluno/Docente/Gestor | `#/meu-intercambio` | `demo-workflow.js`, `portal-student-space.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Demonstrado localmente |
 | RF25-D Funcionalidades distintas por perfil | UC11, UC17–UC21 | Todos | Portal e área Comunicação | `demo-auth.js`, `demo-workflow.js`, `portal-communication.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Demonstrado na interface; **não é autorização real** |
-| RF26-D Planejamento pessoal | UC22 | Aluno | `#/comunicacao` | `portal-student-plan.js`, `portal-role-dashboard.js` | `roles-administration.test.cjs`, `browser-qa.cjs` | Tarefas e prazos individuais no navegador |
-| RF27-D Triagem de dúvidas | UC23 | Docente | `#/comunicacao` | `demo-workflow.js`, `portal-communication.js`, `portal-role-dashboard.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Somente mensagens endereçadas ao docente |
+| RF26-D Planejamento pessoal | UC22 | Aluno | `#/meu-intercambio` | `portal-student-space.js`, `portal-student-plan.js`, `portal-role-dashboard.js` | `roles-administration.test.cjs`, `browser-qa.cjs` | Tarefas e prazos individuais no navegador |
+| RF27-D Triagem de dúvidas | UC23 | Docente | `#/area-docente`, `#/comunicacao` | `demo-workflow.js`, `portal-communication.js`, `portal-faculty-space.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Somente mensagens endereçadas ao docente |
 | RF28-D CRUD de referências | UC24 | Gestor | `#/administracao`, `#/destinos`, `#/universidades` | `portal-agreements.js`, `portal-administration.js`, `experience.js` | `roles-administration.test.cjs`, `browser-qa.cjs` | Inclusões/edições/exclusões fictícias |
 | RF29-D Ocultar e restaurar | UC25 | Gestor | `#/administracao` | `portal-agreements.js`, `experience.js` | `roles-administration.test.cjs`, `browser-qa.cjs` | Catálogo-base preservado |
-| RF30-D CRUD editorial | UC26 | Gestor | `conta.html`, `publicacoes.html` | `demo-auth.js`, `auth-ui.js` | `demo-auth.test.cjs`, `browser-qa.cjs` | Criar/editar/excluir conteúdo fictício |
+| RF30-D CRUD editorial | UC26 | Gestor | `conta.html`, `publicacoes.html` | `demo-auth.js`, `auth-ui.js` | `demo-auth.test.cjs`, `browser-qa.cjs` | Comunicados, avisos de edital e orientações fictícios |
+| RF31-D Meu Intercâmbio | UC27 | Aluno | `#/meu-intercambio` | `portal-student-space.js`, `demo-auth.js`, `portal-student-plan.js` | `profile-areas.test.cjs`, `browser-qa.cjs` | Favoritos, comparação e interesses pessoais |
+| RF32-D Mensagens organizadas | UC28 | Aluno/Docente/Gestor | `#/comunicacao` | `portal-communication.js`, `demo-workflow.js` | `demo-workflow.test.cjs`, `browser-qa.cjs` | Caixa por destinatário, pesquisa e filtros |
+| RF33-D Orientação docente | UC29 | Docente | `#/area-docente` | `portal-faculty-space.js`, `portal-academic-drafts.js`, `portal-academic-draft-ui.js` | `profile-areas.test.cjs`, `browser-qa.cjs` | Demandas e sugestões acadêmicas locais |
+| RF34-D Revisão editorial | UC30 | Gestor | `#/administracao`, `conta.html` | `portal-academic-draft-ui.js`, `portal-administration.js`, `demo-auth.js` | `profile-areas.test.cjs`, `browser-qa.cjs` | Sugestão vira rascunho; publicação é separada |
+| RF35-D Atalhos contextuais | UC31 | Todos | Início e `conta.html` | `portal-profile-home.js`, `experience.js`, `auth-ui.js` | `profile-areas.test.cjs`, `browser-qa.cjs` | Formulário sem credenciais expostas e home preservada |
 
-**Ampliação:** RF26-D–RF30-D documentam planejamento individual, orientação docente e gestão fictícia de convênios e comunicados. Os programas, documentos e passo a passo públicos permanecem preservados.
+**Ampliação:** RF26-D–RF35-D documentam planejamento individual, orientação docente e gestão fictícia de convênios e comunicados. Os programas, documentos e passo a passo públicos permanecem preservados.
 
 **Escopo público:** RF01–RF07 da SRS P2 permanecem representados por rotas, orientações, universidades, documentos e filtros. Seus detalhes e aceites históricos estão na [matriz P2](07-matriz-consistencia-P2.md). A implementação de autenticação institucional, backend, administração de contas de terceiros, sinalização automatizada de conteúdos e auditoria de mudanças **não integra o protótipo**.
 
