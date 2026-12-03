@@ -107,14 +107,15 @@
     }
     function manager(){if(!identity(account()).isDemoManager)throw new Error("Área ilustrativa exclusiva do perfil gestor demonstrativo.");}
     async function editorial(){manager();return [...(userData().data.editorial||[])];}
-    async function createEditorial({title,body,sourceUrl,status}){
+    async function createEditorial({title,body,sourceUrl,status,kind="comunicado"}){
       manager();
       if(typeof title!=="string"||title.trim().length<5||title.trim().length>160)throw new Error("Título inválido.");
       if(typeof body!=="string"||body.trim().length<12)throw new Error("Conteúdo muito curto.");
       let url;try{url=new URL(sourceUrl);}catch(_){throw new Error("Fonte HTTPS inválida.");}
       if(url.protocol!=="https:")throw new Error("A fonte deve utilizar HTTPS.");
       if(!["rascunho","revisao","publicado"].includes(status))throw new Error("Status inválido.");
-      const record={id:uuid(),title:title.trim(),body:body.trim(),source_url:url.href,status,created_at:new Date().toISOString()};
+      if(!["comunicado","edital","orientacao"].includes(kind))throw new Error("Tipo editorial inválido.");
+      const record={id:uuid(),title:title.trim(),body:body.trim(),source_url:url.href,status,kind,created_at:new Date().toISOString()};
       change(d=>{d.editorial=[record,...(d.editorial||[])];});return record;
     }
     async function updateEditorial(id,status){manager();
@@ -124,7 +125,7 @@
         changed=true;return {...item,status};});});
       if(!changed)throw new Error("Comunicado não encontrado.");
     }
-    async function editEditorial(id,{title,body,sourceUrl,status}){
+    async function editEditorial(id,{title,body,sourceUrl,status,kind}){
       manager();
       if(typeof title!=="string"||title.trim().length<5||title.trim().length>160)throw Error("Título inválido.");
       if(typeof body!=="string"||body.trim().length<12||body.trim().length>3000)throw Error("Conteúdo inválido.");
@@ -132,9 +133,10 @@
       if(url.protocol!=="https:")throw Error("A fonte deve utilizar HTTPS.");
       if(!["rascunho","revisao","publicado"].includes(status))throw Error("Status inválido.");
       const old=await editorial();
+      if(kind!==undefined&&!["comunicado","edital","orientacao"].includes(kind))throw Error("Tipo editorial inválido.");
       if(!old.some(item=>item.id===id))throw Error("Comunicado não encontrado.");
       change(d=>{d.editorial=(d.editorial||[]).map(item=>item.id!==id?item:{
-        ...item,title:title.trim(),body:body.trim(),source_url:url.href,status,updated_at:new Date().toISOString()
+        ...item,title:title.trim(),body:body.trim(),source_url:url.href,status,kind:kind||item.kind||"comunicado",updated_at:new Date().toISOString()
       });});
     }
     async function deleteEditorial(id){
