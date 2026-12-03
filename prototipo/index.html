@@ -14,11 +14,15 @@
     <link rel="stylesheet" href="./theme.css" />
     <link rel="stylesheet" href="./portal-communication.css" />
     <link rel="stylesheet" href="./portal-administration.css" />
+    <link rel="stylesheet" href="./portal-spaces.css" />
     <script src="./portal-settings.js" defer></script>
     <script src="./demo-auth.js" defer></script>
     <script src="./demo-workflow.js" defer></script>
     <script src="./portal-student-plan.js" defer></script>
     <script src="./portal-role-dashboard.js" defer></script>
+    <script src="./portal-student-space.js" defer></script>
+    <script src="./portal-faculty-space.js" defer></script>
+    <script src="./portal-profile-home.js" defer></script>
     <script src="./portal-agreements.js" defer></script>
     <script src="./portal-administration.js" defer></script>
     <script src="./portal-communication.js" defer></script>
@@ -71,7 +75,7 @@
           <a href="#/processo" data-i18n="navProcess">Como funciona</a>
           <a href="#/destinos" data-i18n="navDestinations">Portais estrangeiros</a>
           <a href="#/documentos" data-i18n="navSources">Fontes oficiais</a>
-          <a href="#/comunicacao" class="nav-communication" data-portal-private hidden>Comunicação</a>
+          <a href="#/comunicacao" class="nav-communication" data-portal-private hidden>Mensagens</a>
           <a href="#/contatos" data-i18n="navContact">Contatos</a>
           <a href="./conta.html" class="mobile-account-link" data-portal-account>Entrar / Cadastrar</a>
         </nav>
@@ -122,6 +126,8 @@
           </div>
         </div>
       </section>
+
+      <section id="profileHighlights" class="ps-home-access" aria-label="Atalhos da minha conta" hidden></section>
 
       <section class="official-hub" id="fontes-oficiais" aria-labelledby="official-hub-title">
         <div class="container">
