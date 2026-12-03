@@ -28,6 +28,12 @@ function createClient(options={}){
   const record={id,...data,authorId:user.id,authorName:user.name,status:"pendente",createdAt:new Date().toISOString()};
   persist([record,...read()]);return record;
  }
+ function update(user,id,values){
+  if(role(user)!=="docente")throw Error("Somente docentes editam sugestões próprias.");
+  const data=read(),item=data.find(x=>x.id===id);
+  if(!item||item.authorId!==user.id||item.status!=="pendente")throw Error("Somente sugestões pendentes de sua autoria podem ser editadas.");
+  const clean=validate(values);persist(data.map(x=>x.id===id?{...x,...clean}:x));return id;
+ }
  function remove(user,id){
   const data=read(),found=data.find(x=>x.id===id);
   if(!found)throw Error("Sugestão não encontrada.");
@@ -40,7 +46,7 @@ function createClient(options={}){
   const data=read(),item=data.find(x=>x.id===id);if(!item)throw Error("Sugestão não encontrada.");
   persist(data.map(x=>x.id===id?{...x,status,reviewedAt:new Date().toISOString()}:x));
  }
- return {list,add,remove,review};
+ return {list,add,update,remove,review};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports={createClient};
 if(root)root.PortalAcademicDrafts={createClient};
