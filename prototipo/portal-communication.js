@@ -162,21 +162,14 @@ function studentView(root){
    await rerender();
  });
  ask.append(f);grid.append(ask);
- const applyBox=card("Interesse de candidatura (simulação)");
- applyBox.append(messageLine("Não envia documentos nem inscrição oficial."));
- const form=el("form","pc-form");
- const program=field(form,"Modalidade","select",{values:[["Intercâmbio acadêmico","Intercâmbio acadêmico"],["Dupla titulação","Dupla titulação"],["Free Mover","Free Mover"]]});
- const destination=field(form,"Destino","select",{values:[["Universidad de Salamanca","Universidad de Salamanca"],["Universidade do Porto","Universidade do Porto"],["Universidade do Minho","Universidade do Minho"],["Outra instituição","Outra instituição"]]});
- const motivation=field(form,"Objetivo acadêmico","textarea",{minLength:10,maxLength:1000,placeholder:"Explique seu interesse fictício..."});
- const submitApp=el("button","pc-button","Registrar interesse");submitApp.type="submit";form.append(submitApp);
- form.addEventListener("submit",async e=>{e.preventDefault();
-   try{flow.apply(current,{program:program.value,destination:destination.value,motivation:motivation.value});notify("Interesse registrado. Docente e gestor podem acompanhar na demonstração.");}
-   catch(error){notify(error.message);}await rerender();
- });
- applyBox.append(form);grid.append(applyBox);root.append(grid);
+ root.append(grid);
+ const shortcut=el("div","pc-message-shortcut");
+ shortcut.append(el("p","pc-notice","Quer salvar destinos, comparar universidades ou acompanhar uma candidatura? Essas funções agora estão organizadas em Meu Intercâmbio."));
+ const a=el("a","pc-button pc-button--secondary","Abrir Meu Intercâmbio");a.href="#/meu-intercambio";shortcut.append(a);
+ root.append(shortcut);
 }
 function renderTickets(root){
- const box=card(role(current)==="aluno"?"Minhas conversas":role(current)==="docente"?"Mensagens encaminhadas ao docente":"Mensagens encaminhadas ao gestor");
+ const box=card(role(current)==="aluno"?"Minhas conversas":role(current)==="docente"?"Caixa de entrada docente":"Caixa de entrada da gestão");
  const items=flow.listTickets(current);
  box.append(el("p","pc-meta",items.length+" atendimento(s) disponível(is) para este perfil."));
  addList(box,items,entry,"Nenhuma conversa destinada a este perfil.");
@@ -208,9 +201,9 @@ async function render(container){
  if(feedback){const status=el("p","pc-feedback",feedback);status.setAttribute("role","status");container.append(status);}
  try{
    if(r==="aluno")studentView(container);
-   window.PortalRoleDashboard?.render(container,user,text=>{notify(text);rerender();});
+   if(r!=="aluno")window.PortalRoleDashboard?.render(container,user,text=>{notify(text);rerender();});
    renderTickets(container);
-   renderApplications(container);
+   if(r!=="aluno")renderApplications(container);
    if(r==="gestor"){
      const note=el("p","pc-note","Para editar convênios demonstrativos, abra Administração. Para editar comunicados, abra Minha conta.");
      container.append(note);
