@@ -23,28 +23,33 @@
 </div></header>
 <main id="authMain" class="container">
 <section class="welcome institutional-welcome"><div class="institutional-welcome__content"><span class="eyebrow">ACESSO PESSOAL · PROTÓTIPO ACADÊMICO</span><h1>Seu próximo passo, do seu jeito.</h1><p>Uma área de preparação para alunos, docentes e gestores. Organize universidades de interesse, consulte documentos e acompanhe suas próximas etapas.</p><a href="./index.html#/painel">Continuar explorando sem login →</a></div><div class="institutional-welcome__photo"><img src="https://unifor.br/documents/20143/703914/alunos-campus-banner-desktop-foto-ares-soares.jpg/94be9ce8-ac7a-9e71-ef7e-8bda5fd6361b?t=1755791605275" alt="Imagem ilustrativa de atividades acadêmicas na Universidade de Fortaleza" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>Vida acadêmica na Unifor</span></div></section>
-<div id="authUnavailable" class="notification warning" role="status"><strong>Acesso demonstrativo local.</strong> Use os e-mails e senhas fictícios apresentados abaixo para testar o login de aluno, docente ou gestor. Depois de entrar, você retornará ao portal principal e verá a aba <strong>Comunicação</strong>. As mensagens ficam apenas neste navegador; não use dados pessoais.</div>
+<div id="authUnavailable" class="notification warning" role="status"><strong>Ambiente acadêmico de demonstração.</strong> O login permite experimentar as funções de cada perfil apenas neste navegador. Não utilize e-mail, senha ou documentos pessoais; nada é enviado à universidade.</div>
 <div id="authStatus" class="notification" role="status" aria-live="polite" hidden></div>
 <section id="authGuest" class="auth-layout" aria-label="Acesso de usuários">
 <div class="panel">
-<section class="demo-access" aria-labelledby="demoAccessTitle">
-<span class="eyebrow">CREDENCIAIS FICTÍCIAS · PROTÓTIPO ACADÊMICO</span>
-<h2 id="demoAccessTitle">Entrar no portal com um perfil</h2>
-<p>Você pode digitar o e-mail e a senha ou preencher um exemplo abaixo. Clique em <strong>Entrar na minha conta</strong> para simular o login e voltar à página inicial.</p>
-<div class="demo-role-list">
-<article class="demo-role-card"><span aria-hidden="true">🎓</span><strong>Aluno</strong><small>E-mail: <code>aluno@demo.com</code></small><small>Senha: <code>Aluno@12345</code></small><button type="button" class="secondary" data-demo-fill="aluno">Preencher login de aluno</button></article>
-<article class="demo-role-card"><span aria-hidden="true">📚</span><strong>Docente</strong><small>E-mail: <code>docente@demo.com</code></small><small>Senha: <code>Docente@12345</code></small><button type="button" class="secondary" data-demo-fill="docente">Preencher login de docente</button></article>
-<article class="demo-role-card"><span aria-hidden="true">🛡️</span><strong>Gestor</strong><small>E-mail: <code>gestor@demo.com</code></small><small>Senha: <code>Gestor@12345</code></small><button type="button" class="secondary" data-demo-fill="gestor">Preencher login de gestor</button></article>
+<div class="login-welcome">
+<span class="eyebrow">ACESSO À ÁREA PESSOAL</span>
+<h2>Entre na sua conta</h2>
+<p>Consulte seu planejamento, mensagens ou ferramentas de trabalho de acordo com o perfil. Os dados deste protótipo são demonstrativos.</p>
 </div>
-</section>
 <div class="tabs" role="tablist" aria-label="Entrar ou criar conta"><button type="button" class="selected" data-tab="login" role="tab" aria-selected="true" aria-controls="loginPanel">Entrar</button><button type="button" data-tab="register" role="tab" aria-selected="false" aria-controls="registerPanel">Criar conta</button></div>
 <div id="loginPanel" role="tabpanel">
-<h2>Boas-vindas de volta</h2><p>Entre com o e-mail e a senha da conta fictícia que deseja demonstrar. O perfil será reconhecido automaticamente.</p>
+<h3>Bem-vindo ao Internacionaliza</h3><p>Entre com sua conta de demonstração ou crie uma conta fictícia para conhecer o portal.</p>
 <form id="loginForm">
 <label for="loginEmail">E-mail</label><input type="email" id="loginEmail" autocomplete="username" maxlength="254" required placeholder="voce@exemplo.com">
 <label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
 <button type="submit" class="primary" data-auth-action>Entrar na minha conta</button>
-</form></div>
+</form>
+<details class="demo-quick-access" id="demoAccess">
+<summary>Explorar perfis de demonstração <span aria-hidden="true">⌄</span></summary>
+<p>Selecione um perfil para preencher o login automaticamente. As credenciais de teste não são exibidas na página e não representam acesso seguro.</p>
+<div class="demo-quick-options" role="group" aria-label="Perfis demonstrativos">
+<button type="button" class="secondary" data-demo-fill="aluno">Aluno</button>
+<button type="button" class="secondary" data-demo-fill="docente">Docente</button>
+<button type="button" class="secondary" data-demo-fill="gestor">Gestor</button>
+</div>
+</details>
+</div>
 <div id="registerPanel" role="tabpanel" hidden>
 <h2>Crie sua conta</h2><p>Cadastre uma conta adicional apenas para testar o fluxo de formulário. Nenhuma conta terá acesso real à universidade.</p>
 <form id="registerForm">
@@ -59,14 +64,14 @@
 </div>
 <aside class="info-panel">
 <span class="eyebrow">COMO FUNCIONAM OS PERFIS?</span><h2>Três caminhos, um mesmo portal.</h2>
-<article><span>🎓</span><div><h3>Aluno</h3><p>Consulte destinos e documentos, salve favoritos, envie dúvidas e acompanhe interesse de candidatura.</p></div></article>
-<article><span>👩‍🏫</span><div><h3>Docente</h3><p>Responda dúvidas acadêmicas, examine candidaturas e registre pareceres simulados.</p></div></article>
-<article><span>🛡️</span><div><h3>Administrador</h3><p>Simule a triagem de dúvidas, o andamento de candidaturas e a edição de comunicados.</p></div></article>
+<article><span>🎓</span><div><h3>Aluno</h3><p>Salve universidades, compare destinos, organize seu intercâmbio e acompanhe conversas e interesses.</p></div></article>
+<article><span>👩‍🏫</span><div><h3>Docente</h3><p>Acompanhe atendimentos, responda dúvidas acadêmicas e registre pareceres orientativos.</p></div></article>
+<article><span>🛡️</span><div><h3>Administrador</h3><p>Administre referências de convênios e conteúdos demonstrativos, além de acompanhar solicitações.</p></div></article>
 <p class="fine">Os três perfis e todas as interações são fictícios. Alterações aparecem apenas neste navegador, não na universidade nem em outros dispositivos.</p>
 </aside></section>
 <section id="authDashboard" hidden class="dash">
 <div class="dash-header"><div><span class="eyebrow">SUA ÁREA</span><h2 id="accountGreeting">Olá!</h2><p id="accountDetails"></p></div><button type="button" id="logoutButton" class="secondary">Sair da conta</button></div>
-<div class="demo-account-portal-link"><a href="./index.html#/comunicacao" class="secondary">Abrir a aba Comunicação no portal →</a><p>Para trocar de perfil, use <strong>Sair da conta</strong> e faça login com outro e-mail fictício.</p></div>
+<div class="demo-account-portal-link"><a href="./index.html#/comunicacao" class="secondary">Abrir a aba Comunicação no portal →</a><p>Para trocar de perfil, saia da conta e utilize a opção de demonstração no formulário.</p></div>
 <div id="personalTools" class="dash-grid">
 <section class="panel"><h3>Universidades favoritas</h3><p>Salve instituições de referência para pesquisar depois. Não há inscrição automática.</p><label for="favoriteDestination">Escolha uma instituição</label><select id="favoriteDestination">
 <option value="salamanca">Universidad de Salamanca — Espanha</option>
