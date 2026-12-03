@@ -104,6 +104,8 @@
 <section id="adminPending" class="notification warning" hidden><strong>Acesso de gestor em análise.</strong> Esta opção representa apenas o fluxo previsto de solicitação de acesso.</section>
 <section id="adminSection" class="panel role-section" hidden><span class="eyebrow" id="adminModeLabel">GESTÃO DEMONSTRATIVA</span><h3>Administração do portal</h3><p><a href="./index.html#/administracao">Administrar convênios e universidades (criar, editar, ocultar e restaurar) →</a></p><p><a href="./index.html#/comunicacao">Ver atendimentos e candidaturas da gestão →</a></p><p>Crie e edite comunicados fictícios. Os que tiverem status “Publicado” aparecerão na página de comunicados deste mesmo navegador, nunca para visitantes de outros dispositivos. <a href="./publicacoes.html">Visualizar publicações demonstrativas →</a></p>
 <form id="editorialForm">
+<label for="editorialKind">Tipo de conteúdo demonstrativo</label>
+<select id="editorialKind"><option value="comunicado">Comunicado</option><option value="edital">Aviso de edital (simulação)</option><option value="orientacao">Orientação acadêmica</option></select>
 <label for="editorialTitle">Título</label><input id="editorialTitle" minlength="5" maxlength="160" required>
 <label for="editorialBody">Texto</label><textarea id="editorialBody" required minlength="12" rows="5"></textarea>
 <label for="editorialSource">Link de referência informado (https://)</label><input id="editorialSource" type="url" required placeholder="https://unifor.br/...">
