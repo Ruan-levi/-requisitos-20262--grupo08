@@ -67,6 +67,8 @@ async function refreshHeader(){
   });
   document.querySelectorAll("[data-portal-logout]").forEach(button=>{button.hidden=!logged;});
   document.querySelectorAll("[data-portal-admin]").forEach(link=>{link.hidden=!(logged&&role(current)==="gestor");});
+  document.querySelectorAll("[data-portal-student]").forEach(link=>{link.hidden=!(logged&&role(current)==="aluno");});
+  document.querySelectorAll("[data-portal-faculty]").forEach(link=>{link.hidden=!(logged&&role(current)==="docente");});
   return current;
 }
 async function logout(){
