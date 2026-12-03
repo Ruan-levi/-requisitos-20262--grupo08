@@ -22,7 +22,8 @@
        const box=mk("article");box.className="panel";box.style.marginBottom="14px";
        box.append(mk("h2",item.title));
        box.append(mk("p",item.body));
-       const badge=mk("small","Publicado na demonstração · não oficial");box.append(badge);
+       const kind=({edital:"Aviso de edital",orientacao:"Orientação acadêmica",comunicado:"Comunicado"}[item.kind]||"Comunicado");
+       const badge=mk("small",kind+" · Publicado na demonstração · não oficial");box.append(badge);
        const source=mk("a","Consultar fonte de referência ↗");source.href=item.source_url;
        source.rel="noopener noreferrer";source.target="_blank";
        source.style.display="block";source.style.marginTop="10px";box.append(source);
