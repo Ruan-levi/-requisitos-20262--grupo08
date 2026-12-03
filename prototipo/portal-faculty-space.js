@@ -64,6 +64,7 @@ async function render(container){
     row.append(link("Consultar e registrar parecer","#/comunicacao"));pareces.append(row);
   }
   container.append(pareces);
+  window.PortalAcademicDraftUI?.renderTeacher(container,user);
 }
 window.PortalFacultySpace={render};
 })();
