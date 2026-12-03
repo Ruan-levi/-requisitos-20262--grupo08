@@ -79,10 +79,10 @@
     if(!items.length){const p=document.createElement("p");p.textContent=ui("Nenhum conteúdo editorial registrado.");box.append(p);return;}
     for(const item of items){
       const div=document.createElement("article");div.className="editor-item";
-      const title=document.createElement("strong");title.textContent=item.title;
+      const title=document.createElement("strong");title.textContent=({edital:"Aviso de edital",orientacao:"Orientação acadêmica",comunicado:"Comunicado"}[item.kind]||"Comunicado")+" · "+item.title;
       const status=document.createElement("small");status.textContent=ui("Status:")+" "+item.status;
       const body=document.createElement("p");body.textContent=item.body;
-      const source=document.createElement("a");source.textContent="Fonte oficial ↗";source.href=item.source_url;source.target="_blank";source.rel="noopener noreferrer";
+      const source=document.createElement("a");source.textContent="Fonte informada ↗";source.href=item.source_url;source.target="_blank";source.rel="noopener noreferrer";
       div.append(title,status,body,source);
       const buttons=document.createElement("div");
       for(const [value,label] of [["rascunho","Rascunho"],["revisao","Enviar à revisão"],["publicado","Publicar"]]){
@@ -99,7 +99,7 @@
       editButton.addEventListener("click",()=>{
         editingEditorialId=item.id;
         $("editorialTitle").value=item.title;$("editorialBody").value=item.body;
-        $("editorialSource").value=item.source_url;$("editorialStatus").value=item.status;
+        $("editorialSource").value=item.source_url;$("editorialStatus").value=item.status;$("editorialKind").value=item.kind||"comunicado";
         $("editorialForm").querySelector('button[type="submit"]').textContent="Salvar edição do comunicado";
         $("editorialForm").scrollIntoView({block:"start",behavior:"smooth"});
         message("Editando comunicado demonstrativo: "+item.title);
@@ -202,7 +202,7 @@
     const form=event.currentTarget;busy(form,true);
     try{
       const values={title:$("editorialTitle").value,body:$("editorialBody").value,
-        sourceUrl:$("editorialSource").value,status:$("editorialStatus").value};
+        sourceUrl:$("editorialSource").value,status:$("editorialStatus").value,kind:$("editorialKind").value};
       if(editingEditorialId)await client.editEditorial(editingEditorialId,values);
       else await client.createEditorial(values);
       const wasEditing=!!editingEditorialId;editingEditorialId=null;
