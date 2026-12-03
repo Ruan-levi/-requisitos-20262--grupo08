@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="850" viewBox="0 0 1440 850" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="965" viewBox="0 0 1440 965" role="img" aria-labelledby="title desc">
 <title id="title">Casos de uso do Internacionaliza: versão demonstrativa por perfis</title>
 <desc id="desc">Visitante consulta informações públicas. Aluno se autentica ficticiamente, favorita destinos, abre dúvidas para docente ou gestor, acompanha respostas e cria interesse de candidatura. Docente responde dúvidas a ele destinadas e registra parecer; gestor responde dúvidas recebidas, altera situações e publica comunicados fictícios. Tudo fica no navegador.</desc>
 <rect width="1440" height="850" fill="#F7FAFF"/>
@@ -76,4 +76,8 @@ svg .chip{fill:#EAF2FE;stroke:#BFD1F0;stroke-width:1.8}
 <text x="60" y="770" font-size="15" font-weight="700">UC22 Aluno: planejamento e prazos · UC23 Docente: triagem de dúvidas · UC24 Gestor: criar, editar e excluir referências</text>
 <text x="60" y="795" font-size="14" fill="#526A92">UC25 Gestor: ocultar/restaurar catálogo · UC26 Gestor: editar e excluir comunicados fictícios</text>
 <text x="60" y="825" font-size="13" fill="#526A92">Dados somente neste navegador, sem integração institucional · Grupo 08 · UC10–UC26 · SRS P2 preservada.</text>
+<rect x="50" y="853" width="1340" height="89" rx="13" fill="#EAF2FF" stroke="#BFD3F2"/>
+<text x="72" y="878" font-family="Arial,sans-serif" font-size="16" fill="#173775" font-weight="700">AMPLIAÇÃO DE INTERFACE · UC27–UC31</text>
+<text x="72" y="903" font-family="Arial,sans-serif" font-size="14" fill="#27477A">UC27: Meu Intercâmbio e comparação  ·  UC28: Mensagens com filtros  ·  UC29: Orientação docente e sugestões</text>
+<text x="72" y="924" font-family="Arial,sans-serif" font-size="14" fill="#27477A">UC30: Revisão editorial demonstrativa  ·  UC31: Login discreto e home personalizada</text>
 </svg>
