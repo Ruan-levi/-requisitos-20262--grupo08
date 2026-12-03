@@ -42,6 +42,11 @@ jobs:
           node --check prototipo/portal-administration.js
           node --check prototipo/portal-student-plan.js
           node --check prototipo/portal-role-dashboard.js
+          node --check prototipo/portal-student-space.js
+          node --check prototipo/portal-faculty-space.js
+          node --check prototipo/portal-profile-home.js
+          node --check prototipo/portal-academic-drafts.js
+          node --check prototipo/portal-academic-draft-ui.js
           node --check prototipo/portal-communication.js
           node --check prototipo/e2e/browser-qa.cjs
           node --check prototipo/e2e/check-links.cjs
