@@ -115,6 +115,7 @@ async function render(mount,base){
   client.reset(await auth.restore());editing=null;flash="O catálogo demonstrativo foi restaurado.";
  });
  reset.classList.add("pc-admin-reset");footer.append(reset);target.append(footer);
+ window.PortalAcademicDraftUI?.renderManager(target,identity);
 }
 window.PortalAdministration={render};
 })();
