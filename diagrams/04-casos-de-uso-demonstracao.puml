@@ -51,6 +51,21 @@ e acompanhar" as UC21
   usecase "UC25 · Ocultar, restaurar e\npreservar catálogo-base" as UC25
   usecase "UC26 · Editar e excluir\ncomunicados fictícios" as UC26
  }
+ package "Áreas e acompanhamento por perfil" {
+  usecase "UC27 · Meu Intercâmbio
+  Favoritos, comparação,
+  interesse e planejamento" as UC27
+  usecase "UC28 · Mensagens:
+  buscar, filtrar,
+  responder" as UC28
+  usecase "UC29 · Área do Docente:
+  triagem e sugestões" as UC29
+  usecase "UC30 · Gestor:
+  revisar orientações e
+  gerenciar tipos editoriais" as UC30
+  usecase "UC31 · Home personalizada
+  e acesso demonstrativo" as UC31
+ }
  package "Conteúdo demonstrativo" {
   usecase "UC16 · Consultar
 orientações docentes" as UC16
@@ -85,6 +100,15 @@ DO --> UC23
 GE --> UC24
 GE --> UC25
 GE --> UC26
+AL --> UC27
+AL --> UC28
+DO --> UC28
+GE --> UC28
+DO --> UC29
+GE --> UC30
+AL --> UC31
+DO --> UC31
+GE --> UC31
 note bottom of UC18
   A mensagem é direcionada pelo aluno.
   Docente e gestor recebem somente
