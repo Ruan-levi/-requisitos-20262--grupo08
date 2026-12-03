@@ -31,7 +31,7 @@ function renderTeacher(container,user){
    if(min)input.minLength=min;if(max)input.maxLength=max;
    label.append(input);form.append(label);return input;
  }
- const name=field("Título da orientação","input",5,130);
+ const name=field("Título da orientação","input",5,130);name.type="text";
  const body=field("Orientação acadêmica de exemplo","textarea",15,2500);
  const url=field("Link de referência HTTPS (para conferência)","input",0,480);url.type="url";
  const submit=el("button","ps-action","Registrar sugestão");submit.type="submit";form.append(submit);
