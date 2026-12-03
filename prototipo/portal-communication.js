@@ -169,11 +169,31 @@ function studentView(root){
  root.append(shortcut);
 }
 function renderTickets(root){
- const box=card(role(current)==="aluno"?"Minhas conversas":role(current)==="docente"?"Caixa de entrada docente":"Caixa de entrada da gestão");
+ const r=role(current),box=card(r==="aluno"?"Minhas conversas":r==="docente"?"Caixa de entrada docente":"Caixa de entrada da gestão");
+ box.id="messagesInbox";
  const items=flow.listTickets(current);
- box.append(el("p","pc-meta",items.length+" atendimento(s) disponível(is) para este perfil."));
- addList(box,items,entry,"Nenhuma conversa destinada a este perfil.");
- root.append(box);
+ const waiting=items.filter(t=>["aberto","em_atendimento"].includes(t.status)).length;
+ const summary=el("div","pc-inbox-header");
+ summary.append(el("p","pc-meta",items.length+" conversa(s) · "+waiting+" aguardando atendimento"));
+ box.append(summary);
+ const filters=el("div","pc-inbox-filters");
+ const search=el("input");search.type="search";search.placeholder="Buscar aluno, assunto ou mensagem";
+ search.setAttribute("aria-label","Pesquisar conversas");
+ const status=el("select");status.setAttribute("aria-label","Filtrar conversas por situação");
+ for(const [value,label]of [["all","Todas as situações"],["aberto","Aguardando resposta"],["em_atendimento","Em atendimento"],["respondido","Respondido"],["resolvido","Resolvido"]]){
+   const option=el("option","",label);option.value=value;status.append(option);
+ }
+ filters.append(search,status);box.append(filters);
+ const result=el("div","pc-inbox-results");result.id="messagesInboxResults";box.append(result);
+ function paint(){
+   result.replaceChildren();
+   const q=search.value.toLocaleLowerCase("pt-BR").trim();
+   const rows=items.filter(t=>(status.value==="all"||t.status===status.value)&&
+     (!q||(t.subject+" "+t.authorName+" "+t.category+" "+t.messages.map(m=>m.text).join(" ")).toLocaleLowerCase("pt-BR").includes(q)));
+   addList(result,rows,entry,"Nenhuma conversa encontrada para este filtro.");
+ }
+ search.addEventListener("input",paint);status.addEventListener("change",paint);
+ paint();root.append(box);
 }
 function renderApplications(root){
  const box=card(role(current)==="aluno"?"Acompanhamento da minha candidatura":role(current)==="docente"?"Pareceres acadêmicos":"Gestão de candidaturas fictícias");
