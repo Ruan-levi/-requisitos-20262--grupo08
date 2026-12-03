@@ -22,31 +22,25 @@ Projeto acadêmico independente, inspirado na Diretoria de Relações Internacio
 
 O login nunca é requisito para consultar a área pública. **Não utilizar nomes, e-mails ou senhas reais.** A versão demonstrativa é totalmente estática: não transmite mensagens para outros usuários/dispositivos e não oferece autenticação segura de produção. A opção de criar contas adicionais é apenas didática, com dados armazenados neste navegador.
 
-## Demonstração por e-mail/senha e atendimento (02/12/2026)
+## Demonstração por perfis sem credenciais expostas
 
-A página inicial continua sendo o **portal público**. O usuário clica **Entrar / Cadastrar** no cabeçalho, faz login pela tela de e-mail e senha (ou simula novo cadastro), retorna à página inicial e passa a ver a aba **Comunicação**. Não há escolha de papel na tela de login: o perfil é identificado pela conta fictícia. Para trocar de perfil, use **Sair** no cabeçalho e entre com outra conta neste mesmo navegador.
+A página inicial permanece pública e mantém as rotas de programas, universidades, documentação, processo e fontes institucionais. **Entrar / Cadastrar** abre a tela de login por e-mail e senha. Há uma opção **recolhida** de perfis de demonstração (Aluno, Docente, Gestor), que preenche o formulário sem exibir endereços ou senhas na interface.
 
-| Perfil | E-mail fictício | Senha de exemplo | Função na aba Comunicação |
-|---|---|---|---|
-| Aluno — Marina Almeida | `aluno@demo.com` | `Aluno@12345` | Escolhe **Docente** ou **Gestor** como destinatário, envia e acompanha mensagens e interesse de candidatura |
-| Docente — Prof. Rafael Costa | `docente@demo.com` | `Docente@12345` | Lê apenas as mensagens **destinadas a docentes**, responde e registra parecer orientativo |
-| Gestor — Equipe de Mobilidade (demo) | `gestor@demo.com` | `Gestor@12345` | Lê apenas mensagens **encaminhadas ao gestor**, responde e atualiza andamento; edição de comunicados fictícios disponível em Minha conta |
+Após o login, o usuário volta ao portal inicial, vê **atalhos de seu perfil** e pode navegar em **Mensagens**, sem perder o acesso às páginas públicas. Para trocar de perfil, use **Sair** e abra novamente o formulário. Os dados permanecem somente no mesmo navegador.
 
-**Cenário de apresentação:** abra o [portal](index.html), clique em Entrar/Cadastrar e use o aluno. Abra a aba Comunicação, escreva uma pergunta e escolha **Docente**. Saia e entre com a conta de docente; abra Comunicação e responda. Saia, volte ao aluno e mostre a resposta. Repita o processo com uma pergunta **endereçada ao gestor** para confirmar a separação das caixas de atendimento.
+O login e o cadastro servem exclusivamente para ilustrar fluxos e permissões de interface. Nenhuma conta tem identidade institucional, e as credenciais fictícias podem ser encontradas no código JavaScript distribuído ao navegador; **não utilize dados pessoais**.
 
-Candidaturas e pareceres são **ilustrações**, sem formulário institucional nem validação de vaga. Todos os registros persistem somente no `localStorage` do navegador. E-mails, senhas e nomes são fictícios, visíveis no código; não use dados reais. Em outro dispositivo, as conversas não estarão disponíveis, porque **não há servidor remoto ou comunicação com a Unifor**.
+## Funcionalidades organizadas por público
 
-## Funcionalidades adicionais por perfil
+**Visitante — Consulta:** pesquisa programas, universidades, destinos, documentação, guias, fontes oficiais e processo, sem login.
 
-**Visitante:** navega por todas as informações públicas, incluindo programas, documentação, universidades, referências internacionais e passo a passo, sem login.
+**Aluno — [Meu Intercâmbio](index.html#/meu-intercambio):** salva e remove universidades favoritas, **compara duas instituições**, demonstra interesse em uma mobilidade fictícia, acompanha o histórico e gerencia planejamento pessoal com tarefas e prazos. Em **Mensagens**, escolhe o destinatário Docente ou Gestor, envia dúvidas e consulta respostas. O checklist e os favoritos antigos continuam disponíveis em Minha conta.
 
-**Aluno:** além das informações públicas, encontra na aba Comunicação conversas com docente/gestor, candidatura de exemplo e **Meu planejamento pessoal**, com tarefas, prazos e progresso por conta. Favoritos/checklist continuam em **Minha conta**.
+**Docente — [Área do Docente](index.html#/area-docente):** visualiza indicadores e demandas recebidas de alunos diferentes, usa pesquisa e filtros, responde e organiza sua caixa em **Mensagens**, registra pareceres em candidaturas de exemplo e pode **criar/editar sugestões acadêmicas** para análise do gestor.
 
-**Docente:** recebe mensagens endereçadas ao corpo docente de **alunos diferentes**, pode respondê-las, organizar o status de atendimento e elaborar pareceres ilustrativos das candidaturas. Vê indicadores de sua própria caixa de atendimento; não edita o catálogo institucional.
+**Gestor — [Administração](index.html#/administracao):** cria, edita, oculta, restaura ou remove referências fictícias de universidades e convênios. Analisa sugestões docentes e pode transformá-las em **rascunhos**, sem publicação automática. Em Minha conta, gerencia **comunicados, orientações e avisos de edital demonstrativos**. Em Mensagens, acompanha demandas dirigidas à gestão e candidaturas ilustrativas.
 
-**Gestor:** acompanha atendimentos da gestão e candidaturas, cria/edita/exclui comunicados fictícios na área de conta e acessa a **aba Administração** para criar, editar, ocultar, restaurar e redefinir referências de universidades/convênios. Os filtros e detalhes das páginas **Destinos** e **Universidades** refletem as alterações **apenas neste navegador**; os dados-base, a documentação, os programas e o passo a passo original continuam preservados no código.
-
-**Atenção:** nenhuma conta fornece identidade institucional, segurança de produção ou edição remota do portal. As alterações são fictícias; só quem usar o **mesmo navegador** verá o estado modificado.
+**Dados e limitações:** as ações permanecem no `localStorage` local e são marcadas como **não oficiais**. O catálogo-base, a documentação, os programas, os filtros e os guias originais não são substituídos. Nenhum perfil possui autorização de produção ou comunicação com a DRI.
 
 ## Principais caminhos
 
@@ -64,7 +58,10 @@ Candidaturas e pareceres são **ilustrações**, sem formulário institucional n
 | Planejamento | `/#/planejar` |
 | Contatos | `/#/contatos` |
 | Cadastro/login fictícios e área pessoal | `/conta.html` |
-| Aba Comunicação de aluno, docente e gestor | `/#/comunicacao` |
+| Aba Mensagens de aluno, docente e gestor | `/#/comunicacao` |
+| Planejamento e comparação do aluno | `/#/meu-intercambio` |
+| Triagem e orientações do docente | `/#/area-docente` |
+| Administração e revisão de sugestões | `/#/administracao` |
 | Comunicados publicados somente neste navegador | `/publicacoes.html` |
 
 ### Usabilidade e identidade
@@ -93,7 +90,7 @@ prototipo/
 └── wireframes/                                  # Galeria com 25 SVGs
 ```
 
-O projeto não requer pacotes NPM para a aplicação pública. Marca e fotografias de referência podem ser carregadas de fontes externas. **Nenhuma chave de administração, senha ou segredo deve ser versionado** no frontend.
+O projeto não requer pacotes NPM para a aplicação pública. Marca e fotografias de referência podem ser carregadas de fontes externas. **Nenhum segredo real deve ser versionado** no frontend. As credenciais fictícias de demonstração são públicas no código estático, não são senhas seguras.
 
 ### Executar localmente
 
