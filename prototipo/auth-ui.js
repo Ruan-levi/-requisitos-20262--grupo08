@@ -35,6 +35,10 @@
   }
   document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
   function roleText(role){return ui(role==="docente"?"Professor / docente":role==="administrador"?"Administrador / gestor":"Aluno");}
+  function openPortal(role){
+    if(role==="aluno")window.location.assign("./index.html#/meu-intercambio");
+    else window.location.assign("./index.html#inicio");
+  }
   $("registerRole").addEventListener("change",event=>{
     const role=event.target.value;
     $("roleHelp").textContent=ui(role==="administrador"?
@@ -126,6 +130,8 @@
     $("accountGreeting").textContent=ui("Olá,")+" "+account.name+"!";
     $("accountDetails").textContent=ui("Perfil:")+" "+(account.isAdmin?ui("Gestor autorizado"):account.isDemoManager?ui("Gestor demonstrativo (sem autorização real)"):roleText(account.role));
     const canEdit=!!(account.isAdmin||account.isDemoManager);
+    const isStudent=account.role==="aluno"&&!canEdit;
+    $("accountMessages").textContent=ui(isStudent?"Meus pedidos e respostas →":"Abrir a aba Comunicação no portal →");
     $("adminModeLabel").textContent=ui(account.isDemoManager?"GESTÃO DEMONSTRATIVA · SOMENTE NO NAVEGADOR":"GESTÃO AUTORIZADA");
     visible($("teacherSection"),account.role==="docente");
     visible($("adminPending"),account.requestedRole==="administrador"&&!account.isAdmin&&!account.isDemoManager);
@@ -156,8 +162,7 @@
     try{
       const account=await client.login({email:$("loginEmail").value,password:$("loginPassword").value});
       $("loginPassword").value="";
-      // A sessão fictícia foi salva pelo cliente: voltar ao portal principal.
-      window.location.assign("./index.html#inicio");
+      openPortal(account.isDemoManager?"administrador":account.role);
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}
   });
@@ -172,7 +177,7 @@
       });
       form.reset();
       $("registerPassword").value="";$("registerConfirm").value="";
-      if(client.session){window.location.assign("./index.html#inicio");return;}
+      if(client.session){openPortal(result.roleRequested);return;}
       message("Conta fictícia criada somente neste navegador. Não utilize dados ou senhas pessoais.");
     }catch(e){message(e.message,true);}
     finally{busy(form,false);}

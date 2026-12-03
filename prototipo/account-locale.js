@@ -109,6 +109,14 @@ entries.push(
 
 // Textos adicionais do fluxo de contas demonstrativas da Sprint M3.
 entries.push(
+ ["Visitante","Visitor","Visitante"],
+ ["Consulte programas, universidades e documentos sem cadastro.","Browse programs, universities and documents without an account.","Consulte programas, universidades y documentos sin crear una cuenta."],
+ ["Continuar como visitante","Continue as a visitor","Continuar como visitante"],
+ ["Escolha um perfil fictício para preencher o formulário acima.","Choose a demo profile to fill in the form above.","Elija un perfil ficticio para completar el formulario anterior."],
+ ["Explorar perfis de demonstração","Explore demo profiles","Explorar perfiles de demostración"],
+ ["Gestor","Manager","Gestor"],
+ ["Meus pedidos e respostas →","My requests and replies →","Mis solicitudes y respuestas →"],
+ ["Abrir a aba Comunicação no portal →","Open portal messages →","Abrir mensajes del portal →"],
  ["Modo de demonstração local ativo.","Local demonstration mode is active.","Modo de demostración local activo."],
  ["Você pode criar uma conta de aluno, docente ou gestor e entrar com ela. O perfil é reconhecido automaticamente no login. Os dados ficam somente neste navegador, não em um banco remoto.","Create a student, faculty, or manager demo account and sign in. Your role is detected automatically. Data is stored only in this browser, not a remote database.","Cree una cuenta de demostración de alumno, docente o gestor e inicie sesión. El perfil se detecta automáticamente. Los datos se guardan solo en este navegador, no en una base remota."],
  ["Não use e-mail ou senha pessoais.","Do not use your personal email address or password.","No utilice su correo o contraseña personales."],

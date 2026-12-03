@@ -36,7 +36,7 @@ async function render(container,catalogue){
   }
   container.append(stats);
   const shortcuts=el("section","ps-shortcuts");
-  shortcuts.append(link("Pesquisar universidades","#/universidades"),link("Ver documentação","#/documentos"),link("Passo a passo","#/processo"),link("Enviar uma mensagem","#/comunicacao"));
+  shortcuts.append(link("Meus pedidos e respostas","#/comunicacao",false),link("Pesquisar universidades","#/universidades"),link("Ver documentação","#/documentos"),link("Passo a passo","#/processo"));
   container.append(shortcuts);
 
   const favoritesBox=el("section","ps-panel");favoritesBox.id="studentFavorites";

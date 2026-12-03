@@ -66,7 +66,7 @@ test("Mensagens tem busca de atendimentos e perfis têm áreas específicas",()=
  const student=source("portal-student-space.js"),faculty=source("portal-faculty-space.js");
  assert.match(messages,/id="messagesInbox"/);
  assert.match(messages,/Buscar aluno, assunto ou mensagem/);
- assert.match(messages,/r!=="aluno"/);
+ assert.match(messages,/Meus pedidos/);
  assert.match(student,/studentCompare/);
  assert.match(student,/studentInterestForm/);
  assert.match(student,/studentSaveFavorite/);

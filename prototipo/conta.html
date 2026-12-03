@@ -32,6 +32,10 @@
 <h2>Entre na sua conta</h2>
 <p>Consulte seu planejamento, mensagens ou ferramentas de trabalho de acordo com o perfil. Os dados deste protótipo são demonstrativos.</p>
 </div>
+<div class="visitor-access">
+  <div><h3>Visitante</h3><p>Consulte programas, universidades e documentos sem cadastro.</p></div>
+  <a class="secondary" href="./index.html#/painel">Continuar como visitante</a>
+</div>
 <div class="tabs" role="tablist" aria-label="Entrar ou criar conta"><button type="button" class="selected" data-tab="login" role="tab" aria-selected="true" aria-controls="loginPanel">Entrar</button><button type="button" data-tab="register" role="tab" aria-selected="false" aria-controls="registerPanel">Criar conta</button></div>
 <div id="loginPanel" role="tabpanel">
 <h3>Bem-vindo ao Internacionaliza</h3><p>Entre com sua conta de demonstração ou crie uma conta fictícia para conhecer o portal.</p>
@@ -42,7 +46,7 @@
 </form>
 <details class="demo-quick-access" id="demoAccess">
 <summary>Explorar perfis de demonstração <span aria-hidden="true">⌄</span></summary>
-<p>Selecione um perfil para preencher o login automaticamente. As credenciais de teste não são exibidas na página e não representam acesso seguro.</p>
+<p>Escolha um perfil fictício para preencher o formulário acima.</p>
 <div class="demo-quick-options" role="group" aria-label="Perfis demonstrativos">
 <button type="button" class="secondary" data-demo-fill="aluno">Aluno</button>
 <button type="button" class="secondary" data-demo-fill="docente">Docente</button>
@@ -71,7 +75,7 @@
 </aside></section>
 <section id="authDashboard" hidden class="dash">
 <div class="dash-header"><div><span class="eyebrow">SUA ÁREA</span><h2 id="accountGreeting">Olá!</h2><p id="accountDetails"></p></div><button type="button" id="logoutButton" class="secondary">Sair da conta</button></div>
-<div class="demo-account-portal-link"><a href="./index.html#/comunicacao" class="secondary">Abrir a aba Comunicação no portal →</a><p>Para trocar de perfil, saia da conta e utilize a opção de demonstração no formulário.</p></div>
+<div class="demo-account-portal-link"><a id="accountMessages" href="./index.html#/comunicacao" class="secondary">Abrir a aba Comunicação no portal →</a><p>Para trocar de perfil, saia da conta e utilize a opção de demonstração no formulário.</p></div>
 <div id="personalTools" class="dash-grid">
 <section class="panel"><h3>Universidades favoritas</h3><p>Salve instituições de referência para pesquisar depois. Não há inscrição automática.</p><label for="favoriteDestination">Escolha uma instituição</label><select id="favoriteDestination">
 <option value="salamanca">Universidad de Salamanca — Espanha</option>

@@ -21,7 +21,7 @@ async function render(){
  const host=document.getElementById("profileHighlights");if(!host)return;
  let user=null;try{user=await client.restore();}catch(_){}
  host.replaceChildren();
- if(!user){host.hidden=true;return;}
+ if(!user||location.hash.startsWith("#/")){host.hidden=true;return;}
  const key=user.isDemoManager?"gestor":user.role==="docente"?"docente":"aluno";
  const value=roles[key];host.hidden=false;
  const wrap=el("div","container ps-home-inner");

@@ -84,3 +84,22 @@ test("mensagem sobre documentacao enviada ao gestor nao aparece no docente",asyn
  const studentAgain=await auth.login({email:"aluno@demo.com",password:"Aluno@12345"});
  assert.match(data.listTickets(studentAgain).find(t=>t.id===request.id).messages[1].text,/DRI/);
 });
+
+test("somente o autor marca as respostas que abriu como lidas, sem alterar o andamento",async()=>{
+ const {auth,data}=fixture(),student=await auth.signInAs("aluno");
+ const ticket=data.listTickets(student).find(t=>t.id==="DUV-1001");
+ assert.equal(ticket.studentReadThrough,undefined);
+ const teacher=await auth.signInAs("docente");
+ assert.throws(()=>data.markTicketRead(teacher,ticket.id,2),/Somente o aluno/);
+ assert.throws(()=>data.markTicketRead({...student,id:"outro-aluno"},ticket.id,2),/não disponível/);
+ data.reply(teacher,ticket.id,"Confira também o calendário de matrícula.");
+ data.markTicketRead(student,ticket.id,ticket.messages.length);
+ const partlyRead=data.listTickets(student).find(t=>t.id===ticket.id);
+ assert.equal(partlyRead.studentReadThrough,2);
+ assert.equal(partlyRead.messages.length,3);
+ assert.equal(partlyRead.status,"respondido");
+ assert.equal(data.listTickets(teacher).find(t=>t.id===ticket.id).updatedAt,partlyRead.updatedAt);
+ data.markTicketRead(student,ticket.id,3);
+ data.markTicketRead(student,ticket.id,2);
+ assert.equal(data.listTickets(student).find(t=>t.id===ticket.id).studentReadThrough,3);
+});

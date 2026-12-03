@@ -101,6 +101,16 @@
       ticket.status=r==="aluno"?"aberto":"respondido";
       ticket.updatedAt=at;save(data);return ticket;
     }
+    function markTicketRead(identity,id,shownMessages){
+      if(role(identity)!=="aluno")throw new Error("Somente o aluno pode marcar as próprias respostas como lidas.");
+      const data=getData(),ticket=data.tickets.find(t=>t.id===id);
+      if(!ticket||!ticketVisible(identity,ticket))throw new Error("Atendimento não disponível para este perfil.");
+      const readThrough=Math.min(shownMessages,ticket.messages.length);
+      if(Number.isSafeInteger(readThrough)&&readThrough>(ticket.studentReadThrough??0)){
+        ticket.studentReadThrough=readThrough;
+        save(data);
+      }
+    }
     function setTicketStatus(identity,id,status){
       if(!["gestor","docente"].includes(role(identity)))throw new Error("Somente o docente ou gestor destinatário organiza atendimentos.");
       if(!TICKET_STATUS.includes(status))throw new Error("Situação inválida.");
@@ -140,7 +150,7 @@
       save(data);return item;
     }
     function reset(){if(!store)throw new Error("Armazenamento indisponível.");store.removeItem(KEY);}
-    return {listTickets,openTicket,reply,setTicketStatus,listApplications,apply,reviewApplication,updateApplication,reset,
+    return {listTickets,openTicket,reply,markTicketRead,setTicketStatus,listApplications,apply,reviewApplication,updateApplication,reset,
       ticketStatuses:TICKET_STATUS,applicationStatuses:APPLICATION_STATUS};
   }
   return {createClient};

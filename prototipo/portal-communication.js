@@ -7,6 +7,7 @@
 const auth=window.PortalDemoAuth.createClient();
 const flow=window.PortalDemoWorkflow.createClient();
 let current=null, feedback="";
+const messageDate=new Intl.DateTimeFormat("pt-BR",{dateStyle:"short",timeStyle:"short"});
 const labels={
   aberto:"Aguardando resposta",em_atendimento:"Em atendimento",respondido:"Respondido",
   resolvido:"Resolvido",enviado:"Enviada",em_analise:"Em análise",
@@ -51,10 +52,17 @@ function messageLine(text){
  const notice=el("p","pc-notice",text);
  return notice;
 }
+function formError(form){
+ const note=el("p","pc-form-error");
+ note.setAttribute("role","alert");
+ form.append(note);
+ return note;
+}
 async function refreshHeader(){
   try{current=await auth.restore();}catch(_){current=null;}
   const logged=!!current;
   document.querySelectorAll("[data-portal-private]").forEach(a=>{a.hidden=!logged;});
+  document.querySelectorAll("[data-portal-visitor]").forEach(panel=>{panel.hidden=logged;});
   document.querySelectorAll("[data-portal-account]").forEach(a=>{
     if(logged){
       a.textContent="Minha conta · "+(role(current)==="gestor"?"Gestor":role(current)==="docente"?"Docente":"Aluno");
@@ -76,31 +84,64 @@ async function logout(){
   await refreshHeader();
   location.hash="#inicio";
 }
-function entry(ticket){
-  const box=el("article","pc-ticket");
-  const top=el("div","pc-ticket-head");
-  top.append(el("strong","",ticket.subject),el("span","pc-status",tr(ticket.status)));
-  box.append(top);
-  box.append(el("p","pc-meta",ticket.id+" · "+tr(ticket.category)+" · Para: "+tr(ticket.recipientRole||"docente")+" · Aluno: "+ticket.authorName));
+function hasUnreadReply(ticket){
+  return ticket.messages.slice(ticket.studentReadThrough??0).some(msg=>msg.senderRole!=="aluno");
+}
+function entry(ticket,openTicketId,onRead){
+  const student=role(current)==="aluno";
+  const box=el("article","pc-ticket pc-request");
+  const details=el("details","pc-ticket-disclosure");
+  details.setAttribute("name","portal-requests");
+  details.open=ticket.id===openTicketId;
+  details.dataset.ticketId=ticket.id;
+  const summary=el("summary","pc-request-summary");
+  const title=el("span","pc-request-title");
+  const party=student?"Para "+tr(ticket.recipientRole||"docente"):ticket.authorName;
+  title.append(el("strong","",ticket.subject),el("small","",party+" · "+tr(ticket.category)));
+  const badges=el("span","pc-request-badges");
+  badges.append(el("span","pc-status",tr(ticket.status)));
+  const unread=student&&hasUnreadReply(ticket);
+  if(unread){
+    const badge=el("span","pc-unread","Resposta nova");
+    badges.append(badge);
+    details.addEventListener("toggle",()=>{
+      if(details.open&&details.isConnected&&badge.isConnected&&onRead(ticket))badge.remove();
+    });
+  }
+  summary.append(title,badges,el("span","pc-request-chevron"));
+  details.append(summary);
+  const body=el("div","pc-request-body");
   const thread=el("div","pc-thread");
   for(const msg of ticket.messages){
     const bubble=el("div","pc-message"+(msg.senderRole==="aluno"?" pc-message--student":""));
-    bubble.append(el("strong","",msg.senderName+" ("+tr(msg.senderRole)+")"));
+    const meta=el("div","pc-message-meta");
+    meta.append(el("strong","",msg.senderName+" · "+tr(msg.senderRole)));
+    const timestamp=new Date(msg.at);
+    if(Number.isFinite(timestamp.getTime())){
+      const time=el("time","",messageDate.format(timestamp));
+      time.dateTime=msg.at;
+      meta.append(time);
+    }
+    bubble.append(meta);
     bubble.append(el("p","",msg.text));
     thread.append(bubble);
   }
-  box.append(thread);
+  body.append(thread);
   if(ticket.status!=="resolvido"||role(current)==="gestor"){
     const form=el("form","pc-inline-form");
     const reply=field(form,"Responder nesta conversa","textarea",{minLength:3,maxLength:1500,rows:2,placeholder:"Escreva uma mensagem fictícia..."});
     const button=el("button","pc-button","Enviar resposta");button.type="submit";form.append(button);
+    const error=formError(form);
     form.addEventListener("submit",async event=>{
       event.preventDefault();button.disabled=true;
-      try{flow.reply(current,ticket.id,reply.value);notify("Resposta registrada no mesmo navegador.");}
-      catch(e){notify(e.message);}
-      await rerender();
+      try{flow.reply(current,ticket.id,reply.value);}
+      catch(e){error.textContent=e.message;button.disabled=false;return;}
+      notify("Resposta enviada.");
+      await rerender(ticket.id);
     });
-    box.append(form);
+    body.append(form);
+  }else{
+    body.append(messageLine("Este atendimento foi encerrado."));
   }
   if(role(current)==="gestor"||role(current)==="docente"){
     const group=el("div","pc-controls"),select=el("select","");
@@ -110,8 +151,10 @@ function entry(ticket){
     group.append(select,action("Atualizar situação",()=>{
       flow.setTicketStatus(current,ticket.id,select.value);notify("Atendimento atualizado (simulação).");
     }));
-    box.append(group);
+    body.append(group);
   }
+  details.append(body);
+  box.append(details);
   return box;
 }
 function application(item){
@@ -146,84 +189,120 @@ function addList(box,items,create,emptyText){
   if(!items.length){box.append(messageLine(emptyText));return;}
   for(const item of items)box.append(create(item));
 }
-function studentView(root){
- const grid=el("div","pc-grid");
- const ask=card("Enviar uma dúvida");
- ask.append(messageLine("Escolha quem deve receber sua mensagem. Ela aparecerá somente na caixa do destinatário selecionado, neste navegador."));
+function requestForm(){
+ const ask=card("Novo pedido");
+ ask.classList.add("pc-request-compose");
+ ask.append(messageLine("Escolha quem pode ajudar e descreva seu pedido."));
  const f=el("form","pc-form");
  const to=field(f,"Enviar para","select",{values:[["docente","Docente / professor"],["gestor","Gestor / atendimento"]]});
- const category=field(f,"Assunto","select",{values:[["documentacao","Documentação"],["academico","Disciplinas / acadêmico"],["edital","Editais e prazos"],["outros","Outras dúvidas"]]});
- const subject=field(f,"Título da dúvida","input",{minLength:5,maxLength:100,placeholder:"Ex.: documentos para Salamanca"});
- const text=field(f,"Mensagem","textarea",{minLength:10,maxLength:1500,placeholder:"Escreva sua dúvida fictícia..."});
- const submit=el("button","pc-button","Enviar mensagem");submit.type="submit";f.append(submit);
+ const category=field(f,"Categoria","select",{values:[["documentacao","Documentação"],["academico","Disciplinas / acadêmico"],["edital","Editais e prazos"],["outros","Outro assunto"]]});
+ const subject=field(f,"Assunto","input",{minLength:5,maxLength:100,placeholder:"Ex.: documentos para Salamanca"});
+ const text=field(f,"Mensagem","textarea",{minLength:10,maxLength:1500,rows:4,placeholder:"Descreva seu pedido fictício"});
+ const submit=el("button","pc-button","Enviar pedido");submit.type="submit";f.append(submit);
+ const error=formError(f);
  f.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;
-   try{flow.openTicket(current,{recipientRole:to.value,category:category.value,subject:subject.value,text:text.value});notify("Mensagem encaminhada ao "+tr(to.value)+". Troque de conta para visualizar a caixa de entrada.");}
-   catch(error){notify(error.message);}
-   await rerender();
+   let ticket;
+   try{ticket=flow.openTicket(current,{recipientRole:to.value,category:category.value,subject:subject.value,text:text.value});}
+   catch(e){error.textContent=e.message;submit.disabled=false;return;}
+   notify("Pedido enviado. Acompanhe o andamento em Meus pedidos.");
+   await rerender(ticket.id);
  });
- ask.append(f);grid.append(ask);
- root.append(grid);
- const shortcut=el("div","pc-message-shortcut");
- shortcut.append(el("p","pc-notice","Quer salvar destinos, comparar universidades ou acompanhar uma candidatura? Essas funções agora estão organizadas em Meu Intercâmbio."));
- const a=el("a","pc-button pc-button--secondary","Abrir Meu Intercâmbio");a.href="#/meu-intercambio";shortcut.append(a);
- root.append(shortcut);
+ ask.append(f);
+ return ask;
 }
-function renderTickets(root){
- const r=role(current),box=card(r==="aluno"?"Minhas conversas":r==="docente"?"Caixa de entrada docente":"Caixa de entrada da gestão");
+function inbox(user,openTicketId){
+ const student=role(user)==="aluno";
+ const box=card(student?"Meus pedidos":"Pedidos recebidos");
  box.id="messagesInbox";
- const items=flow.listTickets(current);
- const waiting=items.filter(t=>["aberto","em_atendimento"].includes(t.status)).length;
- const summary=el("div","pc-inbox-header");
- summary.append(el("p","pc-meta",items.length+" conversa(s) · "+waiting+" aguardando atendimento"));
- box.append(summary);
+ box.classList.add("pc-inbox");
+ const overview=el("p","pc-notice");
+ const alert=el("p","pc-form-error");alert.setAttribute("role","alert");
+ box.append(overview,alert);
  const filters=el("div","pc-inbox-filters");
  const search=el("input");search.type="search";search.placeholder="Buscar aluno, assunto ou mensagem";
  search.setAttribute("aria-label","Pesquisar conversas");
  const status=el("select");status.setAttribute("aria-label","Filtrar conversas por situação");
- for(const [value,label]of [["all","Todas as situações"],["aberto","Aguardando resposta"],["em_atendimento","Em atendimento"],["respondido","Respondido"],["resolvido","Resolvido"]]){
+ for(const [value,label]of [["all","Todas as situações"],...flow.ticketStatuses.map(value=>[value,tr(value)])]){
    const option=el("option","",label);option.value=value;status.append(option);
  }
- filters.append(search,status);box.append(filters);
- const result=el("div","pc-inbox-results");result.id="messagesInboxResults";box.append(result);
- function paint(){
-   result.replaceChildren();
+ filters.append(search,status);
+ const list=el("div","pc-request-list");
+ list.id="messagesInboxResults";
+ const items=flow.listTickets(user);
+ const showUnreadCount=()=>{
+   const count=items.filter(hasUnreadReply).length;
+   overview.textContent=count===0?"Nenhuma resposta nova":count===1?"1 pedido com resposta nova":count+" pedidos com respostas novas";
+ };
+ const onRead=ticket=>{
+   try{flow.markTicketRead(user,ticket.id,ticket.messages.length);}
+   catch(error){alert.textContent=error.message;return false;}
+   ticket.studentReadThrough=ticket.messages.length;
+   showUnreadCount();
+   return true;
+ };
+ function paint(selectedId){
+   list.replaceChildren();
    const q=search.value.toLocaleLowerCase("pt-BR").trim();
-   const rows=items.filter(t=>(status.value==="all"||t.status===status.value)&&
-     (!q||(t.subject+" "+t.authorName+" "+t.category+" "+t.messages.map(m=>m.text).join(" ")).toLocaleLowerCase("pt-BR").includes(q)));
-   addList(result,rows,entry,"Nenhuma conversa encontrada para este filtro.");
+   const rows=items.filter(ticket=>(status.value==="all"||ticket.status===status.value)&&
+     (!q||[ticket.subject,ticket.authorName,tr(ticket.category),...ticket.messages.map(msg=>msg.text)]
+       .join(" ").toLocaleLowerCase("pt-BR").includes(q)));
+   const empty=items.length?"Nenhum pedido encontrado para este filtro.":student?"Seus pedidos enviados vão aparecer aqui.":"Ainda não há pedidos para este perfil.";
+   addList(list,rows,ticket=>entry(ticket,selectedId,onRead),empty);
  }
- search.addEventListener("input",paint);status.addEventListener("change",paint);
- paint();root.append(box);
+ search.addEventListener("input",()=>paint());status.addEventListener("change",()=>paint());
+ if(student)showUnreadCount();
+ else{
+   const waiting=items.filter(ticket=>["aberto","em_atendimento"].includes(ticket.status)).length;
+   overview.textContent=items.length+" pedidos · "+waiting+" aguardando atendimento";
+ }
+ paint(openTicketId);
+ box.append(filters,list);
+ return box;
 }
 function renderApplications(root){
- const box=card(role(current)==="aluno"?"Acompanhamento da minha candidatura":role(current)==="docente"?"Pareceres acadêmicos":"Gestão de candidaturas fictícias");
+ const box=card(role(current)==="docente"?"Pareceres acadêmicos":"Gestão de candidaturas fictícias");
  addList(box,flow.listApplications(current),application,"Nenhuma candidatura fictícia registrada.");
  root.append(box);
 }
 let mount=null;
-async function rerender(){if(mount)await render(mount);}
-async function render(container){
+async function rerender(focusTicketId){if(mount)await render(mount,focusTicketId);}
+async function render(container,focusTicketId){
  mount=container;
+ const openTicketId=focusTicketId||container.querySelector(".pc-ticket-disclosure[open]")?.dataset.ticketId;
  const user=await refreshHeader();
  container.replaceChildren();
  if(!user){
-   const box=card("Faça login para acessar a Comunicação");
-   box.append(messageLine("O portal público permanece aberto a visitantes. Para mensagens e atendimentos, entre usando um dos três cadastros fictícios."));
-   const a=el("a","pc-button","Entrar ou cadastrar");a.href="./conta.html";box.append(a);container.append(box);return;
+   const box=card("Você está na área de visitante");
+   box.append(messageLine("Para enviar pedidos e acompanhar respostas, entre com uma conta de aluno. Docentes e gestores acessam suas caixas pelo mesmo login."));
+   const a=el("a","pc-button","Entrar no portal");a.href="./conta.html";
+   const b=el("a","pc-button pc-button--secondary","Voltar à consulta pública");b.href="#/painel";
+   const links=el("div","pc-controls");links.append(a,b);box.append(links);container.append(box);return;
  }
  const r=role(user);
  const heading=el("div","pc-heading");
- heading.append(el("span","pc-eyebrow","ÁREA DE COMUNICAÇÃO · DEMONSTRAÇÃO"),
+ heading.append(el("span","pc-eyebrow",r==="aluno"?"ÁREA DO ALUNO":"ÁREA DE COMUNICAÇÃO · DEMONSTRAÇÃO"),
    el("h2","",r==="aluno"?"Portal de mensagens do aluno":r==="docente"?"Atendimento do docente":"Central de atendimento do gestor"),
-   el("p","",r==="aluno"?"Envie dúvidas e acompanhe as respostas recebidas.":r==="docente"?"Responda às mensagens destinadas aos docentes e registre pareceres.":"Responda às mensagens encaminhadas à gestão e acompanhe candidaturas."));
+   el("p","",r==="aluno"?"Envie pedidos a docentes ou gestores e acompanhe as respostas na sua caixa.":r==="docente"?"Responda aos pedidos encaminhados aos docentes e registre pareceres.":"Responda aos pedidos encaminhados à gestão e acompanhe candidaturas."));
  const hint=el("p","pc-alert","Simulação acadêmica: dados fictícios armazenados somente neste navegador. Não há servidor remoto ou contato real com a DRI.");
  heading.append(hint);container.append(heading);
  if(feedback){const status=el("p","pc-feedback",feedback);status.setAttribute("role","status");container.append(status);}
  try{
-   if(r==="aluno")studentView(container);
-   if(r!=="aluno")window.PortalRoleDashboard?.render(container,user,text=>{notify(text);rerender();});
-   renderTickets(container);
-   if(r!=="aluno")renderApplications(container);
+   const tickets=inbox(user,openTicketId);
+   if(r==="aluno"){
+     const workspace=el("div","pc-request-workspace");
+     workspace.append(requestForm(),tickets);
+     container.append(workspace);
+     const shortcut=el("div","pc-message-shortcut");
+     shortcut.append(messageLine("Para acompanhar seu planejamento e suas candidaturas, acesse Meu Intercâmbio."));
+     const link=el("a","pc-button pc-button--secondary","Abrir Meu Intercâmbio");
+     link.href="#/meu-intercambio";
+     shortcut.append(link);container.append(shortcut);
+   }else{
+     container.append(tickets);
+     window.PortalRoleDashboard?.render(container,user,text=>{notify(text);rerender();});
+     renderApplications(container);
+   }
+   if(focusTicketId)tickets.querySelector(".pc-ticket-disclosure[open] summary")?.focus();
    if(r==="gestor"){
      const note=el("p","pc-note","Para editar convênios demonstrativos, abra Administração. Para editar comunicados, abra Minha conta.");
      container.append(note);

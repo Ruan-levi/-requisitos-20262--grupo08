@@ -43,7 +43,7 @@ test("papéis de demonstração respeitam destinatário e renderizam texto sem H
  assert.match(workflow,/ticket\.recipientRole==="docente"/);
  assert.match(workflow,/ticket\.authorId===identity\.id/);
  assert.match(ui,/textContent=String\(text\)/);
- assert.match(ui,/Escolha quem deve receber sua mensagem/);
+ assert.match(ui,/Escolha quem pode ajudar/);
  assert.match(workflow,/Somente alunos enviam dúvidas/);
  assert.match(workflow,/Somente docentes demonstrativos registram parecer/);
 });

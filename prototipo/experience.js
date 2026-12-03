@@ -807,7 +807,13 @@
     return '<div class="xp-cards xp-cards--3">'+programs.map(p=>'<a class="xp-card xp-card--link" href="#/programas/'+p.id+'">'+iconBox(p.icon)+'<div><h3>'+esc(tr(p.label))+'</h3><p>'+esc(tr(p.tagline))+'</p></div><span class="xp-card-link">'+esc(S('details'))+' →</span></a>').join('')+'</div>';
   }
   function dashboard(){
-    return hero(S('title'),S('subtitle'))+journeyOverview()+'<div class="xp-statbar"><span><strong>5</strong> '+esc(S('programs'))+'</span><span><strong>'+verifiedDestinations.length+'</strong> '+esc(S('records'))+'</span><span><strong>3</strong> '+esc(S('docProgress'))+'</span></div>'+
+    const visitor={
+      pt:['Área do visitante','Consulte programas, universidades e documentos. Para enviar pedidos e receber respostas, entre como aluno.','Acessar como aluno'],
+      en:['Visitor area','Browse programs, universities and documents. Sign in as a student to send requests and receive replies.','Sign in as a student'],
+      es:['Área del visitante','Consulte programas, universidades y documentos. Ingrese como estudiante para enviar solicitudes y recibir respuestas.','Ingresar como estudiante']
+    }[lang()];
+    const visitorPanel='<div class="xp-callout" data-portal-visitor hidden><div><h3>'+esc(visitor[0])+'</h3><p>'+esc(visitor[1])+'</p></div><a class="xp-btn xp-btn--gold" href="./conta.html">'+esc(visitor[2])+'</a></div>';
+    return hero(S('title'),S('subtitle'))+visitorPanel+journeyOverview()+'<div class="xp-statbar"><span><strong>5</strong> '+esc(S('programs'))+'</span><span><strong>'+verifiedDestinations.length+'</strong> '+esc(S('records'))+'</span><span><strong>3</strong> '+esc(S('docProgress'))+'</span></div>'+
       sectionHeader(lang()!=='en'?'Por onde deseja começar?':'Where would you like to start?',lang()!=='en'?'Cada etapa abre uma área completa dentro do portal.':'Every choice opens an internal content page.')+
       '<div class="xp-cards xp-cards--3">'+[
         ['✈',S('programs'),'Conheça intercâmbio, dupla titulação e outras oportunidades.','Discover exchange, dual degrees and more.', 'programas'],
@@ -1062,6 +1068,7 @@
       default:content=hero(S('missing'),S('missingDesc'))+link('painel',S('home'));
     }
     view.innerHTML=content;
+    if(page==='painel')window.PortalCommunication?.refreshHeader();
     if(page==='comunicacao'&&window.PortalCommunication){
       window.PortalCommunication.render(view.querySelector('#portalCommunication'));
     }
@@ -1134,5 +1141,6 @@
     window.addEventListener('portal:language',()=>{if(currentRoute())activate();});
   }
   addEventListener('hashchange',()=>{activate();});
-  activate();
+  if(window.PortalCommunication)window.PortalCommunication.refreshHeader().then(activate);
+  else activate();
 })();
