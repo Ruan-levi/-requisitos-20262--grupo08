@@ -38,6 +38,7 @@ function renderTeacher(container,user){
  const list=el("div","ps-inbox-list");list.id="facultyDraftList";
  const status=el("div","");
  function repaint(){
+  statusFn=message=>{teacherStatus=message;repaint();};
   list.replaceChildren();status.replaceChildren();
   showNotice(status,teacherStatus);
   const items=drafts.list(user);
@@ -79,6 +80,7 @@ function renderManager(container,user){
  section.id="managerAcademicDrafts";
  const status=el("div",""),list=el("div","ps-inbox-list");list.id="managerDraftList";
  function repaint(){
+  statusFn=message=>{managerStatus=message;repaint();};
   status.replaceChildren();list.replaceChildren();showNotice(status,managerStatus);
   const entries=drafts.list(user);
   if(!entries.length)list.append(el("p","ps-empty","Nenhuma sugestão acadêmica recebida."));
@@ -91,6 +93,7 @@ function renderManager(container,user){
      const actions=el("div","ps-shortcuts");
      actions.append(action("Converter em rascunho editorial",async()=>{
        if(!item.sourceUrl)throw Error("A sugestão precisa de uma fonte HTTPS para o editorial.");
+       await auth.restore();
        await auth.createEditorial({title:item.title,body:item.body,sourceUrl:item.sourceUrl,kind:"orientacao",status:"rascunho"});
        drafts.review(user,item.id,"aprovado");managerStatus="Rascunho criado na gestão editorial. Ainda não foi publicado.";
        repaint();
