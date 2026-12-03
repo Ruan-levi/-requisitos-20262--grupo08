@@ -20,15 +20,9 @@ A página inicial e as rotas públicas de consulta continuam acessíveis **sem l
 
 **Importante:** o controle de perfil é exclusivamente uma **simulação de front-end**, não mecanismo de segurança ou autorização real. A edição manual de `localStorage` pode alterar os dados.
 
-## 3. Credenciais para demonstração
+## 3. Acesso demonstrativo (revisão de interface)
 
-| Perfil | E-mail fictício | Senha fictícia |
-|---|---|---|
-| Aluno (Marina Almeida) | `aluno@demo.com` | `Aluno@12345` |
-| Docente (Prof. Rafael Costa) | `docente@demo.com` | `Docente@12345` |
-| Gestor (Equipe de Mobilidade — demonstração) | `gestor@demo.com` | `Gestor@12345` |
-
-A tela de login apresenta as contas apenas para **preenchimento** do formulário. A entrada exige acionar **Entrar na minha conta**. O usuário também pode criar outras contas fictícias localmente pela aba **Criar conta**. Não utilizar e-mails/senhas verdadeiros. O logout encerra a sessão local, preservando dados de demonstração para a próxima conta, no mesmo navegador.
+Os três perfis continuam predefinidos no JavaScript para demonstração, mas **não há mais uma tabela de e-mails e senhas na página de login**. A tela oferece formulário de cadastro/login e, em uma seção recolhida, botões de preenchimento para Aluno, Docente e Gestor. O login redireciona à página inicial e apresenta atalhos específicos. Credenciais de exemplo permanecem públicas no código estático; não utilizar dados pessoais.
 
 ## 4. Requisitos funcionais adicionais demonstrados
 
@@ -61,7 +55,7 @@ As funções de cadastro, favoritos, checklist, edição editorial e comunicaç�
 | UC16 — Consultar orientações docentes | Docente | Navegar em Docentes, programas e fontes públicas | `experience.js`, `app.js` |
 | UC17 — Abrir dúvida | Aluno | Login → Comunicação → selecionar Docente/Gestor → assunto/título/mensagem → enviar | `portal-communication.js`, `demo-workflow.js` |
 | UC18 — Responder à dúvida | Docente/Gestor destinatário | Login com conta destinatária → Comunicação → localizar mensagem recebida → responder | `portal-communication.js`, `demo-workflow.js` |
-| UC19 — Manifestar interesse de candidatura | Aluno | Comunicação → selecionar modalidade/destino → justificar interesse fictício → registrar | `portal-communication.js`, `demo-workflow.js` |
+| UC19 — Manifestar interesse de candidatura | Aluno | Meu Intercâmbio → selecionar modalidade/destino → justificar interesse fictício → registrar | `portal-student-space.js`, `demo-workflow.js` |
 | UC20 — Registrar parecer orientativo | Docente | Comunicação → localizar candidatura → redigir parecer → salvar | `portal-communication.js`, `demo-workflow.js` |
 | UC21 — Atualizar situação e acompanhar | Gestor/Aluno | Gestor altera situação de atendimento/candidatura → aluno acessa a mesma conversa/histórico após novo login | `portal-communication.js`, `demo-workflow.js` |
 
@@ -123,3 +117,17 @@ A estrutura pública do Internacionaliza não foi removida: **visitantes, alunos
 ### Evidência e risco residual
 
 Testes automatizados específicos estão em `prototipo/tests/roles-administration.test.cjs` e `prototipo/tests/demo-auth.test.cjs`. Os cenários Chromium estão em `prototipo/e2e/browser-qa.cjs`. A interface administrativa não substitui um CMS real; para uma operação institucional seriam necessários autenticação segura, revisão de conteúdo, persistência remota, autorização, auditoria, conformidade com LGPD e fluxo de aprovação.
+
+## 10. Organização por perfis e melhoria de usabilidade (03/12/2026)
+
+Esta revisão não altera a SRS histórica P1/P2, os programas ou o guia original das universidades. Acrescenta **áreas contextuais**, separa mensagens do planejamento e elimina informações de apresentação excessivas da página de login.
+
+| Novo requisito | Ator | Casos demonstrados | Implementação |
+|---|---|---|---|
+| RF31-D — Meu Intercâmbio | Aluno | UC27: favoritar, comparar duas universidades, registrar interesse, acompanhar histórico e planejar tarefas/prazos | `portal-student-space.js`, `portal-role-dashboard.js`, `demo-auth.js`, `demo-workflow.js` |
+| RF32-D — Caixa de mensagens organizada | Aluno/Docente/Gestor | UC28: pesquisar por estudante ou assunto, filtrar por estado, encaminhar ao destinatário e responder | `portal-communication.js`, `demo-workflow.js` |
+| RF33-D — Área de orientação docente | Docente | UC29: pesquisar/filtrar demandas, consultar candidaturas e criar/editar sugestões acadêmicas fictícias | `portal-faculty-space.js`, `portal-academic-drafts.js`, `portal-academic-draft-ui.js` |
+| RF34-D — Revisão acadêmica e editorial | Gestor | UC30: devolver orientação, ou convertê-la em rascunho editorial sem publicação automática; gerenciar tipos comunicado, aviso de edital e orientação | `portal-administration.js`, `portal-academic-draft-ui.js`, `demo-auth.js`, `auth-ui.js` |
+| RF35-D — Navegação contextual | Todos | UC31: manter a home pública, mostrar cartões do perfil após login, ocultar funções inadequadas, oferecer preenchimento fictício recolhido | `portal-profile-home.js`, `experience.js`, `conta.html` |
+
+**Limitações e segurança:** esta experiência continua inteiramente estática. O cliente valida formulários e restringe opções por perfil apenas para demonstrar cenários; não existe autorização real. As mensagens, propostas, comparações, rascunhos e interesses são **dados fictícios no mesmo navegador**. Avisos de edital publicados são **ilustrativos** e nunca substituem a informação oficial da DRI. A área pública de documentação, programas, universidades, processo e referências permanece acessível aos visitantes.
