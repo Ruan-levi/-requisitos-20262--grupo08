@@ -53,5 +53,5 @@ test('README oferece Figma e documenta o prototipo sem backend', () => {
   assert.match(readme,/https:\/\/www\.figma\.com\/design\/wINNQ9DbvhYKjjxyRV2lYc/);
   assert.match(readme,/banco remoto|somente neste navegador|não há servidor/i);
   assert.match(readme,/formulário comum de e-mail e senha|Login fictício de aluno/i);
-  assert.match(readme,/sem autorização institucional|não substitui editais|dados e senhas são fictícios|credenciais públicas/i);
+  assert.match(readme,/Tudo é fictício e local|dados fictícios|não possui banco de dados remoto|credenciais fictícias/i);
 });
