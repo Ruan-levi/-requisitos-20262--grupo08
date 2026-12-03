@@ -102,3 +102,9 @@ html[data-theme="dark"] .login-welcome h2{color:#f0f4ff}
 html[data-theme="dark"] .demo-quick-access summary{color:#c5d8ff}
 html[data-theme="dark"] .demo-quick-options button.secondary{background:#243b67;color:#e1ebff;border-color:#456396}
 @media(max-width:540px){.login-welcome h2{font-size:1.42rem}.demo-quick-options button.secondary{flex:1}}
+
+/* Ilustração local enquanto a fotografia institucional remota não carregar. */
+.institutional-welcome__photo{
+  background: url("./assets/conexoes-globais.svg") center / contain no-repeat,
+    linear-gradient(135deg,#1f4fac,#18358a);
+}
