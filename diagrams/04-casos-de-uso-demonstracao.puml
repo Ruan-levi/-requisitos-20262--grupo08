@@ -52,11 +52,11 @@ e acompanhar" as UC21
   usecase "UC26 · Editar e excluir\ncomunicados fictícios" as UC26
  }
  package "Áreas e acompanhamento por perfil" {
-  usecase "UC27 · Meu Intercâmbio\\nFavoritos, comparação, interesse e planejamento" as UC27
-  usecase "UC28 · Mensagens:\\nbuscar, filtrar, responder" as UC28
-  usecase "UC29 · Área do Docente:\\ntriagem e sugestões" as UC29
-  usecase "UC30 · Gestor:\\nrevisar orientações e gerenciar tipos editoriais" as UC30
-  usecase "UC31 · Home personalizada\\ne acesso demonstrativo" as UC31
+  usecase "UC27 · Meu Intercâmbio\nFavoritos, comparação, interesse e planejamento" as UC27
+  usecase "UC28 · Mensagens:\nbuscar, filtrar, responder" as UC28
+  usecase "UC29 · Área do Docente:\ntriagem e sugestões" as UC29
+  usecase "UC30 · Gestor:\nrevisar orientações e gerenciar tipos editoriais" as UC30
+  usecase "UC31 · Home personalizada\ne acesso demonstrativo" as UC31
  }
  package "Conteúdo demonstrativo" {
   usecase "UC16 · Consultar
